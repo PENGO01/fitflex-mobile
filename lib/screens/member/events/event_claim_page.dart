@@ -350,10 +350,16 @@ class _EventClaimPageState extends State<EventClaimPage> {
         'registration_not_found' => 'error.reason.registrationNotFound',
         _ => errorReasonKeyFor(_refusal!),
       };
-      // An expired link can be replaced: the purchaser sends it again.
-      final ask = _refusal == 'claim_token_expired'
+      // An expired or damaged link can be replaced: the purchaser sends it
+      // again. A damaged one is usually a text message that changed it.
+      final ask =
+          _refusal == 'claim_token_expired' || _refusal == 'claim_token_invalid'
           ? context
-                .tr('events.invite.expiredAsk')
+                .tr(
+                  _refusal == 'claim_token_invalid'
+                      ? 'events.claim.invalidAsk'
+                      : 'events.invite.expiredAsk',
+                )
                 .replaceFirst(
                   '{name}',
                   (p?.purchaserMasked ?? '').trim().isEmpty

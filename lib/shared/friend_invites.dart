@@ -240,7 +240,11 @@ class _FriendInvitePageState extends State<FriendInvitePage> {
     } else if (_status != null && _status != 'pending') {
       body = FFEmptyState(
         title: t('friendInvite.unavailable.$_status'),
-        body: t('friendInvite.unavailableBody'),
+        body: t(
+          _status == 'invalid'
+              ? 'friendInvite.invalidBody'
+              : 'friendInvite.unavailableBody',
+        ),
       );
     } else {
       final who = (_inviter ?? '').trim();
