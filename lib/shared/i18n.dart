@@ -7469,6 +7469,10 @@ class FFLocale extends ChangeNotifier {
       'events.refund.requestedOn': 'Requested {date}',
       'events.refund.support': 'Contact support with reference {ref}.',
       'events.invite.expiredAsk': 'Ask {name} to send the invitation again.',
+      'events.claim.invalidAsk':
+          'Text messages sometimes change a link on the way. Ask {name} to send the invitation again.',
+      'friendInvite.invalidBody':
+          'Text messages sometimes change a link on the way. Ask the person who invited you to send it again.',
       'pay.product.eventOrder': 'Event tickets',
       'momo.successBody.eventOrder':
           'Thank you. Your registration is confirmed and your tickets are in My tickets.',
@@ -16179,6 +16183,11 @@ class FFLocale extends ChangeNotifier {
       'events.refund.requestedOn': 'Imeombwa {date}',
       'events.refund.support': 'Wasiliana na msaada ukiwa na kumbukumbu {ref}.',
       'events.invite.expiredAsk': 'Mwombe {name} atume mwaliko tena.',
+      // TODO(sw-review): invalid-link help (15 Dec 2026). [SW-PENDING] = English placeholder.
+      'events.claim.invalidAsk':
+          '[SW-PENDING] Text messages sometimes change a link on the way. Ask {name} to send the invitation again.',
+      'friendInvite.invalidBody':
+          '[SW-PENDING] Text messages sometimes change a link on the way. Ask the person who invited you to send it again.',
       'pay.product.eventOrder': 'Tiketi za tukio',
       'momo.successBody.eventOrder':
           'Asante. Usajili wako umethibitishwa na tiketi zako ziko kwenye Tiketi zangu.',

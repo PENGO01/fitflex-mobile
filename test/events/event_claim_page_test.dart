@@ -42,6 +42,19 @@ void main() {
   });
 
   group('link parsing', () {
+    test('a link damaged by SMS ("§" for "_") still carries its token', () {
+      // The live message of 15 Dec 2026 (token changed here).
+      const sent = 'UDRzgQnia0jDf-r_KO7gYDlLKNik4wal2kx0Pz2_ISE';
+      final received = sent.replaceAll('_', '\u00A7');
+      for (final url in [
+        'https://fitflex-af-app.web.app/event-claim/#$received',
+        '/event-claim/#$received',
+        '/event-claim/#${sent.replaceAll('_', '%C2%A7')}',
+      ]) {
+        expect(eventClaimLinkFrom(Uri.parse(url))?.token, sent, reason: url);
+      }
+    });
+
     test('fragment, full address and legacy path carry a token', () {
       expect(eventClaimLinkFrom(Uri.parse('/event-claim/#$_tok'))?.token, _tok);
       expect(
@@ -188,6 +201,11 @@ void main() {
     });
     await _pumpLink(tester, api);
     expect(find.text('This link isn\'t valid'), findsOneWidget);
+    // It says what to do: a text message may have changed the link.
+    expect(
+      find.textContaining('Text messages sometimes change a link'),
+      findsOneWidget,
+    );
   });
 
   apiTest('no kept token: the link is not valid', (tester, api) async {
