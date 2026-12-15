@@ -177,6 +177,38 @@ void main() {
       await tapVisible(tester, find.byKey(const Key('claim-confirm')));
       expect(find.byKey(const Key('claim-verify-now')), findsNothing);
       expect(find.byKey(const Key('claim-email-not-yet')), findsOneWidget);
+      // About the phone, never about email (live test 2026-12-16).
+      expect(find.textContaining('Phone codes can\'t be sent'), findsOneWidget);
+      expect(find.textContaining('Email verification'), findsNothing);
+    },
+  );
+
+  apiTest(
+    'opened from a claim link with no options handed in: reads them and offers Verify now (live test 2026-12-16)',
+    (tester, api) async {
+      await PendingEventClaim.save(_tok);
+      api.on('GET /events/options', {
+        'discovery': true,
+        'registration': true,
+        'claim': {'smsCodes': true, 'emailCodes': false},
+      });
+      api.on('GET /event-claims/preview/$_tok', claimPreviewJson());
+      api.fail('POST /me/event-registrations/claim', 403, {
+        'error': 'claim_not_verified',
+      });
+      await pumpPage(
+        tester,
+        api,
+        const EventClaimPage.link(),
+        user: member,
+        size: const Size(375, 1200),
+        extraRoutes: s3Routes,
+        keepRequests: true,
+      );
+      await tapVisible(tester, find.byKey(const Key('claim-confirm')));
+      expect(find.byKey(const Key('claim-not-verified')), findsOneWidget);
+      expect(find.byKey(const Key('claim-verify-now')), findsOneWidget);
+      expect(find.byKey(const Key('claim-email-not-yet')), findsNothing);
     },
   );
 

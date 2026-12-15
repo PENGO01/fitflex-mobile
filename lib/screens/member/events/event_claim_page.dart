@@ -51,7 +51,13 @@ class _EventClaimPageState extends State<EventClaimPage> {
   bool _busy = false;
 
   ApiClient get _api => AppScope.of(context).api;
-  EventsOptions get _options => eventsOptionsOf(context, widget.options);
+
+  /// A claim link opens this page on its own, outside the member area that
+  /// holds the events options; it reads them itself (live test 2026-12-16:
+  /// without them "Verify now" never showed and no code could be sent).
+  EventsOptions? _fetchedOptions;
+  EventsOptions get _options =>
+      widget.options ?? _fetchedOptions ?? eventsOptionsOf(context, null);
   bool get _signedIn => AppScope.of(context).auth.isSignedIn;
 
   @override
@@ -73,6 +79,15 @@ class _EventClaimPageState extends State<EventClaimPage> {
       _refusal = null;
     });
     try {
+      if (widget.linkMode && widget.options == null) {
+        try {
+          final fresh = EventsOptions.fromJson(await _api.eventsOptions());
+          if (!mounted) return;
+          _fetchedOptions = fresh;
+        } catch (_) {
+          // Without them the page still works; only "Verify now" is hidden.
+        }
+      }
       if (widget.linkMode) {
         final token = await PendingEventClaim.peek();
         if (!mounted) return;
@@ -406,7 +421,11 @@ class _EventClaimPageState extends State<EventClaimPage> {
         out.add(
           Text(
             context
-                .tr('events.claim.emailNotYet')
+                .tr(
+                  type == 'phone'
+                      ? 'events.claim.phoneNotYet'
+                      : 'events.claim.emailNotYet',
+                )
                 .replaceFirst(
                   '{name}',
                   (p?.purchaserMasked ?? '').split(' ').first,
