@@ -263,9 +263,11 @@ EventsOptions optsS3({
   String payment = 'none',
   bool ticketsQr = false,
   bool scanning = false,
+  bool handover = false,
 }) => EventsOptions.fromJson({
   ...optionsS3,
   'registration': registration,
+  'handover': handover,
   'teams': teams,
   'corporate': corporate,
   'maxParticipantsPerOrder': maxParticipantsPerOrder,
@@ -406,6 +408,7 @@ Map<String, dynamic> registrationJson({
   String? claimInvitedAt,
   int claimInviteCount = 0,
   String? bibNumber,
+  Map<String, dynamic>? handover,
 }) => {
   'id': id,
   'ticketTypeId': ticketTypeId,
@@ -436,6 +439,7 @@ Map<String, dynamic> registrationJson({
   'refunds': ?refunds,
   'claimInvitedAt': claimInvitedAt,
   'claimInviteCount': claimInviteCount,
+  'handover': ?handover,
   'team': team,
   'purchaser': purchaser,
   'createdAt': '2027-03-10T11:57:00Z',

@@ -556,6 +556,7 @@ class EventRegistration {
     this.refunds = const [],
     this.invitedAt,
     this.inviteCount = 0,
+    this.handover,
   });
 
   final String id;
@@ -609,6 +610,14 @@ class EventRegistration {
   /// purchaser's view of an unclaimed place).
   final DateTime? invitedAt;
   final int inviteCount;
+
+  /// Place handover (owner decisions D86–D89): what the "change runner"
+  /// form needs; null unless the purchaser may change who runs this place.
+  final PlaceHandover? handover;
+
+  /// The purchaser may give this paid, unclaimed place to someone else.
+  bool get canChangeParticipant =>
+      allowedActions.contains('change_participant') && handover != null;
 
   String get fullName =>
       [firstName, lastName].where((s) => s.trim().isNotEmpty).join(' ');
@@ -687,6 +696,7 @@ class EventRegistration {
       refunds: refunds,
       invitedAt: invitedAt,
       inviteCount: inviteCount,
+      handover: handover,
     );
   }
 
@@ -746,6 +756,7 @@ class EventRegistration {
           : const [],
       event: json['event'] is Map ? eventSummaryOf(json['event']) : null,
       ticket: RegistrationTicket.fromJson(json['ticket']),
+      handover: PlaceHandover.fromJson(json['handover']),
       refunds: EventRefundView.listFrom(json['refunds']),
       // Flat fields first; the nested `invitation {sentAt, count}` is kept
       // as a fallback.
@@ -1040,3 +1051,39 @@ bool registrationIsLive(EventRegistrationStatus s, EventOrderStatus order) =>
     s != EventRegistrationStatus.refunded &&
     order != EventOrderStatus.expired &&
     order != EventOrderStatus.cancelled;
+
+/// The "change runner" form of a paid place nobody has claimed (owner
+/// decisions D86–D89): the fields the event collects, the category's age
+/// rule, the consent text the purchaser accepts again, and changes left.
+class PlaceHandover {
+  const PlaceHandover({
+    required this.fields,
+    this.minAge,
+    this.consentText = const ConsentText(),
+    this.changesLeft = 0,
+    this.maxChanges = 2,
+  });
+
+  final ParticipantFields fields;
+  final int? minAge;
+  final ConsentText consentText;
+  final int changesLeft;
+  final int maxChanges;
+
+  static PlaceHandover? fromJson(Object? json) {
+    if (json is! Map) return null;
+    final minAge = json['minAge'];
+    final hasMinAge = minAge is num && minAge > 0;
+    return PlaceHandover(
+      fields: ParticipantFields.fromJson(json['fields'], anyMinAge: hasMinAge),
+      minAge: hasMinAge ? minAge.toInt() : null,
+      consentText: ConsentText.fromJson(json['consentText']),
+      changesLeft: json['changesLeft'] is num
+          ? (json['changesLeft'] as num).toInt()
+          : 0,
+      maxChanges: json['maxChanges'] is num
+          ? (json['maxChanges'] as num).toInt()
+          : 2,
+    );
+  }
+}

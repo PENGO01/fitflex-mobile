@@ -39,6 +39,7 @@ import 'screens/member/gym_passes/member_gym_passes_page.dart';
 import 'screens/member/events/event_team_page.dart';
 import 'screens/member/events/member_event_detail_page.dart';
 import 'screens/member/events/cancel/member_event_cancel_page.dart';
+import 'screens/member/events/member_event_change_runner_page.dart';
 import 'screens/member/events/member_event_order_page.dart';
 import 'screens/member/events/pay/member_event_payment_page.dart';
 import 'screens/member/events/results/event_results_board_page.dart';
@@ -313,6 +314,9 @@ abstract class AppRoutes {
       '/member/events/orders/${Uri.encodeComponent(orderId)}/cancel';
   static String memberEventTicketPath(String registrationId) =>
       '/member/events/registrations/${Uri.encodeComponent(registrationId)}/ticket';
+  static String memberEventRegistrationChangePath(String registrationId) =>
+      '/member/events/registrations/${Uri.encodeComponent(registrationId)}/change';
+
   static String memberEventRegistrationCancelPath(
     String registrationId, {
     String? orderId,
@@ -1764,6 +1768,14 @@ GoRouter buildRouter(AuthState auth) {
                                 state.pathParameters['registrationId']!,
                             orderId: state.uri.queryParameters['order'],
                           ),
+                    ),
+                    // Place handover (D86–D89): give the place to someone else.
+                    GoRoute(
+                      path: 'change',
+                      name: 'memberEventRegistrationChange',
+                      builder: (context, state) => MemberEventChangeRunnerPage(
+                        registrationId: state.pathParameters['registrationId']!,
+                      ),
                     ),
                   ],
                 ),
