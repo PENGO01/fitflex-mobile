@@ -204,6 +204,7 @@ class EventsOptions {
     this.teams = false,
     this.corporate = false,
     this.claim = const EventsClaimOptions(),
+    this.handover = false,
     this.consentTextVersion = '',
     this.refundDays = 5,
     this.hold = const EventsHoldOptions(),
@@ -240,6 +241,11 @@ class EventsOptions {
   final bool teams;
   final bool corporate;
   final EventsClaimOptions claim;
+
+  /// Place handover (D86–D89, `EVENTS_PLACE_HANDOVER`): the purchaser may
+  /// change who runs a paid unclaimed place, and a claim link shows the
+  /// place's ticket without signing in.
+  final bool handover;
 
   /// `EVENTS_CONSENT_TEXT_VERSION`; the quote carries the authoritative one.
   final String consentTextVersion;
@@ -280,6 +286,7 @@ class EventsOptions {
       teams: json['teams'] == true,
       corporate: json['corporate'] == true,
       claim: EventsClaimOptions.fromJson(json['claim']),
+      handover: json['handover'] == true,
       consentTextVersion: json['consentTextVersion']?.toString() ?? '',
       refundDays: intOf(json['refundDays'], 5),
       hold: EventsHoldOptions.fromJson(json['hold']),

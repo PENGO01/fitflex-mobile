@@ -6923,6 +6923,32 @@ class FFLocale extends ChangeNotifier {
       'events.claim.verify': 'Verify {masked} to claim',
       'events.claim.emailNotYet':
           'Email verification isn\'t available in the app yet; ask {name} to use your phone number instead.',
+      'events.handover.action': 'Change runner',
+      'events.handover.title': 'Change who runs',
+      'events.handover.intro':
+          'Give {name}\'s place to someone else. Enter the new runner\'s details.',
+      'events.handover.left':
+          'You can change the runner {n} more time(s) for this place ({max} in total).',
+      'events.handover.effects':
+          'When you save, the old link and ticket QR stop working, and the new runner gets a new link by SMS. You can change the runner until registration closes, and not after the kit has been collected.',
+      'events.handover.submit': 'Save new runner',
+      'events.handover.confirm.title': 'Change the runner?',
+      'events.handover.confirm.body':
+          '{old} will no longer be able to use this place. {new} gets a new link and ticket.',
+      'events.handover.confirm.go': 'Change runner',
+      'events.handover.done': 'Runner changed. The new link was sent.',
+      'events.handover.notSent':
+          'Runner changed, but the new link couldn\'t be sent. Use Resend link.',
+      'events.handover.consentNeeded':
+          'Confirm you have their permission to register them.',
+      'events.handover.unavailable.title': 'This place can\'t be changed',
+      'events.handover.unavailable.body':
+          'It may already be claimed, its kit collected, registration closed, or the change limit reached.',
+      'events.claim.linkTicket.title': 'Your ticket',
+      'events.claim.linkTicket.once':
+          'Show this QR code at kit collection. It can be used once.',
+      'events.claim.linkTicket.optional':
+          'Claiming the place is optional. Claim it to keep your results, badges and leaderboard places.',
       'events.claim.phoneNotYet':
           'Phone codes can\'t be sent right now. Try again later, or ask {name} for help.',
       'events.claim.signIn': 'Sign in to claim your place',
@@ -15668,6 +15694,34 @@ class FFLocale extends ChangeNotifier {
       'events.claim.verify': 'Thibitisha {masked} ili uchukue',
       'events.claim.emailNotYet':
           'Uthibitisho wa barua pepe bado haupatikani kwenye app; muombe {name} atumie namba yako ya simu badala yake.',
+      'events.handover.action': '[SW-PENDING] Change runner',
+      'events.handover.title': '[SW-PENDING] Change who runs',
+      'events.handover.intro':
+          '[SW-PENDING] Give {name}\'s place to someone else. Enter the new runner\'s details.',
+      'events.handover.left':
+          '[SW-PENDING] You can change the runner {n} more time(s) for this place ({max} in total).',
+      'events.handover.effects':
+          '[SW-PENDING] When you save, the old link and ticket QR stop working, and the new runner gets a new link by SMS. You can change the runner until registration closes, and not after the kit has been collected.',
+      'events.handover.submit': '[SW-PENDING] Save new runner',
+      'events.handover.confirm.title': '[SW-PENDING] Change the runner?',
+      'events.handover.confirm.body':
+          '[SW-PENDING] {old} will no longer be able to use this place. {new} gets a new link and ticket.',
+      'events.handover.confirm.go': '[SW-PENDING] Change runner',
+      'events.handover.done':
+          '[SW-PENDING] Runner changed. The new link was sent.',
+      'events.handover.notSent':
+          '[SW-PENDING] Runner changed, but the new link couldn\'t be sent. Use Resend link.',
+      'events.handover.consentNeeded':
+          '[SW-PENDING] Confirm you have their permission to register them.',
+      'events.handover.unavailable.title':
+          '[SW-PENDING] This place can\'t be changed',
+      'events.handover.unavailable.body':
+          '[SW-PENDING] It may already be claimed, its kit collected, registration closed, or the change limit reached.',
+      'events.claim.linkTicket.title': '[SW-PENDING] Your ticket',
+      'events.claim.linkTicket.once':
+          '[SW-PENDING] Show this QR code at kit collection. It can be used once.',
+      'events.claim.linkTicket.optional':
+          '[SW-PENDING] Claiming the place is optional. Claim it to keep your results, badges and leaderboard places.',
       'events.claim.phoneNotYet':
           '[SW-PENDING] Phone codes can\'t be sent right now. Try again later, or ask {name} for help.',
       'events.claim.signIn': 'Ingia ili uchukue tiketi yako',

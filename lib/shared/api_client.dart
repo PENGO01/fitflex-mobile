@@ -138,9 +138,7 @@ class ApiClient {
     try {
       switch (method) {
         case 'GET':
-          res = await http
-              .get(uri, headers: headers)
-              .timeout(timeout);
+          res = await http.get(uri, headers: headers).timeout(timeout);
           break;
         case 'POST':
           res = await http
@@ -3722,6 +3720,30 @@ class ApiClient {
   /// closingSoonHours, regions, timezones}`. Answers even while the server
   /// module is off (`discovery: false`); the caller treats a 404 or a
   /// network error as "off".
+  /// Place handover (D86–D89): give a paid, unclaimed place to someone
+  /// else. [body] is the participant (as at checkout) plus `acceptedTerms`
+  /// and `consentTextVersion`.
+  Future<Map<String, dynamic>> changeEventParticipant(
+    String registrationId,
+    Map<String, dynamic> body,
+  ) async {
+    final out = await _request(
+      'POST',
+      '/me/event-registrations/${Uri.encodeComponent(registrationId)}/participant',
+      body: body,
+    );
+    return out is Map ? Map<String, dynamic>.from(out) : <String, dynamic>{};
+  }
+
+  /// Place handover (D89): the ticket behind a claim link, no sign-in.
+  Future<Map<String, dynamic>> eventClaimTicket(String token) async {
+    final out = await _request(
+      'GET',
+      '/event-claims/ticket/${Uri.encodeComponent(token)}',
+    );
+    return out is Map ? Map<String, dynamic>.from(out) : <String, dynamic>{};
+  }
+
   Future<Map<String, dynamic>> eventsOptions() async {
     final out = await _request('GET', '/events/options');
     return out is Map ? Map<String, dynamic>.from(out) : <String, dynamic>{};
