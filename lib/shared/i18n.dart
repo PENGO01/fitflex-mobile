@@ -117,7 +117,8 @@ class FFLocale extends ChangeNotifier {
       'programmes.state.rest': "Rest",
       'programmes.stop': "Stop programme",
       'programmes.stopTitle': "Stop this programme?",
-      'programmes.stopBody': "Workouts you haven't started are removed. Ones you've finished stay in your history.",
+      'programmes.stopBody':
+          "Workouts you haven't started are removed. Ones you've finished stay in your history.",
       'workout.rest': "Rest {time}",
       'workout.addRest': "+15 s",
       'workout.addRestLabel': "Add 15 seconds of rest",
@@ -174,7 +175,8 @@ class FFLocale extends ChangeNotifier {
       'programmes.endsOn': "Ends on {date}.",
       'programmes.startButton': "Start",
       'programmes.replaceTitle': "Replace your current plan?",
-      'programmes.replaceBody': "You're on {plan}. Starting {programme} ends it. Workouts you've finished stay in your history.",
+      'programmes.replaceBody':
+          "You're on {plan}. Starting {programme} ends it. Workouts you've finished stay in your history.",
       'programmes.replaceTrainer': "This plan was made by {trainer}.",
       'programmes.replace': "Replace plan",
       'programmes.keep': "Keep my plan",
@@ -3975,7 +3977,8 @@ class FFLocale extends ChangeNotifier {
       'secAct.status.recorded': "Recorded",
       'secAct.kind.other': "Security event",
       'secAct.empty.title': "Nothing to review",
-      'secAct.empty.body': "If someone checks in to a gym from a web browser using your account, it will show here.",
+      'secAct.empty.body':
+          "If someone checks in to a gym from a web browser using your account, it will show here.",
       'secAct.off.title': "Not available yet",
       'secAct.off.body': "Security activity is not switched on yet.",
       'secAct.loadMore': "Load more",
@@ -3985,37 +3988,57 @@ class FFLocale extends ChangeNotifier {
       'secAct.report.action': "This wasn't me",
       'secAct.report.actionHint': "Report this check-in to FitFlex support",
       'secAct.report.sheet.title': "Report this check-in",
-      'secAct.report.sheet.body': "We will record a report for FitFlex support to review.",
-      'secAct.report.sheet.notRemoved': "The visit is not removed automatically.",
+      'secAct.report.sheet.body':
+          "We will record a report for FitFlex support to review.",
+      'secAct.report.sheet.notRemoved':
+          "The visit is not removed automatically.",
       'secAct.report.sheet.secure': "Report and secure my account",
-      'secAct.report.sheet.secureHint': "Signs you out on every device. If you sign in with a PIN, you then set a new one with Forgot PIN.",
+      'secAct.report.sheet.secureHint':
+          "Signs you out on every device. If you sign in with a PIN, you then set a new one with Forgot PIN.",
       'secAct.report.sheet.only': "Report only",
-      'secAct.report.sheet.onlyHint': "Sends the report. Nothing else changes on your account.",
+      'secAct.report.sheet.onlyHint':
+          "Sends the report. Nothing else changes on your account.",
       'secAct.report.status.open': "Reported",
       'secAct.report.status.acknowledged': "Being reviewed",
       'secAct.report.status.resolved': "Reviewed",
       'secAct.report.done': "Report sent. FitFlex support will review it.",
-      'secAct.report.limited': "Report recorded. Your account was already secured recently, so nothing more was changed.",
-      'secAct.report.failed': "Report recorded, but we could not secure your account.",
-      'secAct.report.failedChangePin': "Report recorded, but we could not secure your account. Change your PIN now.",
-      'secAct.report.failedForgotPin': "Report recorded, but we could not finish securing your account. Your PIN no longer works. Set a new one with Forgot PIN.",
+      'secAct.report.limited':
+          "Report recorded. Your account was already secured recently, so nothing more was changed.",
+      'secAct.report.failed':
+          "Report recorded, but we could not secure your account.",
+      'secAct.report.failedChangePin':
+          "Report recorded, but we could not secure your account. Change your PIN now.",
+      'secAct.report.failedForgotPin':
+          "Report recorded, but we could not finish securing your account. Your PIN no longer works. Set a new one with Forgot PIN.",
       'secAct.report.failedRetry': "Try securing again",
-      'secAct.report.failedSupport': "Report recorded, but we could not secure your account. Contact FitFlex support.",
-      'secAct.report.support': "Trying again here will not secure your account. Contact FitFlex support.",
+      'secAct.report.failedSupport':
+          "Report recorded, but we could not secure your account. Contact FitFlex support.",
+      'secAct.report.support':
+          "Trying again here will not secure your account. Contact FitFlex support.",
       'secAct.report.retryWait': "Wait a minute, then try again.",
       'secAct.report.signedOut.title': "You have been signed out",
-      'secAct.report.signedOut.pin': "Report recorded and your account is secured. You are signed out on every device. To sign in, use Forgot PIN and set a new PIN.",
-      'secAct.report.signedOut.again': "Report recorded and your account is secured. You are signed out on every device. Sign in again to continue.",
+      'secAct.report.signedOut.pin':
+          "Report recorded and your account is secured. You are signed out on every device. To sign in, use Forgot PIN and set a new PIN.",
+      'secAct.report.signedOut.again':
+          "Report recorded and your account is secured. You are signed out on every device. Sign in again to continue.",
       'secAct.report.signedOut.action': "Go to sign in",
-      'secAct.report.err.limit': "You have sent the most reports allowed for now. Try again later.",
-      'secAct.report.err.limitMinute': "You have sent the most reports allowed for now. Try again in about a minute.",
-      'secAct.report.err.limitMinutes': "You have sent the most reports allowed for now. Try again in about {n} minutes.",
-      'secAct.report.err.limitHour': "You have sent the most reports allowed for now. Try again in about an hour.",
-      'secAct.report.err.limitHours': "You have sent the most reports allowed for now. Try again in about {n} hours.",
-      'secAct.report.err.unavailable': "Reporting is not available for this check-in.",
+      'secAct.report.err.limit':
+          "You have sent the most reports allowed for now. Try again later.",
+      'secAct.report.err.limitMinute':
+          "You have sent the most reports allowed for now. Try again in about a minute.",
+      'secAct.report.err.limitMinutes':
+          "You have sent the most reports allowed for now. Try again in about {n} minutes.",
+      'secAct.report.err.limitHour':
+          "You have sent the most reports allowed for now. Try again in about an hour.",
+      'secAct.report.err.limitHours':
+          "You have sent the most reports allowed for now. Try again in about {n} hours.",
+      'secAct.report.err.unavailable':
+          "Reporting is not available for this check-in.",
       'secAct.report.err.failed': "We couldn't send your report. Try again.",
-      'secAct.report.err.retryFailed': "We could not reach FitFlex to secure your account. Try again.",
-      'secAct.report.err.network': "No connection. Check your internet and try again.",
+      'secAct.report.err.retryFailed':
+          "We could not reach FitFlex to secure your account. Try again.",
+      'secAct.report.err.network':
+          "No connection. Check your internet and try again.",
       'inbox.filter.all': 'All',
       'inbox.filter.membership': 'Membership',
       'inbox.filter.payments': 'Payments',
@@ -6900,6 +6923,8 @@ class FFLocale extends ChangeNotifier {
       'events.claim.verify': 'Verify {masked} to claim',
       'events.claim.emailNotYet':
           'Email verification isn\'t available in the app yet; ask {name} to use your phone number instead.',
+      'events.claim.phoneNotYet':
+          'Phone codes can\'t be sent right now. Try again later, or ask {name} for help.',
       'events.claim.signIn': 'Sign in to claim your place',
       'events.reg.title': 'Registration',
       'events.reg.ticket': 'Ticket',
@@ -7868,8 +7893,7 @@ class FFLocale extends ChangeNotifier {
       'vendor.permission.purchases': 'Suppliers and stock in',
       'vendor.permission.purchasesHint':
           'Suppliers, receiving stock, cost prices from deliveries and what you owe',
-      'vendor.permission.import':
-          'Data import',
+      'vendor.permission.import': 'Data import',
       'vendor.permission.importHint':
           'Lets them add products and stock counts from a file, even without Products.',
       'vendor.stock.reason.stock_in': 'Received from supplier',
@@ -7878,13 +7902,16 @@ class FFLocale extends ChangeNotifier {
       'vendor.stock.note.variantGone': 'This option no longer exists',
       'vendor.purchases.qtyFor': 'Quantity received for {name}',
       'vendor.purchases.variantCountOne': '{n} variant',
-      'vendor.purchases.confirmTitleOne': 'Receive {units} item from {supplier}?',
+      'vendor.purchases.confirmTitleOne':
+          'Receive {units} item from {supplier}?',
       'vendor.purchases.confirmTitleNoSupplierOne': 'Receive {units} item?',
-      'vendor.purchases.voidPaymentsOne': 'The {n} payment recorded on it ({amount}) is voided too. Get any money back from the supplier yourself.',
+      'vendor.purchases.voidPaymentsOne':
+          'The {n} payment recorded on it ({amount}) is voided too. Get any money back from the supplier yourself.',
       'vendor.purchases.inst.overdueOne': 'Overdue {n} day',
       'vendor.purchases.inst.dueInOne': 'Due in {n} day',
       'vendor.purchases.costChangesOne': 'Cost price changes for {n} item',
-      'vendor.suppliers.boughtOne': 'Bought {amount} in {n} delivery · paid {paid}',
+      'vendor.suppliers.boughtOne':
+          'Bought {amount} in {n} delivery · paid {paid}',
       'vendor.purchases.lastCostNoSupplier': 'Last time: {amount}, {date}',
       'vendor.purchases.qtyForValue': 'Quantity received for {name}, {qty}',
       'vendor.purchases.unitCostForValue':
@@ -8184,8 +8211,7 @@ class FFLocale extends ChangeNotifier {
           'Upload a CSV file to add many products or stock counts at once.',
       'vendor.import.noName': 'Unnamed file',
       'vendor.import.rowsTotal': 'Rows: {n}',
-      'vendor.import.status.mapping_required':
-          'Match columns',
+      'vendor.import.status.mapping_required': 'Match columns',
       'vendor.import.status.ready': 'Ready to import',
       'vendor.import.status.applying': 'Importing',
       'vendor.import.status.applied': 'Imported',
@@ -8221,10 +8247,8 @@ class FFLocale extends ChangeNotifier {
       'vendor.import.template.download': 'Download template',
       'vendor.import.file.hint':
           'CSV file saved as UTF-8, up to {size} and {rows} rows.',
-      'vendor.import.unit.mb':
-          '{n} MB',
-      'vendor.import.unit.kb':
-          '{n} KB',
+      'vendor.import.unit.mb': '{n} MB',
+      'vendor.import.unit.kb': '{n} KB',
       'vendor.import.file.pick': 'Choose CSV file',
       'vendor.import.file.change': 'Choose another file',
       'vendor.import.file.spreadsheet':
@@ -8246,8 +8270,7 @@ class FFLocale extends ChangeNotifier {
       'vendor.import.match.synonym': 'Similar name',
       'vendor.import.match.fuzzy': 'Close spelling, needs confirming',
       'vendor.import.match.none': 'No match',
-      'vendor.import.count.valid':
-          'Ready rows',
+      'vendor.import.count.valid': 'Ready rows',
       'vendor.import.count.needs_review': 'Rows to review',
       'vendor.import.count.invalid': 'Invalid rows',
       'vendor.import.count.total': 'All rows',
@@ -8264,8 +8287,7 @@ class FFLocale extends ChangeNotifier {
       'vendor.import.rowNo': 'Row {n}',
       'vendor.import.rowStatus.invalid': 'Invalid',
       'vendor.import.rowStatus.needs_review': 'Needs review',
-      'vendor.import.rowStatus.valid':
-          'Ready',
+      'vendor.import.rowStatus.valid': 'Ready',
       'vendor.import.rowStatus.failed': 'Failed',
       'vendor.import.rowError': 'This row could not be imported.',
       'vendor.import.issue.generic': 'This row has a problem.',
@@ -8316,12 +8338,10 @@ class FFLocale extends ChangeNotifier {
       'vendor.import.result.profile':
           'Empty profile fields were filled. Nothing was published.',
       'vendor.import.result.viewProducts': 'Go to Products',
-      'vendor.import.result.retry':
-          'Retry failed rows',
+      'vendor.import.result.retry': 'Retry failed rows',
       'vendor.import.result.newImport': 'New import',
       'vendor.import.result.rowsTitle': 'Rows to check',
-      'vendor.import.errorsCsv':
-          'Download problems file',
+      'vendor.import.errorsCsv': 'Download problems file',
       'vendor.import.errorsCsv.help':
           'The file lists the problems found when your rows were checked. Rows that failed while importing are listed on this screen.',
       'vendor.import.expired.title': 'This import has expired',
@@ -8391,7 +8411,8 @@ class FFLocale extends ChangeNotifier {
       'vendor.import.err.empty': 'The file has no data rows.',
       // Vendor tools · S8 (barcodes).
       'vendor.barcodes.title': 'Barcodes',
-      'vendor.barcodes.help': 'Scan or type the code printed on the item. Customers never see it.',
+      'vendor.barcodes.help':
+          'Scan or type the code printed on the item. Customers never see it.',
       'vendor.barcodes.field': 'Barcode',
       'vendor.barcodes.add': 'Add barcode',
       'vendor.barcodes.for': 'For',
@@ -8402,24 +8423,33 @@ class FFLocale extends ChangeNotifier {
       'vendor.barcodes.remove': 'Remove barcode {code}',
       'vendor.barcodes.rowLabel': 'Barcode {code}, {for}',
       'vendor.barcodes.dialogTitle': 'Barcodes for {name}',
-      'vendor.barcodes.scannerHint': 'A USB scanner types the code and presses Enter.',
+      'vendor.barcodes.scannerHint':
+          'A USB scanner types the code and presses Enter.',
       'vendor.barcodes.saved': 'Barcodes saved.',
-      'vendor.barcodes.removedWithVariant': '{n} barcodes were removed with the variant.',
-      'vendor.barcodes.removedWithVariantOne': '1 barcode was removed with the variant.',
+      'vendor.barcodes.removedWithVariant':
+          '{n} barcodes were removed with the variant.',
+      'vendor.barcodes.removedWithVariantOne':
+          '1 barcode was removed with the variant.',
       'vendor.barcodes.unavailable': 'Barcodes aren\'t available right now.',
-      'vendor.barcodes.notSaved': 'Your other changes were saved. The barcodes above were not.',
-      'vendor.barcodes.notSavedNew': 'The product was saved without its barcodes. Add them later in the product form.',
+      'vendor.barcodes.notSaved':
+          'Your other changes were saved. The barcodes above were not.',
+      'vendor.barcodes.notSavedNew':
+          'The product was saved without its barcodes. Add them later in the product form.',
       'vendor.barcodes.discardTitle': 'Discard changes to barcodes?',
       'vendor.barcodes.err.tooShort': 'A barcode has at least 4 characters.',
       'vendor.barcodes.err.tooLong': 'A barcode has at most 48 characters.',
-      'vendor.barcodes.err.badChars': 'Use letters, numbers and symbols only, with no spaces.',
-      'vendor.barcodes.err.checkDigit': 'This number doesn\'t look right. Check the last digit.',
+      'vendor.barcodes.err.badChars':
+          'Use letters, numbers and symbols only, with no spaces.',
+      'vendor.barcodes.err.checkDigit':
+          'This number doesn\'t look right. Check the last digit.',
       'vendor.barcodes.err.duplicate': 'This barcode is already in the list.',
       'vendor.barcodes.err.inUse': 'Already on {name}.',
       'vendor.barcodes.err.inUseRetry': 'This barcode is in use. Try again.',
-      'vendor.barcodes.err.saveConflict': 'This product was changed at the same time. Try again.',
+      'vendor.barcodes.err.saveConflict':
+          'This product was changed at the same time. Try again.',
       'vendor.barcodes.err.tooMany': 'A product can have up to {max} barcodes.',
-      'vendor.barcodes.err.variantGone': 'The variant {variant} no longer exists. Choose again.',
+      'vendor.barcodes.err.variantGone':
+          'The variant {variant} no longer exists. Choose again.',
       'vendor.scan.open': 'Scan barcode',
       'vendor.scan.findProduct': 'Find a product by scanning',
       'vendor.scan.scanItems': 'Scan items',
@@ -8446,25 +8476,30 @@ class FFLocale extends ChangeNotifier {
       'vendor.scan.oneMoreScanned': 'One more {name}, last scanned',
       'vendor.scan.oneFewerScanned': 'One fewer {name}, last scanned',
       'vendor.scan.notFound': 'No product has the code {code}.',
-      'vendor.scan.notFoundOffline': '{code} isn\'t in the saved product list. Search by name, or try again when you\'re online.',
+      'vendor.scan.notFoundOffline':
+          '{code} isn\'t in the saved product list. Search by name, or try again when you\'re online.',
       'vendor.scan.addToProduct': 'Add this code to a product',
       'vendor.scan.createProduct': 'New product with this code',
       'vendor.scan.searchByName': 'Search by name',
       'vendor.scan.again': 'Scan again',
-      'vendor.scan.askProducts': 'Ask someone who manages products to add this code.',
+      'vendor.scan.askProducts':
+          'Ask someone who manages products to add this code.',
       'vendor.scan.chooseProduct': 'Choose the product',
       'vendor.scan.confirmAddTitle': 'Add code {code} to {name}?',
       'vendor.scan.confirmAdd': 'Add code',
       'vendor.scan.codeAdded': 'Code added to {name}.',
-      'vendor.scan.pickMatch': 'More than one product has this code. Choose one.',
-      'vendor.scan.archived': '{name} is archived. Restore it in Products first.',
+      'vendor.scan.pickMatch':
+          'More than one product has this code. Choose one.',
+      'vendor.scan.archived':
+          '{name} is archived. Restore it in Products first.',
       'vendor.scan.archivedBadge': 'Archived',
       'vendor.scan.outOfStock': '{name} is out of stock.',
       'vendor.scan.notProduct': 'This isn\'t a product barcode.',
       'vendor.scan.rateLimited': 'Too many scans. Wait {s} seconds.',
       'vendor.scan.rateLimitedOne': 'Too many scans. Wait 1 second.',
       'vendor.scan.lookupFailed': 'Couldn\'t check this code. Try again.',
-      'vendor.scan.noAccess': 'You don\'t have access to products. Ask the owner.',
+      'vendor.scan.noAccess':
+          'You don\'t have access to products. Ask the owner.',
       'vendor.scan.stockNow': 'Stock now: {n}',
       'vendor.scan.countStock': 'Count stock',
       'vendor.scan.adjustStock': 'Adjust stock',
@@ -8475,10 +8510,14 @@ class FFLocale extends ChangeNotifier {
       'vendor.scan.countedOne': '1 counted',
       'vendor.scan.counted': '{n} counted',
       'vendor.scan.otherProduct': 'That\'s {name}. Save this count first.',
-      'vendor.scan.camera.denied': 'Camera access is off. Allow the camera for FitFlex in your settings, or type the code.',
-      'vendor.scan.camera.unsupported': 'This device can\'t scan here. Type the code or use a USB scanner.',
-      'vendor.scan.camera.insecure': 'The camera works only on a secure (https) page. Type the code instead.',
-      'vendor.scan.camera.error': 'The camera couldn\'t start. Try again, or type the code.',
+      'vendor.scan.camera.denied':
+          'Camera access is off. Allow the camera for FitFlex in your settings, or type the code.',
+      'vendor.scan.camera.unsupported':
+          'This device can\'t scan here. Type the code or use a USB scanner.',
+      'vendor.scan.camera.insecure':
+          'The camera works only on a secure (https) page. Type the code instead.',
+      'vendor.scan.camera.error':
+          'The camera couldn\'t start. Try again, or type the code.',
       // Structural localization (mobile#62): account and enquiry statuses, sign-in
       // errors, name fallbacks, nationality list, run channel name.
       'wire.status.pending': 'Pending',
@@ -8644,22 +8683,17 @@ class FFLocale extends ChangeNotifier {
           "Too many attempts. Wait a while and try again.",
       'gymPass.error.cannotModifyBuyer':
           "The person who bought the pass can't be changed.",
-      'gymPass.error.notAllowed':
-          "You can't do this.",
-      'gymPass.status.unknown':
-          "Unknown",
-      'gymPass.person.unknown':
-          "Unknown",
+      'gymPass.error.notAllowed': "You can't do this.",
+      'gymPass.status.unknown': "Unknown",
+      'gymPass.person.unknown': "Unknown",
       'gymPass.payLater':
           "Your pass was requested, but the payment did not finish. Finish the payment from My gym passes.",
-      'gymPass.closeSheet':
-          "Close",
+      'gymPass.closeSheet': "Close",
       'gymPass.error.priceChanged':
           "The price changed to {amount}. Check it and tap Buy again to confirm.",
       'gymPass.error.priceChangedGeneric':
           "The price changed. Check the new price and tap Buy again to confirm.",
-      'gymPass.invite.sentByMessage':
-          "The invitation was sent by message.",
+      'gymPass.invite.sentByMessage': "The invitation was sent by message.",
     },
     'sw': {
       // TODO(sw-review): Programmes P1 summary. [SW-PENDING] = English placeholder.
@@ -8676,11 +8710,13 @@ class FFLocale extends ChangeNotifier {
       // [SW-PENDING] = English placeholder awaiting a native-speaker translation.
       'programmes.dayOf': "[SW-PENDING] Day {n} of {N}",
       'programmes.progress': "[SW-PENDING] Programme progress",
-      'programmes.doneSoFar': "[SW-PENDING] {n} of {total} training days done so far",
+      'programmes.doneSoFar':
+          "[SW-PENDING] {n} of {total} training days done so far",
       'programmes.streak': "[SW-PENDING] {n}-day streak",
       'programmes.todayTitle': "[SW-PENDING] Today",
       'programmes.restDay': "[SW-PENDING] Rest day",
-      'programmes.gymToday': "[SW-PENDING] Gym day: check in at any FitFlex gym today.",
+      'programmes.gymToday':
+          "[SW-PENDING] Gym day: check in at any FitFlex gym today.",
       'programmes.seeSuggested': "[SW-PENDING] See suggested workout",
       'programmes.doneCheckin': "[SW-PENDING] Done: checked in",
       'programmes.doneCheckinAt': "[SW-PENDING] Done: checked in at {time}",
@@ -8693,7 +8729,8 @@ class FFLocale extends ChangeNotifier {
       'programmes.state.rest': "[SW-PENDING] Rest",
       'programmes.stop': "[SW-PENDING] Stop programme",
       'programmes.stopTitle': "[SW-PENDING] Stop this programme?",
-      'programmes.stopBody': "[SW-PENDING] Workouts you haven't started are removed. Ones you've finished stay in your history.",
+      'programmes.stopBody':
+          "[SW-PENDING] Workouts you haven't started are removed. Ones you've finished stay in your history.",
       'workout.rest': "[SW-PENDING] Rest {time}",
       'workout.addRest': "[SW-PENDING] +15 s",
       'workout.addRestLabel': "[SW-PENDING] Add 15 seconds of rest",
@@ -8703,7 +8740,8 @@ class FFLocale extends ChangeNotifier {
       'workout.restLeft': "[SW-PENDING] {n} seconds of rest left",
       'workout.watchClip': "[SW-PENDING] Watch clip",
       'workout.clipTitle': "[SW-PENDING] Opens in your video player",
-      'workout.clipBody': "[SW-PENDING] Clips use mobile data. Use Wi-Fi if you can.",
+      'workout.clipBody':
+          "[SW-PENDING] Clips use mobile data. Use Wi-Fi if you can.",
       'workout.clipDontShow': "[SW-PENDING] Don't show again",
       'workout.clipOpen': "[SW-PENDING] Open clip",
       'workout.clipFailed': "[SW-PENDING] The clip couldn't be opened.",
@@ -8711,7 +8749,8 @@ class FFLocale extends ChangeNotifier {
       // TODO(sw-review): Programmes P1 (M1).
       // [SW-PENDING] = English placeholder awaiting a native-speaker translation.
       'programmes.title': "[SW-PENDING] Programmes",
-      'programmes.tileSubtitle': "[SW-PENDING] Free day-by-day plans for home and gym",
+      'programmes.tileSubtitle':
+          "[SW-PENDING] Free day-by-day plans for home and gym",
       'programmes.browse': "[SW-PENDING] Browse programmes",
       'programmes.back': "[SW-PENDING] Training",
       'programmes.emptyTitle': "[SW-PENDING] No programmes yet",
@@ -8727,9 +8766,11 @@ class FFLocale extends ChangeNotifier {
       'programmes.length.28': "[SW-PENDING] 28+ days",
       'programmes.days': "[SW-PENDING] {n} days",
       'programmes.free': "[SW-PENDING] Free",
-      'programmes.dayMix': "[SW-PENDING] {gym} gym days, {home} home days, {rest} rest days",
+      'programmes.dayMix':
+          "[SW-PENDING] {gym} gym days, {home} home days, {rest} rest days",
       'programmes.more': "[SW-PENDING] +{n}",
-      'programmes.onProgramme': "[SW-PENDING] You're on {title} · Day {n} of {N}",
+      'programmes.onProgramme':
+          "[SW-PENDING] You're on {title} · Day {n} of {N}",
       'programmes.stat.gym': "[SW-PENDING] Gym days",
       'programmes.stat.home': "[SW-PENDING] Home days",
       'programmes.stat.rest': "[SW-PENDING] Rest days",
@@ -8751,17 +8792,24 @@ class FFLocale extends ChangeNotifier {
       'programmes.endsOn': "[SW-PENDING] Ends on {date}.",
       'programmes.startButton': "[SW-PENDING] Start",
       'programmes.replaceTitle': "[SW-PENDING] Replace your current plan?",
-      'programmes.replaceBody': "[SW-PENDING] You're on {plan}. Starting {programme} ends it. Workouts you've finished stay in your history.",
-      'programmes.replaceTrainer': "[SW-PENDING] This plan was made by {trainer}.",
+      'programmes.replaceBody':
+          "[SW-PENDING] You're on {plan}. Starting {programme} ends it. Workouts you've finished stay in your history.",
+      'programmes.replaceTrainer':
+          "[SW-PENDING] This plan was made by {trainer}.",
       'programmes.replace': "[SW-PENDING] Replace plan",
       'programmes.keep': "[SW-PENDING] Keep my plan",
       'programmes.started': "[SW-PENDING] Programme started",
-      'programmes.unavailable': "[SW-PENDING] This programme is no longer available",
+      'programmes.unavailable':
+          "[SW-PENDING] This programme is no longer available",
       'programmes.notAvailable': "[SW-PENDING] Not available",
-      'programmes.notAvailableBody': "[SW-PENDING] Programmes aren't available right now.",
-      'programmes.startInPast': "[SW-PENDING] The start date can't be in the past.",
-      'programmes.startTooFar': "[SW-PENDING] Pick a start date within the next 30 days.",
-      'programmes.failed': "[SW-PENDING] Something went wrong. Please try again.",
+      'programmes.notAvailableBody':
+          "[SW-PENDING] Programmes aren't available right now.",
+      'programmes.startInPast':
+          "[SW-PENDING] The start date can't be in the past.",
+      'programmes.startTooFar':
+          "[SW-PENDING] Pick a start date within the next 30 days.",
+      'programmes.failed':
+          "[SW-PENDING] Something went wrong. Please try again.",
       'programmes.loadFailed': "[SW-PENDING] Programmes couldn't be loaded.",
       'programmes.retry': "[SW-PENDING] Try again",
       'app.title': 'FitFlex',
@@ -12611,54 +12659,84 @@ class FFLocale extends ChangeNotifier {
       'inbox.loadFailed': 'Imeshindikana kupakia ujumbe wako',
       'secAct.title': "Shughuli za usalama",
       'secAct.tile.subtitle': "Kujiandikisha kupitia kivinjari",
-      'secAct.intro': "Hapa unaona kujiandikisha gym kupitia kivinjari kwa akaunti yako.",
+      'secAct.intro':
+          "Hapa unaona kujiandikisha gym kupitia kivinjari kwa akaunti yako.",
       'secAct.row.title': "Kuingia gym kupitia kivinjari", // TODO(sw-review)
       'secAct.row.gymUnknown': "gym ya FitFlex",
       'secAct.status.inbox': "Tahadhari ilitumwa",
       'secAct.status.recorded': "Imerekodiwa",
       'secAct.kind.other': "Tukio la usalama",
       'secAct.empty.title': "Hakuna cha kukagua",
-      'secAct.empty.body': "Mtu akijiandikisha gym kupitia kivinjari kwa akaunti yako, utaliona hapa.",
+      'secAct.empty.body':
+          "Mtu akijiandikisha gym kupitia kivinjari kwa akaunti yako, utaliona hapa.",
       'secAct.off.title': "Bado haipatikani",
       'secAct.off.body': "Shughuli za usalama bado hazijawashwa.",
       'secAct.loadMore': "Pakia zaidi",
-      'secAct.loadFailed': "Imeshindikana kupakia shughuli zako za usalama", // TODO(sw-review)
+      'secAct.loadFailed':
+          "Imeshindikana kupakia shughuli zako za usalama", // TODO(sw-review)
       'secAct.review': "Kagua shughuli",
       // Ripoti ya "Sikuwa mimi" (S4c). Swahili drafts for native review.
       'secAct.report.action': "Sikuwa mimi", // TODO(sw-review)
-      'secAct.report.actionHint': "Ripoti kujiandikisha huku kwa timu ya msaada ya FitFlex", // TODO(sw-review)
-      'secAct.report.sheet.title': "Ripoti kujiandikisha huku", // TODO(sw-review)
-      'secAct.report.sheet.body': "Tutarekodi ripoti, na timu ya msaada ya FitFlex itaipitia.", // TODO(sw-review)
-      'secAct.report.sheet.notRemoved': "Ziara haiondolewi kiotomatiki.", // TODO(sw-review)
-      'secAct.report.sheet.secure': "Ripoti na linda akaunti yangu", // TODO(sw-review)
-      'secAct.report.sheet.secureHint': "Utatolewa kwenye kila kifaa. Kama unaingia kwa PIN, kisha utaweka PIN mpya kupitia Umesahau PIN.", // TODO(sw-review)
+      'secAct.report.actionHint':
+          "Ripoti kujiandikisha huku kwa timu ya msaada ya FitFlex", // TODO(sw-review)
+      'secAct.report.sheet.title':
+          "Ripoti kujiandikisha huku", // TODO(sw-review)
+      'secAct.report.sheet.body':
+          "Tutarekodi ripoti, na timu ya msaada ya FitFlex itaipitia.", // TODO(sw-review)
+      'secAct.report.sheet.notRemoved':
+          "Ziara haiondolewi kiotomatiki.", // TODO(sw-review)
+      'secAct.report.sheet.secure':
+          "Ripoti na linda akaunti yangu", // TODO(sw-review)
+      'secAct.report.sheet.secureHint':
+          "Utatolewa kwenye kila kifaa. Kama unaingia kwa PIN, kisha utaweka PIN mpya kupitia Umesahau PIN.", // TODO(sw-review)
       'secAct.report.sheet.only': "Ripoti tu", // TODO(sw-review)
-      'secAct.report.sheet.onlyHint': "Inatuma ripoti. Hakuna kingine kinachobadilika kwenye akaunti yako.", // TODO(sw-review)
+      'secAct.report.sheet.onlyHint':
+          "Inatuma ripoti. Hakuna kingine kinachobadilika kwenye akaunti yako.", // TODO(sw-review)
       'secAct.report.status.open': "Imeripotiwa", // TODO(sw-review)
       'secAct.report.status.acknowledged': "Inapitiwa", // TODO(sw-review)
       'secAct.report.status.resolved': "Imepitiwa", // TODO(sw-review)
-      'secAct.report.done': "Ripoti imetumwa. Timu ya msaada ya FitFlex itaipitia.", // TODO(sw-review)
-      'secAct.report.limited': "Ripoti imerekodiwa. Akaunti yako ililindwa hivi karibuni, kwa hiyo hakuna kingine kilichobadilishwa.", // TODO(sw-review)
-      'secAct.report.failed': "Ripoti imerekodiwa, lakini hatukuweza kulinda akaunti yako.", // TODO(sw-review)
-      'secAct.report.failedChangePin': "Ripoti imerekodiwa, lakini hatukuweza kulinda akaunti yako. Badilisha PIN yako sasa.", // TODO(sw-review)
-      'secAct.report.failedForgotPin': "Ripoti imerekodiwa, lakini hatukuweza kumaliza kulinda akaunti yako. PIN yako haifanyi kazi tena. Weka PIN mpya kupitia Umesahau PIN.", // TODO(sw-review)
+      'secAct.report.done':
+          "Ripoti imetumwa. Timu ya msaada ya FitFlex itaipitia.", // TODO(sw-review)
+      'secAct.report.limited':
+          "Ripoti imerekodiwa. Akaunti yako ililindwa hivi karibuni, kwa hiyo hakuna kingine kilichobadilishwa.", // TODO(sw-review)
+      'secAct.report.failed':
+          "Ripoti imerekodiwa, lakini hatukuweza kulinda akaunti yako.", // TODO(sw-review)
+      'secAct.report.failedChangePin':
+          "Ripoti imerekodiwa, lakini hatukuweza kulinda akaunti yako. Badilisha PIN yako sasa.", // TODO(sw-review)
+      'secAct.report.failedForgotPin':
+          "Ripoti imerekodiwa, lakini hatukuweza kumaliza kulinda akaunti yako. PIN yako haifanyi kazi tena. Weka PIN mpya kupitia Umesahau PIN.", // TODO(sw-review)
       'secAct.report.failedRetry': "Jaribu kulinda tena", // TODO(sw-review)
-      'secAct.report.failedSupport': "Ripoti imerekodiwa, lakini hatukuweza kulinda akaunti yako. Wasiliana na timu ya msaada ya FitFlex.", // TODO(sw-review)
-      'secAct.report.support': "Kujaribu tena hapa hakutalinda akaunti yako. Wasiliana na timu ya msaada ya FitFlex.", // TODO(sw-review)
-      'secAct.report.retryWait': "Subiri dakika moja kisha ujaribu tena.", // TODO(sw-review)
-      'secAct.report.signedOut.title': "Umetolewa kwenye akaunti", // TODO(sw-review)
-      'secAct.report.signedOut.pin': "Ripoti imerekodiwa na akaunti yako imelindwa. Umetolewa kwenye kila kifaa. Ili kuingia, tumia Umesahau PIN kisha weka PIN mpya.", // TODO(sw-review)
-      'secAct.report.signedOut.again': "Ripoti imerekodiwa na akaunti yako imelindwa. Umetolewa kwenye kila kifaa. Ingia tena ili kuendelea.", // TODO(sw-review)
+      'secAct.report.failedSupport':
+          "Ripoti imerekodiwa, lakini hatukuweza kulinda akaunti yako. Wasiliana na timu ya msaada ya FitFlex.", // TODO(sw-review)
+      'secAct.report.support':
+          "Kujaribu tena hapa hakutalinda akaunti yako. Wasiliana na timu ya msaada ya FitFlex.", // TODO(sw-review)
+      'secAct.report.retryWait':
+          "Subiri dakika moja kisha ujaribu tena.", // TODO(sw-review)
+      'secAct.report.signedOut.title':
+          "Umetolewa kwenye akaunti", // TODO(sw-review)
+      'secAct.report.signedOut.pin':
+          "Ripoti imerekodiwa na akaunti yako imelindwa. Umetolewa kwenye kila kifaa. Ili kuingia, tumia Umesahau PIN kisha weka PIN mpya.", // TODO(sw-review)
+      'secAct.report.signedOut.again':
+          "Ripoti imerekodiwa na akaunti yako imelindwa. Umetolewa kwenye kila kifaa. Ingia tena ili kuendelea.", // TODO(sw-review)
       'secAct.report.signedOut.action': "Ingia", // TODO(sw-review)
-      'secAct.report.err.limit': "Umefikia idadi ya ripoti zinazoruhusiwa kwa sasa. Jaribu tena baadaye.", // TODO(sw-review)
-      'secAct.report.err.limitMinute': "Umefikia idadi ya ripoti zinazoruhusiwa kwa sasa. Jaribu tena baada ya takriban dakika moja.", // TODO(sw-review)
-      'secAct.report.err.limitMinutes': "Umefikia idadi ya ripoti zinazoruhusiwa kwa sasa. Jaribu tena baada ya takriban dakika {n}.", // TODO(sw-review)
-      'secAct.report.err.limitHour': "Umefikia idadi ya ripoti zinazoruhusiwa kwa sasa. Jaribu tena baada ya takriban saa moja.", // TODO(sw-review)
-      'secAct.report.err.limitHours': "Umefikia idadi ya ripoti zinazoruhusiwa kwa sasa. Jaribu tena baada ya takriban saa {n}.", // TODO(sw-review)
-      'secAct.report.err.unavailable': "Kuripoti hakupatikani kwa kujiandikisha huku.", // TODO(sw-review)
-      'secAct.report.err.failed': "Hatukuweza kutuma ripoti yako. Jaribu tena.", // TODO(sw-review)
-      'secAct.report.err.retryFailed': "Hatukuweza kuwasiliana na FitFlex ili kulinda akaunti yako. Jaribu tena.", // TODO(sw-review)
-      'secAct.report.err.network': "Hakuna intaneti. Angalia intaneti yako kisha ujaribu tena.", // TODO(sw-review)
+      'secAct.report.err.limit':
+          "Umefikia idadi ya ripoti zinazoruhusiwa kwa sasa. Jaribu tena baadaye.", // TODO(sw-review)
+      'secAct.report.err.limitMinute':
+          "Umefikia idadi ya ripoti zinazoruhusiwa kwa sasa. Jaribu tena baada ya takriban dakika moja.", // TODO(sw-review)
+      'secAct.report.err.limitMinutes':
+          "Umefikia idadi ya ripoti zinazoruhusiwa kwa sasa. Jaribu tena baada ya takriban dakika {n}.", // TODO(sw-review)
+      'secAct.report.err.limitHour':
+          "Umefikia idadi ya ripoti zinazoruhusiwa kwa sasa. Jaribu tena baada ya takriban saa moja.", // TODO(sw-review)
+      'secAct.report.err.limitHours':
+          "Umefikia idadi ya ripoti zinazoruhusiwa kwa sasa. Jaribu tena baada ya takriban saa {n}.", // TODO(sw-review)
+      'secAct.report.err.unavailable':
+          "Kuripoti hakupatikani kwa kujiandikisha huku.", // TODO(sw-review)
+      'secAct.report.err.failed':
+          "Hatukuweza kutuma ripoti yako. Jaribu tena.", // TODO(sw-review)
+      'secAct.report.err.retryFailed':
+          "Hatukuweza kuwasiliana na FitFlex ili kulinda akaunti yako. Jaribu tena.", // TODO(sw-review)
+      'secAct.report.err.network':
+          "Hakuna intaneti. Angalia intaneti yako kisha ujaribu tena.", // TODO(sw-review)
       'inbox.filter.all': 'Zote',
       'inbox.filter.membership': 'Uanachama',
       'inbox.filter.payments': 'Malipo',
@@ -15590,6 +15668,8 @@ class FFLocale extends ChangeNotifier {
       'events.claim.verify': 'Thibitisha {masked} ili uchukue',
       'events.claim.emailNotYet':
           'Uthibitisho wa barua pepe bado haupatikani kwenye app; muombe {name} atumie namba yako ya simu badala yake.',
+      'events.claim.phoneNotYet':
+          '[SW-PENDING] Phone codes can\'t be sent right now. Try again later, or ask {name} for help.',
       'events.claim.signIn': 'Ingia ili uchukue tiketi yako',
       'events.reg.title': 'Usajili',
       'events.reg.ticket': 'Tiketi',
@@ -16590,8 +16670,7 @@ class FFLocale extends ChangeNotifier {
       'vendor.permission.purchases': 'Wasambazaji na kupokea Stock',
       'vendor.permission.purchasesHint':
           'Wasambazaji, kupokea Stock, bei za kununua na madeni yako',
-      'vendor.permission.import':
-          'Kuingiza data',
+      'vendor.permission.import': 'Kuingiza data',
       'vendor.permission.importHint':
           'Inawawezesha kuongeza bidhaa na hesabu za Stock kutoka kwenye faili, hata bila ruhusa ya Bidhaa.',
       'vendor.stock.reason.stock_in': 'Imepokelewa kutoka kwa msambazaji',
@@ -16600,13 +16679,17 @@ class FFLocale extends ChangeNotifier {
       'vendor.stock.note.variantGone': 'Chaguo hili halipo tena',
       'vendor.purchases.qtyFor': 'Idadi iliyopokelewa ya {name}',
       'vendor.purchases.variantCountOne': 'Chaguo {n}',
-      'vendor.purchases.confirmTitleOne': 'Upokee bidhaa {units} kutoka kwa {supplier}?',
+      'vendor.purchases.confirmTitleOne':
+          'Upokee bidhaa {units} kutoka kwa {supplier}?',
       'vendor.purchases.confirmTitleNoSupplierOne': 'Upokee bidhaa {units}?',
-      'vendor.purchases.voidPaymentsOne': 'Malipo {n} yaliyorekodiwa ({amount}) yatabatilishwa pia. Dai pesa yako kutoka kwa msambazaji wewe mwenyewe.',
+      'vendor.purchases.voidPaymentsOne':
+          'Malipo {n} yaliyorekodiwa ({amount}) yatabatilishwa pia. Dai pesa yako kutoka kwa msambazaji wewe mwenyewe.',
       'vendor.purchases.inst.overdueOne': 'Imechelewa siku {n}',
       'vendor.purchases.inst.dueInOne': 'Inadaiwa baada ya siku {n}',
-      'vendor.purchases.costChangesOne': 'Bei ya kununua inabadilika kwa bidhaa {n}',
-      'vendor.suppliers.boughtOne': 'Umenunua {amount} kwa mzigo {n} · umelipa {paid}',
+      'vendor.purchases.costChangesOne':
+          'Bei ya kununua inabadilika kwa bidhaa {n}',
+      'vendor.suppliers.boughtOne':
+          'Umenunua {amount} kwa mzigo {n} · umelipa {paid}',
       'vendor.purchases.lastCostNoSupplier': 'Mara ya mwisho: {amount}, {date}',
       'vendor.purchases.qtyForValue': 'Idadi iliyopokelewa ya {name}, {qty}',
       'vendor.purchases.unitCostForValue':
@@ -16875,7 +16958,8 @@ class FFLocale extends ChangeNotifier {
       'vendor.suppliers.notFound': 'Msambazaji huyu hapatikani.',
       'vendor.purchases.offline':
           'Kupokea Stock kunahitaji intaneti. Rasimu yako imehifadhiwa.',
-      'vendor.purchases.offlineWrite': 'Hakuna intaneti. Hakuna kilichohifadhiwa; jaribu tena ukiwa na intaneti.',
+      'vendor.purchases.offlineWrite':
+          'Hakuna intaneti. Hakuna kilichohifadhiwa; jaribu tena ukiwa na intaneti.',
       'vendor.purchases.err.server':
           'Imeshindikana kuhifadhi. Hakuna kilichobadilishwa.',
       'vendor.purchases.err.productGone':
@@ -16900,14 +16984,14 @@ class FFLocale extends ChangeNotifier {
           'Chagua tarehe kati ya {earliest} na {latest}.',
       'vendor.purchases.err.tooLong':
           'Namba ya ankara au maelezo ni marefu mno.',
-      'vendor.purchases.err.hasOthersPayments': 'Mwombe mmiliki au admin abatilishe hii; ina malipo yaliyorekodiwa na mtu mwingine.',
+      'vendor.purchases.err.hasOthersPayments':
+          'Mwombe mmiliki au admin abatilishe hii; ina malipo yaliyorekodiwa na mtu mwingine.',
       'vendor.purchases.notFound': 'Mzigo huu haupatikani.',
       // Vendor smart import V3: Swahili is a draft for native review.
       'vendor.import.tile': 'Ingiza data ya biashara',
       'vendor.import.tileSubtitle':
           'Ongeza bidhaa, Stock au wasifu kutoka CSV.',
-      'vendor.import.title':
-          'Ingiza data',
+      'vendor.import.title': 'Ingiza data',
       'vendor.import.new': 'Uingizaji mpya',
       'vendor.import.loading': 'Inapakia uingizaji',
       'vendor.import.more': 'Onyesha zaidi',
@@ -16916,8 +17000,7 @@ class FFLocale extends ChangeNotifier {
           'Pakia faili ya CSV ili kuongeza bidhaa nyingi au hesabu za Stock kwa wakati mmoja.',
       'vendor.import.noName': 'Faili isiyo na jina',
       'vendor.import.rowsTotal': 'Safu mlalo: {n}',
-      'vendor.import.status.mapping_required':
-          'Unganisha safu wima',
+      'vendor.import.status.mapping_required': 'Unganisha safu wima',
       'vendor.import.status.ready': 'Tayari kuingizwa',
       'vendor.import.status.applying': 'Inaingizwa',
       'vendor.import.status.applied': 'Imeingizwa',
@@ -16947,17 +17030,14 @@ class FFLocale extends ChangeNotifier {
       'vendor.import.step.file': 'Faili yako ya CSV',
       'vendor.import.template.body':
           'Anza na kiolezo chetu ili safu wima ziendane. Chagua lugha yake.',
-      'vendor.import.template.english':
-          'English',
+      'vendor.import.template.english': 'English',
       'vendor.import.template.swahili': 'Kiswahili',
       'vendor.import.template.example': 'Jumuisha safu mlalo mbili za mfano',
       'vendor.import.template.download': 'Pakua kiolezo',
       'vendor.import.file.hint':
           'Faili ya CSV iliyohifadhiwa kama UTF-8, hadi {size} na safu mlalo {rows}.',
-      'vendor.import.unit.mb':
-          '{n} MB',
-      'vendor.import.unit.kb':
-          '{n} KB',
+      'vendor.import.unit.mb': '{n} MB',
+      'vendor.import.unit.kb': '{n} KB',
       'vendor.import.file.pick': 'Chagua faili ya CSV',
       'vendor.import.file.change': 'Chagua faili nyingine',
       'vendor.import.file.spreadsheet':
@@ -16979,8 +17059,7 @@ class FFLocale extends ChangeNotifier {
       'vendor.import.match.synonym': 'Jina linalofanana',
       'vendor.import.match.fuzzy': 'Tahajia ya karibu, inahitaji kuthibitishwa',
       'vendor.import.match.none': 'Hakuna linalolingana',
-      'vendor.import.count.valid':
-          'Safu mlalo tayari',
+      'vendor.import.count.valid': 'Safu mlalo tayari',
       'vendor.import.count.needs_review': 'Safu mlalo za kuhakiki',
       'vendor.import.count.invalid': 'Safu mlalo zisizo sahihi',
       'vendor.import.count.total': 'Safu mlalo zote',
@@ -16997,8 +17076,7 @@ class FFLocale extends ChangeNotifier {
       'vendor.import.rowNo': 'Safu mlalo {n}',
       'vendor.import.rowStatus.invalid': 'Si sahihi',
       'vendor.import.rowStatus.needs_review': 'Inahitaji kuhakikiwa',
-      'vendor.import.rowStatus.valid':
-          'Tayari',
+      'vendor.import.rowStatus.valid': 'Tayari',
       'vendor.import.rowStatus.failed': 'Imeshindikana',
       'vendor.import.rowError': 'Safu mlalo hii haikuweza kuingizwa.',
       'vendor.import.issue.generic': 'Safu mlalo hii ina tatizo.',
@@ -17049,12 +17127,10 @@ class FFLocale extends ChangeNotifier {
       'vendor.import.result.profile':
           'Sehemu tupu za wasifu zimejazwa. Hakuna kilichochapishwa.',
       'vendor.import.result.viewProducts': 'Nenda kwenye Bidhaa',
-      'vendor.import.result.retry':
-          'Jaribu tena safu mlalo zilizoshindikana',
+      'vendor.import.result.retry': 'Jaribu tena safu mlalo zilizoshindikana',
       'vendor.import.result.newImport': 'Uingizaji mpya',
       'vendor.import.result.rowsTitle': 'Safu mlalo za kuhakiki',
-      'vendor.import.errorsCsv':
-          'Pakua faili ya matatizo',
+      'vendor.import.errorsCsv': 'Pakua faili ya matatizo',
       'vendor.import.errorsCsv.help':
           'Faili hii inaorodhesha matatizo yaliyopatikana safu mlalo zilipohakikiwa. Safu mlalo zilizoshindikana wakati wa kuingiza zimeorodheshwa kwenye skrini hii.',
       'vendor.import.expired.title': 'Uingizaji huu umekwisha muda',
@@ -17128,7 +17204,8 @@ class FFLocale extends ChangeNotifier {
       'vendor.import.err.empty': 'Faili haina safu mlalo za data.',
       // Vendor tools · S8 (barcodes). SWAHILI IS A DRAFT for native review; msimbopau (plural misimbopau) is new to the glossary.
       'vendor.barcodes.title': 'Misimbopau',
-      'vendor.barcodes.help': 'Skani au andika msimbo uliochapishwa kwenye bidhaa. Wateja hawauoni kamwe.',
+      'vendor.barcodes.help':
+          'Skani au andika msimbo uliochapishwa kwenye bidhaa. Wateja hawauoni kamwe.',
       'vendor.barcodes.field': 'Msimbopau',
       'vendor.barcodes.add': 'Ongeza msimbopau',
       'vendor.barcodes.for': 'Kwa ajili ya',
@@ -17139,24 +17216,35 @@ class FFLocale extends ChangeNotifier {
       'vendor.barcodes.remove': 'Ondoa msimbopau {code}',
       'vendor.barcodes.rowLabel': 'Msimbopau {code}, {for}',
       'vendor.barcodes.dialogTitle': 'Misimbopau ya {name}',
-      'vendor.barcodes.scannerHint': 'Skana ya USB huandika msimbo na kubonyeza Enter.',
+      'vendor.barcodes.scannerHint':
+          'Skana ya USB huandika msimbo na kubonyeza Enter.',
       'vendor.barcodes.saved': 'Misimbopau imehifadhiwa.',
-      'vendor.barcodes.removedWithVariant': 'Misimbopau {n} imeondolewa pamoja na chaguo hilo.',
-      'vendor.barcodes.removedWithVariantOne': 'Msimbopau 1 umeondolewa pamoja na chaguo hilo.',
+      'vendor.barcodes.removedWithVariant':
+          'Misimbopau {n} imeondolewa pamoja na chaguo hilo.',
+      'vendor.barcodes.removedWithVariantOne':
+          'Msimbopau 1 umeondolewa pamoja na chaguo hilo.',
       'vendor.barcodes.unavailable': 'Misimbopau haipatikani kwa sasa.',
-      'vendor.barcodes.notSaved': 'Mabadiliko yako mengine yamehifadhiwa. Misimbopau iliyo hapo juu haijahifadhiwa.',
-      'vendor.barcodes.notSavedNew': 'Bidhaa imehifadhiwa bila misimbopau yake. Iongeze baadaye kwenye fomu ya bidhaa.',
+      'vendor.barcodes.notSaved':
+          'Mabadiliko yako mengine yamehifadhiwa. Misimbopau iliyo hapo juu haijahifadhiwa.',
+      'vendor.barcodes.notSavedNew':
+          'Bidhaa imehifadhiwa bila misimbopau yake. Iongeze baadaye kwenye fomu ya bidhaa.',
       'vendor.barcodes.discardTitle': 'Ufute mabadiliko ya misimbopau?',
       'vendor.barcodes.err.tooShort': 'Msimbopau una angalau herufi 4.',
       'vendor.barcodes.err.tooLong': 'Msimbopau hauzidi herufi 48.',
-      'vendor.barcodes.err.badChars': 'Tumia herufi, namba na alama tu, bila nafasi.',
-      'vendor.barcodes.err.checkDigit': 'Namba hii haionekani sahihi. Angalia tarakimu ya mwisho.',
-      'vendor.barcodes.err.duplicate': 'Msimbopau huu tayari upo kwenye orodha.',
+      'vendor.barcodes.err.badChars':
+          'Tumia herufi, namba na alama tu, bila nafasi.',
+      'vendor.barcodes.err.checkDigit':
+          'Namba hii haionekani sahihi. Angalia tarakimu ya mwisho.',
+      'vendor.barcodes.err.duplicate':
+          'Msimbopau huu tayari upo kwenye orodha.',
       'vendor.barcodes.err.inUse': 'Tayari upo kwenye {name}.',
       'vendor.barcodes.err.inUseRetry': 'Msimbopau huu unatumika. Jaribu tena.',
-      'vendor.barcodes.err.saveConflict': 'Bidhaa hii ilibadilishwa wakati huo huo. Jaribu tena.',
-      'vendor.barcodes.err.tooMany': 'Bidhaa inaweza kuwa na misimbopau hadi {max}.',
-      'vendor.barcodes.err.variantGone': 'Chaguo {variant} halipo tena. Chagua tena.',
+      'vendor.barcodes.err.saveConflict':
+          'Bidhaa hii ilibadilishwa wakati huo huo. Jaribu tena.',
+      'vendor.barcodes.err.tooMany':
+          'Bidhaa inaweza kuwa na misimbopau hadi {max}.',
+      'vendor.barcodes.err.variantGone':
+          'Chaguo {variant} halipo tena. Chagua tena.',
       'vendor.scan.open': 'Skani msimbopau',
       'vendor.scan.findProduct': 'Tafuta bidhaa kwa kuskani',
       'vendor.scan.scanItems': 'Skani bidhaa',
@@ -17183,24 +17271,31 @@ class FFLocale extends ChangeNotifier {
       'vendor.scan.oneMoreScanned': 'Moja zaidi {name}, iliyoskaniwa mwisho',
       'vendor.scan.oneFewerScanned': 'Moja pungufu {name}, iliyoskaniwa mwisho',
       'vendor.scan.notFound': 'Hakuna bidhaa yenye msimbo {code}.',
-      'vendor.scan.notFoundOffline': '{code} haipo kwenye orodha ya bidhaa iliyohifadhiwa. Tafuta kwa jina, au jaribu tena ukiwa mtandaoni.',
+      'vendor.scan.notFoundOffline':
+          '{code} haipo kwenye orodha ya bidhaa iliyohifadhiwa. Tafuta kwa jina, au jaribu tena ukiwa mtandaoni.',
       'vendor.scan.addToProduct': 'Weka msimbo huu kwenye bidhaa',
       'vendor.scan.createProduct': 'Bidhaa mpya yenye msimbo huu',
       'vendor.scan.searchByName': 'Tafuta kwa jina',
       'vendor.scan.again': 'Skani tena',
-      'vendor.scan.askProducts': 'Mwombe anayesimamia bidhaa aongeze msimbo huu.',
+      'vendor.scan.askProducts':
+          'Mwombe anayesimamia bidhaa aongeze msimbo huu.',
       'vendor.scan.chooseProduct': 'Chagua bidhaa',
       'vendor.scan.confirmAddTitle': 'Uweke msimbo {code} kwenye {name}?',
       'vendor.scan.confirmAdd': 'Weka msimbo',
       'vendor.scan.codeAdded': 'Msimbo umewekwa kwenye {name}.',
-      'vendor.scan.pickMatch': 'Zaidi ya bidhaa moja ina msimbo huu. Chagua moja.',
-      'vendor.scan.archived': '{name} imewekwa kando. Irejeshe kwenye Bidhaa kwanza.',
+      'vendor.scan.pickMatch':
+          'Zaidi ya bidhaa moja ina msimbo huu. Chagua moja.',
+      'vendor.scan.archived':
+          '{name} imewekwa kando. Irejeshe kwenye Bidhaa kwanza.',
       'vendor.scan.archivedBadge': 'Imewekwa kando',
       'vendor.scan.outOfStock': 'Stock ya {name} imeisha.',
       'vendor.scan.notProduct': 'Huu si msimbopau wa bidhaa.',
-      'vendor.scan.rateLimited': 'Umeskani mara nyingi mno. Subiri sekunde {s}.',
-      'vendor.scan.rateLimitedOne': 'Umeskani mara nyingi mno. Subiri sekunde 1.',
-      'vendor.scan.lookupFailed': 'Imeshindikana kuangalia msimbo huu. Jaribu tena.',
+      'vendor.scan.rateLimited':
+          'Umeskani mara nyingi mno. Subiri sekunde {s}.',
+      'vendor.scan.rateLimitedOne':
+          'Umeskani mara nyingi mno. Subiri sekunde 1.',
+      'vendor.scan.lookupFailed':
+          'Imeshindikana kuangalia msimbo huu. Jaribu tena.',
       'vendor.scan.noAccess': 'Huna ruhusa ya bidhaa. Muulize mmiliki.',
       'vendor.scan.stockNow': 'Stock sasa: {n}',
       'vendor.scan.countStock': 'Hesabu Stock',
@@ -17212,10 +17307,14 @@ class FFLocale extends ChangeNotifier {
       'vendor.scan.countedOne': '1 imehesabiwa',
       'vendor.scan.counted': '{n} zimehesabiwa',
       'vendor.scan.otherProduct': 'Hiyo ni {name}. Hifadhi hesabu hii kwanza.',
-      'vendor.scan.camera.denied': 'Ruhusa ya kamera imezimwa. Ruhusu kamera kwa FitFlex kwenye mipangilio, au andika msimbo.',
-      'vendor.scan.camera.unsupported': 'Kifaa hiki hakiwezi kuskani hapa. Andika msimbo au tumia skana ya USB.',
-      'vendor.scan.camera.insecure': 'Kamera inafanya kazi kwenye ukurasa salama (https) tu. Andika msimbo badala yake.',
-      'vendor.scan.camera.error': 'Imeshindikana kuwasha kamera. Jaribu tena, au andika msimbo.',
+      'vendor.scan.camera.denied':
+          'Ruhusa ya kamera imezimwa. Ruhusu kamera kwa FitFlex kwenye mipangilio, au andika msimbo.',
+      'vendor.scan.camera.unsupported':
+          'Kifaa hiki hakiwezi kuskani hapa. Andika msimbo au tumia skana ya USB.',
+      'vendor.scan.camera.insecure':
+          'Kamera inafanya kazi kwenye ukurasa salama (https) tu. Andika msimbo badala yake.',
+      'vendor.scan.camera.error':
+          'Imeshindikana kuwasha kamera. Jaribu tena, au andika msimbo.',
       // Structural localization (mobile#62). TODO(sw-review): Swahili drafts
       // pending native review.
       'wire.status.pending': 'Inasubiri',
@@ -17450,8 +17549,7 @@ class FFLocale extends ChangeNotifier {
           "[SW pending review] Unknown", // TODO(sw-review)
       'gymPass.payLater':
           "[SW pending review] Your pass was requested, but the payment did not finish. Finish the payment from My gym passes.", // TODO(sw-review)
-      'gymPass.closeSheet':
-          "[SW pending review] Close", // TODO(sw-review)
+      'gymPass.closeSheet': "[SW pending review] Close", // TODO(sw-review)
       'gymPass.error.priceChanged':
           "[SW pending review] The price changed to {amount}. Check it and tap Buy again to confirm.", // TODO(sw-review)
       'gymPass.error.priceChangedGeneric':
