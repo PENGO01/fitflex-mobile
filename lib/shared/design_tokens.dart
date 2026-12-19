@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../design_tokens.dart';
 import 'ff_icons.dart';
 import 'tone_theme.dart';
 
