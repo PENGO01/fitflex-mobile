@@ -87,6 +87,108 @@ class FFLocale extends ChangeNotifier {
 
   static const Map<String, Map<String, String>> _messages = {
     'en': {
+      // Programmes P1: summary after a programme ends.
+      'programmes.seeSummary': "See your summary",
+      'programmes.finished': "You finished {title}!",
+      'programmes.ended': "{title} has ended",
+      'programmes.sum.days': "Days done",
+      'programmes.sum.workouts': "Workouts",
+      'programmes.sum.checkins': "Gym check-ins",
+      'programmes.sum.bestStreak': "Best streak",
+      'programmes.findNext': "Find your next programme",
+      'programmes.backToTraining': "Back to training",
+      // Programmes P1 (M2): plan page programme mode, rest timer, clips.
+      'programmes.dayOf': "Day {n} of {N}",
+      'programmes.progress': "Programme progress",
+      'programmes.doneSoFar': "{n} of {total} training days done so far",
+      'programmes.streak': "{n}-day streak",
+      'programmes.todayTitle': "Today",
+      'programmes.restDay': "Rest day",
+      'programmes.gymToday': "Gym day: check in at any FitFlex gym today.",
+      'programmes.seeSuggested': "See suggested workout",
+      'programmes.doneCheckin': "Done: checked in",
+      'programmes.doneCheckinAt': "Done: checked in at {time}",
+      'programmes.source.workout': "Workout",
+      'programmes.source.checkin': "Check-in",
+      'programmes.state.done': "Done",
+      'programmes.state.today': "Today",
+      'programmes.state.upcoming': "Upcoming",
+      'programmes.state.missed': "Missed",
+      'programmes.state.rest': "Rest",
+      'programmes.stop': "Stop programme",
+      'programmes.stopTitle': "Stop this programme?",
+      'programmes.stopBody':
+          "Workouts you haven't started are removed. Ones you've finished stay in your history.",
+      'workout.rest': "Rest {time}",
+      'workout.addRest': "+15 s",
+      'workout.addRestLabel': "Add 15 seconds of rest",
+      'workout.skipRest': "Skip",
+      'workout.skipRestLabel': "Skip the rest",
+      'workout.nextSet': "Next set",
+      'workout.restLeft': "{n} seconds of rest left",
+      'workout.watchClip': "Watch clip",
+      'workout.clipTitle': "Opens in your video player",
+      'workout.clipBody': "Clips use mobile data. Use Wi-Fi if you can.",
+      'workout.clipDontShow': "Don't show again",
+      'workout.clipOpen': "Open clip",
+      'workout.clipFailed': "The clip couldn't be opened.",
+      'workout.stillAlt': "Picture of {name}",
+      // Programmes P1 (M1): catalogue, detail and starting a programme.
+      'programmes.title': "Programmes",
+      'programmes.tileSubtitle': "Free day-by-day plans for home and gym",
+      'programmes.browse': "Browse programmes",
+      'programmes.back': "Training",
+      'programmes.emptyTitle': "No programmes yet",
+      'programmes.emptyBody': "New programmes are on the way.",
+      'programmes.noMatch': "No programmes match",
+      'programmes.clearFilters': "Clear filters",
+      'programmes.clear': "Clear",
+      'programmes.filter.goal': "Goal",
+      'programmes.filter.level': "Level",
+      'programmes.filter.length': "Length",
+      'programmes.filter.where': "Where",
+      'programmes.filter.any': "Any",
+      'programmes.length.28': "28+ days",
+      'programmes.days': "{n} days",
+      'programmes.free': "Free",
+      'programmes.dayMix': "{gym} gym days, {home} home days, {rest} rest days",
+      'programmes.more': "+{n}",
+      'programmes.onProgramme': "You're on {title} · Day {n} of {N}",
+      'programmes.stat.gym': "Gym days",
+      'programmes.stat.home': "Home days",
+      'programmes.stat.rest': "Rest days",
+      'programmes.needs': "What you'll need",
+      'programmes.noEquipment': "No equipment",
+      'programmes.week': "Week {n}",
+      'programmes.day': "Day {n}",
+      'programmes.type.gym': "Gym",
+      'programmes.type.home': "Home",
+      'programmes.type.rest': "Rest",
+      'programmes.gymAnyGym': "Check in at any FitFlex gym",
+      'programmes.minutes': "~{n} min",
+      'programmes.start': "Start programme",
+      'programmes.goToMine': "Go to my programme",
+      'programmes.startWhen': "When do you want to start?",
+      'programmes.today': "Today",
+      'programmes.tomorrow': "Tomorrow",
+      'programmes.pickDate': "Pick a date",
+      'programmes.endsOn': "Ends on {date}.",
+      'programmes.startButton': "Start",
+      'programmes.replaceTitle': "Replace your current plan?",
+      'programmes.replaceBody':
+          "You're on {plan}. Starting {programme} ends it. Workouts you've finished stay in your history.",
+      'programmes.replaceTrainer': "This plan was made by {trainer}.",
+      'programmes.replace': "Replace plan",
+      'programmes.keep': "Keep my plan",
+      'programmes.started': "Programme started",
+      'programmes.unavailable': "This programme is no longer available",
+      'programmes.notAvailable': "Not available",
+      'programmes.notAvailableBody': "Programmes aren't available right now.",
+      'programmes.startInPast': "The start date can't be in the past.",
+      'programmes.startTooFar': "Pick a start date within the next 30 days.",
+      'programmes.failed': "Something went wrong. Please try again.",
+      'programmes.loadFailed': "Programmes couldn't be loaded.",
+      'programmes.retry': "Try again",
       'app.title': 'FitFlex',
       'common.cancel': 'Cancel',
       'common.confirm': 'Confirm',
@@ -732,43 +834,10 @@ class FFLocale extends ChangeNotifier {
       'momo.payNow': 'Pay now',
       'momo.pageBody':
           'Pay with mobile money. Your pass starts as soon as the payment goes through.',
-      'manualPay.title': 'How to pay',
-      'manualPay.step1':
-          'Pay {amount} to the Lipa Namba below (account name {name}).',
-      'manualPay.step1Network':
-          'Pay {amount} to the Lipa Namba below (account name {name}, network {network}).',
-      'manualPay.step2':
-          'Keep the confirmation SMS. It has the transaction ID.',
-      'manualPay.step3': 'Enter the transaction ID below and submit it.',
-      'manualPay.copy': 'Copy number',
-      'manualPay.copied': 'Lipa Namba copied',
       'manualPay.idLabel': 'Transaction ID',
-      'manualPay.idHint': 'e.g. QJK3H7XY2P',
       'manualPay.idShown': 'Transaction ID: {id}',
-      'manualPay.phoneLabel': 'Number you paid from',
-      'manualPay.phoneHint': 'e.g. 0712\u00A0345\u00A0678',
-      'manualPay.phoneHelp': 'The mobile money number the payment came from.',
-      'manualPay.phoneRequired': 'Enter the number you paid from',
-      'manualPay.phoneInvalid':
-          'Enter a Tanzanian mobile number, e.g. 0712\u00A0345\u00A0678',
       'manualPay.paidFrom': 'Paid from',
       'manualPay.paidFromShown': 'Paid from: {phone}',
-      'manualPay.idRequired': 'Enter the transaction ID from your payment SMS',
-      'manualPay.idInvalid':
-          "That doesn't look like a transaction ID. Check the SMS and try again.",
-      'manualPay.idDuplicate':
-          'This transaction ID has already been used. Check the SMS and try again.',
-      'manualPay.submit': 'Submit transaction ID',
-      'manualPay.submitted':
-          "Transaction ID sent. Your plan starts once we've matched the payment.",
-      'manualPay.pageBody':
-          'Pay the Lipa Namba below, then enter the transaction ID.',
-      'manualPay.step3Upgrade':
-          'Enter the transaction ID below and submit it. Once it is approved, the upgrade applies to your current pass.',
-      'manualPay.submittedUpgrade':
-          "Transaction ID sent. Once it's approved, the upgrade applies to your current pass.",
-      'manualPay.copyFailed': "Couldn't copy. The Lipa Namba is {number}.",
-      'manualPay.numberA11y': 'Lipa Namba {number}',
       'member.chooseFirst': 'Choose a plan to continue.',
       'momo.intro':
           'We will send a payment request to your phone. Approve it with your PIN to finish.',
@@ -851,6 +920,88 @@ class FFLocale extends ChangeNotifier {
           'That plan is not higher than your current one.',
       'error.reason.sponsoredPass':
           'Your pass is paid for by your company, so it cannot be upgraded here.',
+      // AzamPay wallet choice and scheduled renewals (fitflex-functions#357).
+      // Wallet names are brand names, the same in both languages.
+      'momo.wallet': 'Mobile money wallet',
+      'error.reason.networkRequired':
+          'Choose the mobile money wallet you are paying from, then try again.',
+      'error.reason.renewalAlreadyScheduled':
+          'You already have a renewal waiting. It starts when your current plan ends.',
+      'renewal.nextPass': 'Your next pass ({tier}) starts on {date}',
+      'renewal.nextGymPlan': 'Your next plan at {gym} starts on {date}',
+      'renewal.nextGymPlanGeneric': 'Your next gym plan starts on {date}',
+      'momo.wallet.Mpesa': 'M-Pesa',
+      'momo.wallet.Tigo': 'Tigo / Mixx',
+      'momo.wallet.Airtel': 'Airtel Money',
+      'momo.wallet.Halopesa': 'HaloPesa',
+      'momo.wallet.Azampesa': 'AzamPesa',
+      // AzamPay only (fitflex-functions#360): a prompt that ended can be sent
+      // again; a member pays their own shop order by prompt.
+      'momo.endedTitle': 'The payment request has ended',
+      'momo.endedBody':
+          'It was not approved on your phone, or it timed out. You can send the payment request again. If money has already left your account, do not pay again: contact FitFlex support.',
+      'momo.sendAgain': 'Send the payment request again',
+      'momo.held.noOpenAttempt':
+          'Your payment arrived after this payment request had ended, so our team will check it. You do not need to pay again.',
+      'error.reason.orderBuyerMismatch':
+          'This order belongs to another account, so it cannot be paid from here.',
+      'error.reason.orderAmountMismatch':
+          'The amount of this payment does not match the order, so no payment request was sent. Please contact FitFlex support.',
+      // Three ways to pay through AzamPay (fitflex-functions#361): mobile
+      // money, bank checkout (CRDB / NMB) and AzamPay's payment page. The bank
+      // steps are AzamPay's own; bank names are brand names.
+      'momo.method': 'How to pay',
+      'momo.method.mobile_money': 'Mobile money',
+      'momo.method.bank': 'Bank account',
+      'momo.method.page': 'AzamPay page',
+      'momo.checkNowPlain': 'Check now',
+      'momo.bank.intro':
+          'Pay from your bank account with a one-time code from your bank.',
+      'momo.bank.bank': 'Bank',
+      'momo.bank.chooseBank': 'Choose your bank.',
+      'momo.bank.stepsTitle': 'How to get the one-time code',
+      'momo.bank.steps.CRDB':
+          'Dial *150*03#, enter your SIM Banking PIN, choose 7 Other services, then 5 AzamPay, then Link AzamPay Account.',
+      'momo.bank.steps.NMB':
+          'Dial *150*66#, choose 8 More, then 5 Register Sarafu, then 1 Select Account No.',
+      'momo.bank.account': 'Bank account number',
+      'momo.bank.phone': 'Mobile number registered with the bank',
+      'momo.bank.otp': 'One-time code from your bank',
+      'momo.bank.otpHelp': 'We send it to AzamPay once and do not keep it.',
+      'momo.bank.pay': 'Pay {amount} from my bank account',
+      'momo.bank.rejected':
+          'The payment was not accepted. Check the account number, the mobile number and the one-time code. Get a new code from your bank, then try again.',
+      'momo.bank.waitingTitle': 'Waiting for your bank',
+      'momo.bank.waitingBody':
+          'We asked your bank for the payment of {amount}. This page updates by itself.',
+      'momo.bank.endedBody':
+          'Your bank did not confirm this payment in time. You can try again with a new one-time code. If money has already left your account, do not pay again: contact FitFlex support.',
+      'momo.page.intro':
+          "You pay on AzamPay's payment page in your browser, then come back to this app.",
+      'momo.page.open': "Open AzamPay's payment page",
+      'momo.page.reopen': 'Open the payment page again',
+      'momo.page.openFailed': "We couldn't open the payment page. Try again.",
+      'momo.page.waitingTitle': 'Finish paying in your browser',
+      'momo.page.waitingBody':
+          "Pay {amount} on AzamPay's page, then come back here. Your payment shows here once AzamPay confirms it to us.",
+      'momo.page.endedBody':
+          'The payment page is no longer open and we did not get a payment. You can open it again. If money has already left your account, do not pay again: contact FitFlex support.',
+      'error.reason.invalidBank':
+          'That bank cannot be used here. Choose one of the banks shown.',
+      'error.reason.invalidAccountNumber':
+          'Enter your bank account number (5 to 30 letters or digits).',
+      'error.reason.invalidOtp':
+          'Enter the one-time code from your bank (4 to 12 letters or digits).',
+      'error.reason.amountOverBankLimit':
+          'This amount is above the limit for paying from a bank account. Choose another way to pay.',
+      'error.reason.bankAttemptsExhausted':
+          'The bank refused this payment too many times. Choose another way to pay.',
+      'error.reason.upgradePlanNotActive':
+          'The pass you were upgrading is no longer active. Buy a new pass instead.',
+      'error.reason.pageUnavailable':
+          "AzamPay's payment page is not available right now. Choose another way to pay.",
+      'shop.payNothingOpen':
+          'There is no payment waiting for this order. Check the payment to see where it stands.',
       'member.showQr': 'Show my QR',
       'member.nearGyms': 'Gyms near you',
       'member.featuredTrainers': 'Featured trainers',
@@ -1595,17 +1746,8 @@ class FFLocale extends ChangeNotifier {
       'error.reason.gymNotAvailable':
           'this gym is not taking subscriptions right now',
       'error.reason.tierNotAvailable': 'this pass is not on sale right now',
-      'error.reason.paymentReferenceRequired':
-          'enter the transaction ID from your payment SMS',
-      'error.reason.paymentReferenceInvalid':
-          'that transaction ID is not valid',
-      'error.reason.paymentReferenceDuplicate':
-          'that transaction ID has already been used',
       'error.reason.manualPaymentSubmitted':
           'this payment was already sent with a transaction ID and is waiting for approval',
-      'error.reason.payerPhoneRequired':
-          'enter the mobile number you paid from',
-      'error.reason.payerPhoneInvalid': 'that is not a Tanzanian mobile number',
       'pay.product.fitflexPass': 'FitFlex Pass',
       'pay.product.gymPlan': 'Gym plan',
       'pay.product.trainerSession': 'Trainer session',
@@ -1663,7 +1805,6 @@ class FFLocale extends ChangeNotifier {
       'shop.nearestGyms': 'Show nearest gyms',
       'shop.locationUnavailable':
           'Location unavailable. You can still search for a gym.',
-      'shop.paymentMethod': 'Payment method',
       'shop.payAndOrder': 'Pay and place order',
       'shop.addToCart': 'Add to cart',
       'shop.buyNow': 'Buy now',
@@ -3091,6 +3232,7 @@ class FFLocale extends ChangeNotifier {
       'ownerScan.tier': 'Tier',
       'ownerScan.visits': 'Visits used',
       'ownerScan.noPass': 'No active pass',
+      'ownerScan.passUntil': 'Valid until {date}',
       'ownerScan.gym': 'Gym',
       'ownerScan.chooseGym': 'Choose gym',
       'ownerScan.selectGymToVerify': 'Choose a gym to verify check-in',
@@ -3873,7 +4015,8 @@ class FFLocale extends ChangeNotifier {
       'secAct.status.recorded': "Recorded",
       'secAct.kind.other': "Security event",
       'secAct.empty.title': "Nothing to review",
-      'secAct.empty.body': "If someone checks in to a gym from a web browser using your account, it will show here.",
+      'secAct.empty.body':
+          "If someone checks in to a gym from a web browser using your account, it will show here.",
       'secAct.off.title': "Not available yet",
       'secAct.off.body': "Security activity is not switched on yet.",
       'secAct.loadMore': "Load more",
@@ -3883,37 +4026,57 @@ class FFLocale extends ChangeNotifier {
       'secAct.report.action': "This wasn't me",
       'secAct.report.actionHint': "Report this check-in to FitFlex support",
       'secAct.report.sheet.title': "Report this check-in",
-      'secAct.report.sheet.body': "We will record a report for FitFlex support to review.",
-      'secAct.report.sheet.notRemoved': "The visit is not removed automatically.",
+      'secAct.report.sheet.body':
+          "We will record a report for FitFlex support to review.",
+      'secAct.report.sheet.notRemoved':
+          "The visit is not removed automatically.",
       'secAct.report.sheet.secure': "Report and secure my account",
-      'secAct.report.sheet.secureHint': "Signs you out on every device. If you sign in with a PIN, you then set a new one with Forgot PIN.",
+      'secAct.report.sheet.secureHint':
+          "Signs you out on every device. If you sign in with a PIN, you then set a new one with Forgot PIN.",
       'secAct.report.sheet.only': "Report only",
-      'secAct.report.sheet.onlyHint': "Sends the report. Nothing else changes on your account.",
+      'secAct.report.sheet.onlyHint':
+          "Sends the report. Nothing else changes on your account.",
       'secAct.report.status.open': "Reported",
       'secAct.report.status.acknowledged': "Being reviewed",
       'secAct.report.status.resolved': "Reviewed",
       'secAct.report.done': "Report sent. FitFlex support will review it.",
-      'secAct.report.limited': "Report recorded. Your account was already secured recently, so nothing more was changed.",
-      'secAct.report.failed': "Report recorded, but we could not secure your account.",
-      'secAct.report.failedChangePin': "Report recorded, but we could not secure your account. Change your PIN now.",
-      'secAct.report.failedForgotPin': "Report recorded, but we could not finish securing your account. Your PIN no longer works. Set a new one with Forgot PIN.",
+      'secAct.report.limited':
+          "Report recorded. Your account was already secured recently, so nothing more was changed.",
+      'secAct.report.failed':
+          "Report recorded, but we could not secure your account.",
+      'secAct.report.failedChangePin':
+          "Report recorded, but we could not secure your account. Change your PIN now.",
+      'secAct.report.failedForgotPin':
+          "Report recorded, but we could not finish securing your account. Your PIN no longer works. Set a new one with Forgot PIN.",
       'secAct.report.failedRetry': "Try securing again",
-      'secAct.report.failedSupport': "Report recorded, but we could not secure your account. Contact FitFlex support.",
-      'secAct.report.support': "Trying again here will not secure your account. Contact FitFlex support.",
+      'secAct.report.failedSupport':
+          "Report recorded, but we could not secure your account. Contact FitFlex support.",
+      'secAct.report.support':
+          "Trying again here will not secure your account. Contact FitFlex support.",
       'secAct.report.retryWait': "Wait a minute, then try again.",
       'secAct.report.signedOut.title': "You have been signed out",
-      'secAct.report.signedOut.pin': "Report recorded and your account is secured. You are signed out on every device. To sign in, use Forgot PIN and set a new PIN.",
-      'secAct.report.signedOut.again': "Report recorded and your account is secured. You are signed out on every device. Sign in again to continue.",
+      'secAct.report.signedOut.pin':
+          "Report recorded and your account is secured. You are signed out on every device. To sign in, use Forgot PIN and set a new PIN.",
+      'secAct.report.signedOut.again':
+          "Report recorded and your account is secured. You are signed out on every device. Sign in again to continue.",
       'secAct.report.signedOut.action': "Go to sign in",
-      'secAct.report.err.limit': "You have sent the most reports allowed for now. Try again later.",
-      'secAct.report.err.limitMinute': "You have sent the most reports allowed for now. Try again in about a minute.",
-      'secAct.report.err.limitMinutes': "You have sent the most reports allowed for now. Try again in about {n} minutes.",
-      'secAct.report.err.limitHour': "You have sent the most reports allowed for now. Try again in about an hour.",
-      'secAct.report.err.limitHours': "You have sent the most reports allowed for now. Try again in about {n} hours.",
-      'secAct.report.err.unavailable': "Reporting is not available for this check-in.",
+      'secAct.report.err.limit':
+          "You have sent the most reports allowed for now. Try again later.",
+      'secAct.report.err.limitMinute':
+          "You have sent the most reports allowed for now. Try again in about a minute.",
+      'secAct.report.err.limitMinutes':
+          "You have sent the most reports allowed for now. Try again in about {n} minutes.",
+      'secAct.report.err.limitHour':
+          "You have sent the most reports allowed for now. Try again in about an hour.",
+      'secAct.report.err.limitHours':
+          "You have sent the most reports allowed for now. Try again in about {n} hours.",
+      'secAct.report.err.unavailable':
+          "Reporting is not available for this check-in.",
       'secAct.report.err.failed': "We couldn't send your report. Try again.",
-      'secAct.report.err.retryFailed': "We could not reach FitFlex to secure your account. Try again.",
-      'secAct.report.err.network': "No connection. Check your internet and try again.",
+      'secAct.report.err.retryFailed':
+          "We could not reach FitFlex to secure your account. Try again.",
+      'secAct.report.err.network':
+          "No connection. Check your internet and try again.",
       'inbox.filter.all': 'All',
       'inbox.filter.membership': 'Membership',
       'inbox.filter.payments': 'Payments',
@@ -6800,6 +6963,34 @@ class FFLocale extends ChangeNotifier {
       'events.claim.verify': 'Verify {masked} to claim',
       'events.claim.emailNotYet':
           'Email verification isn\'t available in the app yet; ask {name} to use your phone number instead.',
+      'events.handover.action': 'Change runner',
+      'events.handover.title': 'Change who runs',
+      'events.handover.intro':
+          'Give {name}\'s place to someone else. Enter the new runner\'s details.',
+      'events.handover.left':
+          'You can change the runner {n} more time(s) for this place ({max} in total).',
+      'events.handover.effects':
+          'When you save, the old link and ticket QR stop working, and the new runner gets a new link by SMS. You can change the runner until registration closes, and not after the kit has been collected.',
+      'events.handover.submit': 'Save new runner',
+      'events.handover.confirm.title': 'Change the runner?',
+      'events.handover.confirm.body':
+          '{old} will no longer be able to use this place. {new} gets a new link and ticket.',
+      'events.handover.confirm.go': 'Change runner',
+      'events.handover.done': 'Runner changed. The new link was sent.',
+      'events.handover.notSent':
+          'Runner changed, but the new link couldn\'t be sent. Use Resend link.',
+      'events.handover.consentNeeded':
+          'Confirm you have their permission to register them.',
+      'events.handover.unavailable.title': 'This place can\'t be changed',
+      'events.handover.unavailable.body':
+          'It may already be claimed, its kit collected, registration closed, or the change limit reached.',
+      'events.claim.linkTicket.title': 'Your ticket',
+      'events.claim.linkTicket.once':
+          'Show this QR code at kit collection. It can be used once.',
+      'events.claim.linkTicket.optional':
+          'Claiming the place is optional. Claim it to keep your results, badges and leaderboard places.',
+      'events.claim.phoneNotYet':
+          'Phone codes can\'t be sent right now. Try again later, or ask {name} for help.',
       'events.claim.signIn': 'Sign in to claim your place',
       'events.reg.title': 'Registration',
       'events.reg.ticket': 'Ticket',
@@ -6883,22 +7074,8 @@ class FFLocale extends ChangeNotifier {
       'events.pay.title': 'Pay for your tickets',
       'events.pay.cta': 'Pay · {amount}',
       'events.pay.cta.a11y': 'Pay {amount} for order {ref}',
-      'events.pay.manual.badge': 'Manual confirmation',
-      'events.pay.manual.banner.title':
-          'Manual confirmation: FitFlex checks your payment',
-      'events.pay.manual.banner.body':
-          'You pay the Lipa Namba from your phone, then send us the transaction ID. FitFlex staff check it against the till statement, within {hours} hours. Your tickets appear after FitFlex confirms it.',
       'events.pay.recap.title': 'Your order',
       'events.pay.exact': 'Pay exactly {amount}',
-      'events.pay.confirmCheck': 'I paid {amount} to {name} from this number',
-      'events.pay.submit': 'I have paid · Send for checking',
-      'events.pay.sending': 'Sending…',
-      'events.pay.sent.snack': 'Sent for checking',
-      'events.pay.late.banner.title': 'Your hold ended',
-      'events.pay.late.banner.body':
-          'Send your transaction ID only if you already paid. We\'ll try to re-reserve your places; if they are gone we\'ll refund you in full. Don\'t pay again.',
-      'events.pay.late.cta': 'Send my transaction ID',
-      'events.pay.alreadyPaid': 'I already paid',
       'events.pay.uncertain.title': 'We couldn\'t tell if it was sent',
       'events.pay.uncertain.body':
           'Check your order before sending again. If it says "Payment sent for checking", you\'re done.',
@@ -7249,6 +7426,11 @@ class FFLocale extends ChangeNotifier {
       'ownerScan.eventTicket.title': 'This is an event ticket',
       'ownerScan.eventTicket.body':
           'Event tickets are scanned at Kit collection in the organizer portal, not here.',
+      // Member gym scan: why the camera could not start.
+      'memberScan.camera.denied':
+          'Camera access is off. Allow the camera for FitFlex in your settings, then try again.',
+      'memberScan.camera.unsupported': "This device can't scan QR codes.",
+      'memberScan.camera.error': "The camera couldn't start. Try again.",
       'memberScan.eventTicket.title': 'This is an event ticket',
       'memberScan.eventTicket.body':
           'Show it at the kit desk; it cannot be used to check in at a gym.',
@@ -7378,6 +7560,10 @@ class FFLocale extends ChangeNotifier {
       'events.refund.requestedOn': 'Requested {date}',
       'events.refund.support': 'Contact support with reference {ref}.',
       'events.invite.expiredAsk': 'Ask {name} to send the invitation again.',
+      'events.claim.invalidAsk':
+          'Text messages sometimes change a link on the way. Ask {name} to send the invitation again.',
+      'friendInvite.invalidBody':
+          'Text messages sometimes change a link on the way. Ask the person who invited you to send it again.',
       'pay.product.eventOrder': 'Event tickets',
       'momo.successBody.eventOrder':
           'Thank you. Your registration is confirmed and your tickets are in My tickets.',
@@ -7773,8 +7959,7 @@ class FFLocale extends ChangeNotifier {
       'vendor.permission.purchases': 'Suppliers and stock in',
       'vendor.permission.purchasesHint':
           'Suppliers, receiving stock, cost prices from deliveries and what you owe',
-      'vendor.permission.import':
-          'Data import',
+      'vendor.permission.import': 'Data import',
       'vendor.permission.importHint':
           'Lets them add products and stock counts from a file, even without Products.',
       'vendor.stock.reason.stock_in': 'Received from supplier',
@@ -7783,13 +7968,16 @@ class FFLocale extends ChangeNotifier {
       'vendor.stock.note.variantGone': 'This option no longer exists',
       'vendor.purchases.qtyFor': 'Quantity received for {name}',
       'vendor.purchases.variantCountOne': '{n} variant',
-      'vendor.purchases.confirmTitleOne': 'Receive {units} item from {supplier}?',
+      'vendor.purchases.confirmTitleOne':
+          'Receive {units} item from {supplier}?',
       'vendor.purchases.confirmTitleNoSupplierOne': 'Receive {units} item?',
-      'vendor.purchases.voidPaymentsOne': 'The {n} payment recorded on it ({amount}) is voided too. Get any money back from the supplier yourself.',
+      'vendor.purchases.voidPaymentsOne':
+          'The {n} payment recorded on it ({amount}) is voided too. Get any money back from the supplier yourself.',
       'vendor.purchases.inst.overdueOne': 'Overdue {n} day',
       'vendor.purchases.inst.dueInOne': 'Due in {n} day',
       'vendor.purchases.costChangesOne': 'Cost price changes for {n} item',
-      'vendor.suppliers.boughtOne': 'Bought {amount} in {n} delivery · paid {paid}',
+      'vendor.suppliers.boughtOne':
+          'Bought {amount} in {n} delivery · paid {paid}',
       'vendor.purchases.lastCostNoSupplier': 'Last time: {amount}, {date}',
       'vendor.purchases.qtyForValue': 'Quantity received for {name}, {qty}',
       'vendor.purchases.unitCostForValue':
@@ -8089,8 +8277,7 @@ class FFLocale extends ChangeNotifier {
           'Upload a CSV file to add many products or stock counts at once.',
       'vendor.import.noName': 'Unnamed file',
       'vendor.import.rowsTotal': 'Rows: {n}',
-      'vendor.import.status.mapping_required':
-          'Match columns',
+      'vendor.import.status.mapping_required': 'Match columns',
       'vendor.import.status.ready': 'Ready to import',
       'vendor.import.status.applying': 'Importing',
       'vendor.import.status.applied': 'Imported',
@@ -8126,10 +8313,8 @@ class FFLocale extends ChangeNotifier {
       'vendor.import.template.download': 'Download template',
       'vendor.import.file.hint':
           'CSV file saved as UTF-8, up to {size} and {rows} rows.',
-      'vendor.import.unit.mb':
-          '{n} MB',
-      'vendor.import.unit.kb':
-          '{n} KB',
+      'vendor.import.unit.mb': '{n} MB',
+      'vendor.import.unit.kb': '{n} KB',
       'vendor.import.file.pick': 'Choose CSV file',
       'vendor.import.file.change': 'Choose another file',
       'vendor.import.file.spreadsheet':
@@ -8151,8 +8336,7 @@ class FFLocale extends ChangeNotifier {
       'vendor.import.match.synonym': 'Similar name',
       'vendor.import.match.fuzzy': 'Close spelling, needs confirming',
       'vendor.import.match.none': 'No match',
-      'vendor.import.count.valid':
-          'Ready rows',
+      'vendor.import.count.valid': 'Ready rows',
       'vendor.import.count.needs_review': 'Rows to review',
       'vendor.import.count.invalid': 'Invalid rows',
       'vendor.import.count.total': 'All rows',
@@ -8169,8 +8353,7 @@ class FFLocale extends ChangeNotifier {
       'vendor.import.rowNo': 'Row {n}',
       'vendor.import.rowStatus.invalid': 'Invalid',
       'vendor.import.rowStatus.needs_review': 'Needs review',
-      'vendor.import.rowStatus.valid':
-          'Ready',
+      'vendor.import.rowStatus.valid': 'Ready',
       'vendor.import.rowStatus.failed': 'Failed',
       'vendor.import.rowError': 'This row could not be imported.',
       'vendor.import.issue.generic': 'This row has a problem.',
@@ -8221,12 +8404,10 @@ class FFLocale extends ChangeNotifier {
       'vendor.import.result.profile':
           'Empty profile fields were filled. Nothing was published.',
       'vendor.import.result.viewProducts': 'Go to Products',
-      'vendor.import.result.retry':
-          'Retry failed rows',
+      'vendor.import.result.retry': 'Retry failed rows',
       'vendor.import.result.newImport': 'New import',
       'vendor.import.result.rowsTitle': 'Rows to check',
-      'vendor.import.errorsCsv':
-          'Download problems file',
+      'vendor.import.errorsCsv': 'Download problems file',
       'vendor.import.errorsCsv.help':
           'The file lists the problems found when your rows were checked. Rows that failed while importing are listed on this screen.',
       'vendor.import.expired.title': 'This import has expired',
@@ -8296,7 +8477,8 @@ class FFLocale extends ChangeNotifier {
       'vendor.import.err.empty': 'The file has no data rows.',
       // Vendor tools · S8 (barcodes).
       'vendor.barcodes.title': 'Barcodes',
-      'vendor.barcodes.help': 'Scan or type the code printed on the item. Customers never see it.',
+      'vendor.barcodes.help':
+          'Scan or type the code printed on the item. Customers never see it.',
       'vendor.barcodes.field': 'Barcode',
       'vendor.barcodes.add': 'Add barcode',
       'vendor.barcodes.for': 'For',
@@ -8307,24 +8489,33 @@ class FFLocale extends ChangeNotifier {
       'vendor.barcodes.remove': 'Remove barcode {code}',
       'vendor.barcodes.rowLabel': 'Barcode {code}, {for}',
       'vendor.barcodes.dialogTitle': 'Barcodes for {name}',
-      'vendor.barcodes.scannerHint': 'A USB scanner types the code and presses Enter.',
+      'vendor.barcodes.scannerHint':
+          'A USB scanner types the code and presses Enter.',
       'vendor.barcodes.saved': 'Barcodes saved.',
-      'vendor.barcodes.removedWithVariant': '{n} barcodes were removed with the variant.',
-      'vendor.barcodes.removedWithVariantOne': '1 barcode was removed with the variant.',
+      'vendor.barcodes.removedWithVariant':
+          '{n} barcodes were removed with the variant.',
+      'vendor.barcodes.removedWithVariantOne':
+          '1 barcode was removed with the variant.',
       'vendor.barcodes.unavailable': 'Barcodes aren\'t available right now.',
-      'vendor.barcodes.notSaved': 'Your other changes were saved. The barcodes above were not.',
-      'vendor.barcodes.notSavedNew': 'The product was saved without its barcodes. Add them later in the product form.',
+      'vendor.barcodes.notSaved':
+          'Your other changes were saved. The barcodes above were not.',
+      'vendor.barcodes.notSavedNew':
+          'The product was saved without its barcodes. Add them later in the product form.',
       'vendor.barcodes.discardTitle': 'Discard changes to barcodes?',
       'vendor.barcodes.err.tooShort': 'A barcode has at least 4 characters.',
       'vendor.barcodes.err.tooLong': 'A barcode has at most 48 characters.',
-      'vendor.barcodes.err.badChars': 'Use letters, numbers and symbols only, with no spaces.',
-      'vendor.barcodes.err.checkDigit': 'This number doesn\'t look right. Check the last digit.',
+      'vendor.barcodes.err.badChars':
+          'Use letters, numbers and symbols only, with no spaces.',
+      'vendor.barcodes.err.checkDigit':
+          'This number doesn\'t look right. Check the last digit.',
       'vendor.barcodes.err.duplicate': 'This barcode is already in the list.',
       'vendor.barcodes.err.inUse': 'Already on {name}.',
       'vendor.barcodes.err.inUseRetry': 'This barcode is in use. Try again.',
-      'vendor.barcodes.err.saveConflict': 'This product was changed at the same time. Try again.',
+      'vendor.barcodes.err.saveConflict':
+          'This product was changed at the same time. Try again.',
       'vendor.barcodes.err.tooMany': 'A product can have up to {max} barcodes.',
-      'vendor.barcodes.err.variantGone': 'The variant {variant} no longer exists. Choose again.',
+      'vendor.barcodes.err.variantGone':
+          'The variant {variant} no longer exists. Choose again.',
       'vendor.scan.open': 'Scan barcode',
       'vendor.scan.findProduct': 'Find a product by scanning',
       'vendor.scan.scanItems': 'Scan items',
@@ -8351,25 +8542,30 @@ class FFLocale extends ChangeNotifier {
       'vendor.scan.oneMoreScanned': 'One more {name}, last scanned',
       'vendor.scan.oneFewerScanned': 'One fewer {name}, last scanned',
       'vendor.scan.notFound': 'No product has the code {code}.',
-      'vendor.scan.notFoundOffline': '{code} isn\'t in the saved product list. Search by name, or try again when you\'re online.',
+      'vendor.scan.notFoundOffline':
+          '{code} isn\'t in the saved product list. Search by name, or try again when you\'re online.',
       'vendor.scan.addToProduct': 'Add this code to a product',
       'vendor.scan.createProduct': 'New product with this code',
       'vendor.scan.searchByName': 'Search by name',
       'vendor.scan.again': 'Scan again',
-      'vendor.scan.askProducts': 'Ask someone who manages products to add this code.',
+      'vendor.scan.askProducts':
+          'Ask someone who manages products to add this code.',
       'vendor.scan.chooseProduct': 'Choose the product',
       'vendor.scan.confirmAddTitle': 'Add code {code} to {name}?',
       'vendor.scan.confirmAdd': 'Add code',
       'vendor.scan.codeAdded': 'Code added to {name}.',
-      'vendor.scan.pickMatch': 'More than one product has this code. Choose one.',
-      'vendor.scan.archived': '{name} is archived. Restore it in Products first.',
+      'vendor.scan.pickMatch':
+          'More than one product has this code. Choose one.',
+      'vendor.scan.archived':
+          '{name} is archived. Restore it in Products first.',
       'vendor.scan.archivedBadge': 'Archived',
       'vendor.scan.outOfStock': '{name} is out of stock.',
       'vendor.scan.notProduct': 'This isn\'t a product barcode.',
       'vendor.scan.rateLimited': 'Too many scans. Wait {s} seconds.',
       'vendor.scan.rateLimitedOne': 'Too many scans. Wait 1 second.',
       'vendor.scan.lookupFailed': 'Couldn\'t check this code. Try again.',
-      'vendor.scan.noAccess': 'You don\'t have access to products. Ask the owner.',
+      'vendor.scan.noAccess':
+          'You don\'t have access to products. Ask the owner.',
       'vendor.scan.stockNow': 'Stock now: {n}',
       'vendor.scan.countStock': 'Count stock',
       'vendor.scan.adjustStock': 'Adjust stock',
@@ -8380,10 +8576,14 @@ class FFLocale extends ChangeNotifier {
       'vendor.scan.countedOne': '1 counted',
       'vendor.scan.counted': '{n} counted',
       'vendor.scan.otherProduct': 'That\'s {name}. Save this count first.',
-      'vendor.scan.camera.denied': 'Camera access is off. Allow the camera for FitFlex in your settings, or type the code.',
-      'vendor.scan.camera.unsupported': 'This device can\'t scan here. Type the code or use a USB scanner.',
-      'vendor.scan.camera.insecure': 'The camera works only on a secure (https) page. Type the code instead.',
-      'vendor.scan.camera.error': 'The camera couldn\'t start. Try again, or type the code.',
+      'vendor.scan.camera.denied':
+          'Camera access is off. Allow the camera for FitFlex in your settings, or type the code.',
+      'vendor.scan.camera.unsupported':
+          'This device can\'t scan here. Type the code or use a USB scanner.',
+      'vendor.scan.camera.insecure':
+          'The camera works only on a secure (https) page. Type the code instead.',
+      'vendor.scan.camera.error':
+          'The camera couldn\'t start. Try again, or type the code.',
       // Structural localization (mobile#62): account and enquiry statuses, sign-in
       // errors, name fallbacks, nationality list, run channel name.
       'wire.status.pending': 'Pending',
@@ -8425,8 +8625,259 @@ class FFLocale extends ChangeNotifier {
       'kyc.country.GB': 'United Kingdom',
       'kyc.country.US': 'United States',
       'kyc.country.IN': 'India',
+      // Custom Gym Passes (phase 4).
+      'gymPass.sectionTitle': "Gym Membership Plans",
+      'gymPass.sectionNote':
+          "Passes set by this gym. They are separate from FitFlex Pass and the daily, weekly and monthly plans.",
+      'gymPass.category.individual': "Individual (1 person)",
+      'gymPass.category.couples': "Couples (2 people)",
+      'gymPass.category.group': "Group (up to {n} people)",
+      'gymPass.duration.day': "{n} day",
+      'gymPass.duration.days': "{n} days",
+      'gymPass.duration.week': "{n} week",
+      'gymPass.duration.weeks': "{n} weeks",
+      'gymPass.duration.month': "{n} month",
+      'gymPass.duration.months': "{n} months",
+      'gymPass.genericLabel': "Gym pass",
+      'gymPass.buyTitle': "Buy a gym pass",
+      'gymPass.buyAction': "Buy pass",
+      'gymPass.price': "Price",
+      'gymPass.priceNote':
+          "The gym set this price. You pay once for everyone on the pass.",
+      'gymPass.coversYou': "This pass covers you.",
+      'gymPass.othersHint':
+          "Who else is on this pass? Enter a phone number or email for each person (up to {max} besides you).",
+      'gymPass.notifyNote':
+          "People you add are told, not asked to approve. Anyone without a FitFlex account gets an invite link and joins the pass when they sign up and verify that contact.",
+      'gymPass.personLabel': "Person {n}",
+      'gymPass.personHint': "Phone number or email",
+      'gymPass.personLabelAdd': "Phone number or email",
+      'gymPass.removeField': "Remove this person",
+      'gymPass.addAnother': "Add another person",
+      'gymPass.terms': "Terms",
+      'gymPass.acceptTerms': "I accept these terms",
+      'gymPass.buyFailed': "Could not start this purchase. Try again.",
+      'gymPass.bought':
+          "Pass requested. It starts once the payment is approved.",
+      'gymPass.error.termsNeeded': "Accept the terms to continue.",
+      'gymPass.error.invalidBeneficiaries':
+          "One of the people you entered can't be added to this pass. Check the contacts or choose someone else.",
+      'gymPass.error.cannotAddPerson':
+          "This person can't be added to this pass.",
+      'gymPass.error.rateLimited': "Too many attempts. Try again later.",
+      'gymPass.error.rateLimitedSeconds':
+          "Too many attempts. Try again in {time}.",
+      'gymPass.error.tooSoon':
+          "An invite was sent a moment ago. Try again later.",
+      'gymPass.error.removedByOwner':
+          "The gym removed this person from this pass, so you can't add them again.",
+      'gymPass.error.suspendedByOther':
+          "Only the gym can let this person back in.",
+      'gymPass.error.replacementLimit':
+          "You can't replace any more people on this pass.",
+      'gymPass.error.limitExceeded': "This pass has no free place.",
+      'gymPass.error.contactProblem':
+          "Check the phone number or email. Each person needs a different, valid contact.",
+      'gymPass.error.headcount':
+          "This pass needs a different number of people.",
+      'gymPass.error.planUnavailable': "This pass isn't available any more.",
+      'gymPass.error.termsChanged':
+          "The terms changed. Close this and open the pass again.",
+      'gymPass.error.paymentPending':
+          "You already have a payment waiting for this gym. Finish or cancel it first.",
+      'gymPass.error.passNotActive': "This pass isn't running yet.",
+      'gymPass.error.invalidTransition': "That can't be done right now.",
+      'gymPass.error.cannotRemoveBuyer':
+          "The person who bought the pass can't be removed.",
+      'gymPass.error.unavailable': "Gym passes aren't available right now.",
+      'gymPass.wait.seconds': "{n} seconds",
+      'gymPass.wait.minutes': "{n} minutes",
+      'gymPass.mineTitle': "My gym passes",
+      'gymPass.mineTile': "Passes you bought or share",
+      'gymPass.mineEmpty': "No gym passes yet",
+      'gymPass.mineEmptyBody':
+          "When you buy a pass, or someone adds you to one, it shows here.",
+      'gymPass.unavailable': "Gym passes aren't available right now.",
+      'gymPass.bought.title': "Passes I bought",
+      'gymPass.covered.title': "Passes I'm covered by",
+      'gymPass.status.pending_payment': "Waiting for payment",
+      'gymPass.status.active': "Active",
+      'gymPass.status.expired': "Expired",
+      'gymPass.status.cancelled': "Cancelled",
+      'gymPass.person.awaiting_payment': "Waiting for payment",
+      'gymPass.person.invited': "Invited",
+      'gymPass.person.pending_registration': "Invited",
+      'gymPass.person.active': "Active",
+      'gymPass.person.suspended': "Suspended",
+      'gymPass.person.removed': "Removed",
+      'gymPass.person.you': "You",
+      'gymPass.person.buyer': "Bought the pass",
+      'gymPass.person.slot': "Person {n}",
+      'gymPass.person.added': "Person added. They are being told.",
+      'gymPass.awaitingPayment': "Starts once the payment is approved.",
+      'gymPass.sharedExpiry': "Everyone on this pass: valid until {date}",
+      'gymPass.slots': "{used} of {limit} places used",
+      'gymPass.addPerson': "Add a person",
+      'gymPass.addPersonConfirm': "Add",
+      'gymPass.personMenu': "Person options",
+      'gymPass.action.suspend': "Pause entry",
+      'gymPass.action.resume': "Let back in",
+      'gymPass.action.remove': "Remove from pass",
+      'gymPass.action.invite': "Share invite link",
+      'gymPass.invite.none':
+          "No invite link to share for this person right now.",
+      'gymPass.removeTitle': "Remove this person?",
+      'gymPass.removeBody':
+          "They lose access to this pass. Nothing is refunded and the pass keeps running. You can add someone else in their place.",
+      'gymPass.removeConfirm': "Remove",
+      'gymPass.cancelTitle': "Cancel this purchase?",
+      'gymPass.cancelBody':
+          "The pass has not been paid for yet. Its payment request is cancelled with it.",
+      'gymPass.cancelConfirm': "Cancel purchase",
+      'gymPass.cancelAction': "Cancel purchase",
+      'gymPass.leaveAction': "Leave this pass",
+      'gymPass.leaveTitle': "Leave this pass?",
+      'gymPass.leaveBody':
+          "This is permanent. You lose access, nothing is refunded, and neither the buyer nor the gym can add you again to this pass or to any other pass this buyer buys.",
+      'gymPass.leaveConfirm': "Leave pass",
+      'gymPass.showQr': "Show my QR",
+      'gymPass.error.referenceDuplicate':
+          "This transaction ID was already used. Check it and try again.",
+      'gymPass.error.alreadyBeneficiary':
+          "This person is already on this pass.",
+      'gymPass.error.tooManyAttempts':
+          "Too many attempts. Wait a while and try again.",
+      'gymPass.error.cannotModifyBuyer':
+          "The person who bought the pass can't be changed.",
+      'gymPass.error.notAllowed': "You can't do this.",
+      'gymPass.status.unknown': "Unknown",
+      'gymPass.person.unknown': "Unknown",
+      'gymPass.payLater':
+          "Your pass was requested, but the payment did not finish. Finish the payment from My gym passes.",
+      'gymPass.closeSheet': "Close",
+      'gymPass.error.priceChanged':
+          "The price changed to {amount}. Check it and tap Buy again to confirm.",
+      'gymPass.error.priceChangedGeneric':
+          "The price changed. Check the new price and tap Buy again to confirm.",
+      'gymPass.invite.sentByMessage': "The invitation was sent by message.",
     },
     'sw': {
+      // TODO(sw-review): Programmes P1 summary. [SW-PENDING] = English placeholder.
+      'programmes.seeSummary': "[SW-PENDING] See your summary",
+      'programmes.finished': "[SW-PENDING] You finished {title}!",
+      'programmes.ended': "[SW-PENDING] {title} has ended",
+      'programmes.sum.days': "[SW-PENDING] Days done",
+      'programmes.sum.workouts': "[SW-PENDING] Workouts",
+      'programmes.sum.checkins': "[SW-PENDING] Gym check-ins",
+      'programmes.sum.bestStreak': "[SW-PENDING] Best streak",
+      'programmes.findNext': "[SW-PENDING] Find your next programme",
+      'programmes.backToTraining': "[SW-PENDING] Back to training",
+      // TODO(sw-review): Programmes P1 (M2).
+      // [SW-PENDING] = English placeholder awaiting a native-speaker translation.
+      'programmes.dayOf': "[SW-PENDING] Day {n} of {N}",
+      'programmes.progress': "[SW-PENDING] Programme progress",
+      'programmes.doneSoFar':
+          "[SW-PENDING] {n} of {total} training days done so far",
+      'programmes.streak': "[SW-PENDING] {n}-day streak",
+      'programmes.todayTitle': "[SW-PENDING] Today",
+      'programmes.restDay': "[SW-PENDING] Rest day",
+      'programmes.gymToday':
+          "[SW-PENDING] Gym day: check in at any FitFlex gym today.",
+      'programmes.seeSuggested': "[SW-PENDING] See suggested workout",
+      'programmes.doneCheckin': "[SW-PENDING] Done: checked in",
+      'programmes.doneCheckinAt': "[SW-PENDING] Done: checked in at {time}",
+      'programmes.source.workout': "[SW-PENDING] Workout",
+      'programmes.source.checkin': "[SW-PENDING] Check-in",
+      'programmes.state.done': "[SW-PENDING] Done",
+      'programmes.state.today': "[SW-PENDING] Today",
+      'programmes.state.upcoming': "[SW-PENDING] Upcoming",
+      'programmes.state.missed': "[SW-PENDING] Missed",
+      'programmes.state.rest': "[SW-PENDING] Rest",
+      'programmes.stop': "[SW-PENDING] Stop programme",
+      'programmes.stopTitle': "[SW-PENDING] Stop this programme?",
+      'programmes.stopBody':
+          "[SW-PENDING] Workouts you haven't started are removed. Ones you've finished stay in your history.",
+      'workout.rest': "[SW-PENDING] Rest {time}",
+      'workout.addRest': "[SW-PENDING] +15 s",
+      'workout.addRestLabel': "[SW-PENDING] Add 15 seconds of rest",
+      'workout.skipRest': "[SW-PENDING] Skip",
+      'workout.skipRestLabel': "[SW-PENDING] Skip the rest",
+      'workout.nextSet': "[SW-PENDING] Next set",
+      'workout.restLeft': "[SW-PENDING] {n} seconds of rest left",
+      'workout.watchClip': "[SW-PENDING] Watch clip",
+      'workout.clipTitle': "[SW-PENDING] Opens in your video player",
+      'workout.clipBody':
+          "[SW-PENDING] Clips use mobile data. Use Wi-Fi if you can.",
+      'workout.clipDontShow': "[SW-PENDING] Don't show again",
+      'workout.clipOpen': "[SW-PENDING] Open clip",
+      'workout.clipFailed': "[SW-PENDING] The clip couldn't be opened.",
+      'workout.stillAlt': "[SW-PENDING] Picture of {name}",
+      // TODO(sw-review): Programmes P1 (M1).
+      // [SW-PENDING] = English placeholder awaiting a native-speaker translation.
+      'programmes.title': "[SW-PENDING] Programmes",
+      'programmes.tileSubtitle':
+          "[SW-PENDING] Free day-by-day plans for home and gym",
+      'programmes.browse': "[SW-PENDING] Browse programmes",
+      'programmes.back': "[SW-PENDING] Training",
+      'programmes.emptyTitle': "[SW-PENDING] No programmes yet",
+      'programmes.emptyBody': "[SW-PENDING] New programmes are on the way.",
+      'programmes.noMatch': "[SW-PENDING] No programmes match",
+      'programmes.clearFilters': "[SW-PENDING] Clear filters",
+      'programmes.clear': "[SW-PENDING] Clear",
+      'programmes.filter.goal': "[SW-PENDING] Goal",
+      'programmes.filter.level': "[SW-PENDING] Level",
+      'programmes.filter.length': "[SW-PENDING] Length",
+      'programmes.filter.where': "[SW-PENDING] Where",
+      'programmes.filter.any': "[SW-PENDING] Any",
+      'programmes.length.28': "[SW-PENDING] 28+ days",
+      'programmes.days': "[SW-PENDING] {n} days",
+      'programmes.free': "[SW-PENDING] Free",
+      'programmes.dayMix':
+          "[SW-PENDING] {gym} gym days, {home} home days, {rest} rest days",
+      'programmes.more': "[SW-PENDING] +{n}",
+      'programmes.onProgramme':
+          "[SW-PENDING] You're on {title} · Day {n} of {N}",
+      'programmes.stat.gym': "[SW-PENDING] Gym days",
+      'programmes.stat.home': "[SW-PENDING] Home days",
+      'programmes.stat.rest': "[SW-PENDING] Rest days",
+      'programmes.needs': "[SW-PENDING] What you'll need",
+      'programmes.noEquipment': "[SW-PENDING] No equipment",
+      'programmes.week': "[SW-PENDING] Week {n}",
+      'programmes.day': "[SW-PENDING] Day {n}",
+      'programmes.type.gym': "[SW-PENDING] Gym",
+      'programmes.type.home': "[SW-PENDING] Home",
+      'programmes.type.rest': "[SW-PENDING] Rest",
+      'programmes.gymAnyGym': "[SW-PENDING] Check in at any FitFlex gym",
+      'programmes.minutes': "[SW-PENDING] ~{n} min",
+      'programmes.start': "[SW-PENDING] Start programme",
+      'programmes.goToMine': "[SW-PENDING] Go to my programme",
+      'programmes.startWhen': "[SW-PENDING] When do you want to start?",
+      'programmes.today': "[SW-PENDING] Today",
+      'programmes.tomorrow': "[SW-PENDING] Tomorrow",
+      'programmes.pickDate': "[SW-PENDING] Pick a date",
+      'programmes.endsOn': "[SW-PENDING] Ends on {date}.",
+      'programmes.startButton': "[SW-PENDING] Start",
+      'programmes.replaceTitle': "[SW-PENDING] Replace your current plan?",
+      'programmes.replaceBody':
+          "[SW-PENDING] You're on {plan}. Starting {programme} ends it. Workouts you've finished stay in your history.",
+      'programmes.replaceTrainer':
+          "[SW-PENDING] This plan was made by {trainer}.",
+      'programmes.replace': "[SW-PENDING] Replace plan",
+      'programmes.keep': "[SW-PENDING] Keep my plan",
+      'programmes.started': "[SW-PENDING] Programme started",
+      'programmes.unavailable':
+          "[SW-PENDING] This programme is no longer available",
+      'programmes.notAvailable': "[SW-PENDING] Not available",
+      'programmes.notAvailableBody':
+          "[SW-PENDING] Programmes aren't available right now.",
+      'programmes.startInPast':
+          "[SW-PENDING] The start date can't be in the past.",
+      'programmes.startTooFar':
+          "[SW-PENDING] Pick a start date within the next 30 days.",
+      'programmes.failed':
+          "[SW-PENDING] Something went wrong. Please try again.",
+      'programmes.loadFailed': "[SW-PENDING] Programmes couldn't be loaded.",
+      'programmes.retry': "[SW-PENDING] Try again",
       'app.title': 'FitFlex',
       'common.cancel': 'Ghairi',
       'common.confirm': 'Thibitisha',
@@ -9157,46 +9608,12 @@ class FFLocale extends ChangeNotifier {
       'member.upgradePlan': 'Boresha mpango',
       'momo.title': 'Lipa kwa mtandao wa simu',
       'momo.payNow': 'Lipa sasa',
-      // Swahili for native review (manual Lipa Namba payment, A3).
       'momo.pageBody':
           'Lipa kwa mtandao wa simu. Pasi yako inaanza mara malipo yanapokamilika.',
-      'manualPay.title': 'Jinsi ya kulipa',
-      'manualPay.step1':
-          'Lipa {amount} kwa Lipa Namba iliyo hapa chini (jina la akaunti {name}).',
-      'manualPay.step1Network':
-          'Lipa {amount} kwa Lipa Namba iliyo hapa chini (jina la akaunti {name}, mtandao {network}).',
-      'manualPay.step2': 'Hifadhi SMS ya uthibitisho. Ina namba ya muamala.',
-      'manualPay.step3': 'Weka namba ya muamala hapa chini kisha uitume.',
-      'manualPay.copy': 'Nakili namba',
-      'manualPay.copied': 'Lipa Namba imenakiliwa',
       'manualPay.idLabel': 'Namba ya muamala',
-      'manualPay.idHint': 'mf. QJK3H7XY2P',
       'manualPay.idShown': 'Namba ya muamala: {id}',
-      'manualPay.phoneLabel': 'Namba uliyolipia',
-      'manualPay.phoneHint': 'mf. 0712\u00A0345\u00A0678',
-      'manualPay.phoneHelp': 'Namba ya mtandao wa simu iliyotumika kulipa.',
-      'manualPay.phoneRequired': 'Weka namba uliyolipia',
-      'manualPay.phoneInvalid':
-          'Weka namba ya simu ya Tanzania, mf. 0712\u00A0345\u00A0678',
       'manualPay.paidFrom': 'Imelipwa kutoka',
       'manualPay.paidFromShown': 'Imelipwa kutoka: {phone}',
-      'manualPay.idRequired':
-          'Weka namba ya muamala kutoka kwenye SMS ya malipo',
-      'manualPay.idInvalid':
-          'Hii haionekani kuwa namba ya muamala. Angalia SMS ujaribu tena.',
-      'manualPay.idDuplicate':
-          'Namba hii ya muamala imeshatumika. Angalia SMS ujaribu tena.',
-      'manualPay.submit': 'Tuma namba ya muamala',
-      'manualPay.submitted':
-          'Namba ya muamala imetumwa. Mpango wako utaanza tukishalinganisha malipo.',
-      'manualPay.pageBody':
-          'Lipa kwa Lipa Namba hapa chini, kisha weka namba ya muamala.',
-      'manualPay.step3Upgrade':
-          'Weka namba ya muamala hapa chini kisha uitume. Ikishaidhinishwa, uboreshaji utatumika kwenye pasi yako ya sasa.',
-      'manualPay.submittedUpgrade':
-          'Namba ya muamala imetumwa. Ikishaidhinishwa, uboreshaji utatumika kwenye pasi yako ya sasa.',
-      'manualPay.copyFailed': 'Imeshindikana kunakili. Lipa Namba ni {number}.',
-      'manualPay.numberA11y': 'Lipa Namba ni {number}',
       'member.chooseFirst': 'Chagua mpango ili kuendelea.',
       'momo.intro':
           'Tutatuma ombi la malipo kwenye simu yako. Likubali kwa PIN yako ili kukamilisha.',
@@ -9277,6 +9694,93 @@ class FFLocale extends ChangeNotifier {
       'error.reason.notAnUpgrade': 'Mpango huo si wa juu kuliko wako wa sasa.',
       'error.reason.sponsoredPass':
           'Pasi yako inalipwa na kampuni yako, kwa hivyo haiwezi kuboreshwa hapa.',
+      // TODO(sw-review): AzamPay wallet choice and scheduled renewals.
+      // [SW-PENDING] = English placeholder awaiting a native-speaker translation.
+      // Wallet names are brand names, the same in both languages.
+      'momo.wallet': '[SW-PENDING] Mobile money wallet',
+      'error.reason.networkRequired':
+          '[SW-PENDING] Choose the mobile money wallet you are paying from, then try again.',
+      'error.reason.renewalAlreadyScheduled':
+          '[SW-PENDING] You already have a renewal waiting. It starts when your current plan ends.',
+      'renewal.nextPass':
+          '[SW-PENDING] Your next pass ({tier}) starts on {date}',
+      'renewal.nextGymPlan':
+          '[SW-PENDING] Your next plan at {gym} starts on {date}',
+      'renewal.nextGymPlanGeneric':
+          '[SW-PENDING] Your next gym plan starts on {date}',
+      'momo.wallet.Mpesa': 'M-Pesa',
+      'momo.wallet.Tigo': 'Tigo / Mixx',
+      'momo.wallet.Airtel': 'Airtel Money',
+      'momo.wallet.Halopesa': 'HaloPesa',
+      'momo.wallet.Azampesa': 'AzamPesa',
+      // TODO(sw-review): AzamPay only (fitflex-functions#360).
+      // [SW-PENDING] = English placeholder awaiting a native-speaker translation.
+      'momo.endedTitle': '[SW-PENDING] The payment request has ended',
+      'momo.endedBody':
+          '[SW-PENDING] It was not approved on your phone, or it timed out. You can send the payment request again. If money has already left your account, do not pay again: contact FitFlex support.',
+      'momo.sendAgain': '[SW-PENDING] Send the payment request again',
+      'momo.held.noOpenAttempt':
+          '[SW-PENDING] Your payment arrived after this payment request had ended, so our team will check it. You do not need to pay again.',
+      'error.reason.orderBuyerMismatch':
+          '[SW-PENDING] This order belongs to another account, so it cannot be paid from here.',
+      'error.reason.orderAmountMismatch':
+          '[SW-PENDING] The amount of this payment does not match the order, so no payment request was sent. Please contact FitFlex support.',
+      // TODO(sw-review): three ways to pay through AzamPay (fitflex-functions#361).
+      // [SW-PENDING] = English placeholder awaiting a native-speaker translation.
+      'momo.method': '[SW-PENDING] How to pay',
+      'momo.method.mobile_money': '[SW-PENDING] Mobile money',
+      'momo.method.bank': '[SW-PENDING] Bank account',
+      'momo.method.page': '[SW-PENDING] AzamPay page',
+      'momo.checkNowPlain': '[SW-PENDING] Check now',
+      'momo.bank.intro':
+          '[SW-PENDING] Pay from your bank account with a one-time code from your bank.',
+      'momo.bank.bank': '[SW-PENDING] Bank',
+      'momo.bank.chooseBank': '[SW-PENDING] Choose your bank.',
+      'momo.bank.stepsTitle': '[SW-PENDING] How to get the one-time code',
+      'momo.bank.steps.CRDB':
+          '[SW-PENDING] Dial *150*03#, enter your SIM Banking PIN, choose 7 Other services, then 5 AzamPay, then Link AzamPay Account.',
+      'momo.bank.steps.NMB':
+          '[SW-PENDING] Dial *150*66#, choose 8 More, then 5 Register Sarafu, then 1 Select Account No.',
+      'momo.bank.account': '[SW-PENDING] Bank account number',
+      'momo.bank.phone': '[SW-PENDING] Mobile number registered with the bank',
+      'momo.bank.otp': '[SW-PENDING] One-time code from your bank',
+      'momo.bank.otpHelp':
+          '[SW-PENDING] We send it to AzamPay once and do not keep it.',
+      'momo.bank.pay': '[SW-PENDING] Pay {amount} from my bank account',
+      'momo.bank.rejected':
+          '[SW-PENDING] The payment was not accepted. Check the account number, the mobile number and the one-time code. Get a new code from your bank, then try again.',
+      'momo.bank.waitingTitle': '[SW-PENDING] Waiting for your bank',
+      'momo.bank.waitingBody':
+          '[SW-PENDING] We asked your bank for the payment of {amount}. This page updates by itself.',
+      'momo.bank.endedBody':
+          '[SW-PENDING] Your bank did not confirm this payment in time. You can try again with a new one-time code. If money has already left your account, do not pay again: contact FitFlex support.',
+      'momo.page.intro':
+          "[SW-PENDING] You pay on AzamPay's payment page in your browser, then come back to this app.",
+      'momo.page.open': "[SW-PENDING] Open AzamPay's payment page",
+      'momo.page.reopen': '[SW-PENDING] Open the payment page again',
+      'momo.page.openFailed':
+          "[SW-PENDING] We couldn't open the payment page. Try again.",
+      'momo.page.waitingTitle': '[SW-PENDING] Finish paying in your browser',
+      'momo.page.waitingBody':
+          "[SW-PENDING] Pay {amount} on AzamPay's page, then come back here. Your payment shows here once AzamPay confirms it to us.",
+      'momo.page.endedBody':
+          '[SW-PENDING] The payment page is no longer open and we did not get a payment. You can open it again. If money has already left your account, do not pay again: contact FitFlex support.',
+      'error.reason.invalidBank':
+          '[SW-PENDING] That bank cannot be used here. Choose one of the banks shown.',
+      'error.reason.invalidAccountNumber':
+          '[SW-PENDING] Enter your bank account number (5 to 30 letters or digits).',
+      'error.reason.invalidOtp':
+          '[SW-PENDING] Enter the one-time code from your bank (4 to 12 letters or digits).',
+      'error.reason.amountOverBankLimit':
+          '[SW-PENDING] This amount is above the limit for paying from a bank account. Choose another way to pay.',
+      'error.reason.bankAttemptsExhausted':
+          '[SW-PENDING] The bank refused this payment too many times. Choose another way to pay.',
+      'error.reason.upgradePlanNotActive':
+          '[SW-PENDING] The pass you were upgrading is no longer active. Buy a new pass instead.',
+      'error.reason.pageUnavailable':
+          "[SW-PENDING] AzamPay's payment page is not available right now. Choose another way to pay.",
+      'shop.payNothingOpen':
+          '[SW-PENDING] There is no payment waiting for this order. Check the payment to see where it stands.',
       'member.showQr': 'Onyesha QR',
       'member.nearGyms': 'Gym zilizo karibu',
       'member.featuredTrainers': 'Ma-trainer waliopendekezwa',
@@ -10040,15 +10544,8 @@ class FFLocale extends ChangeNotifier {
       'error.reason.gymNotAvailable': 'gym hii haipokei wanachama kwa sasa',
       // Swahili for native review.
       'error.reason.tierNotAvailable': 'pasi hii haiuzwi kwa sasa',
-      'error.reason.paymentReferenceRequired':
-          'weka namba ya muamala kutoka kwenye SMS ya malipo',
-      'error.reason.paymentReferenceInvalid': 'namba hiyo ya muamala si sahihi',
-      'error.reason.paymentReferenceDuplicate':
-          'namba hiyo ya muamala imeshatumika',
       'error.reason.manualPaymentSubmitted':
           'malipo haya yameshatumwa kwa namba ya muamala na yanasubiri idhini',
-      'error.reason.payerPhoneRequired': 'weka namba ya simu uliyolipia',
-      'error.reason.payerPhoneInvalid': 'hiyo si namba ya simu ya Tanzania',
       'pay.product.fitflexPass': 'FitFlex Pass',
       'pay.product.gymPlan': 'Mpango wa gym',
       'pay.product.trainerSession':
@@ -10109,7 +10606,6 @@ class FFLocale extends ChangeNotifier {
       'shop.nearestGyms': 'Onyesha gym za karibu',
       'shop.locationUnavailable':
           'Eneo lako halipatikani. Bado unaweza kutafuta gym.',
-      'shop.paymentMethod': 'Njia ya malipo',
       'shop.payAndOrder': 'Lipa na weka oda',
       'shop.addToCart': 'Ongeza kwenye kikapu',
       'shop.buyNow': 'Nunua sasa',
@@ -11483,6 +11979,8 @@ class FFLocale extends ChangeNotifier {
       'ownerScan.tier': 'Kiwango',
       'ownerScan.visits': 'Ziara zilizotumika',
       'ownerScan.noPass': 'Hakuna pasi hai',
+      'ownerScan.passUntil':
+          "[SW pending review] Valid until {date}", // TODO(sw-review)
       'ownerScan.gym': 'Gym',
       'ownerScan.chooseGym': 'Chagua gym',
       'ownerScan.selectGymToVerify': 'Chagua gym kuthibitisha kuingia',
@@ -12279,54 +12777,84 @@ class FFLocale extends ChangeNotifier {
       'inbox.loadFailed': 'Imeshindikana kupakia ujumbe wako',
       'secAct.title': "Shughuli za usalama",
       'secAct.tile.subtitle': "Kujiandikisha kupitia kivinjari",
-      'secAct.intro': "Hapa unaona kujiandikisha gym kupitia kivinjari kwa akaunti yako.",
+      'secAct.intro':
+          "Hapa unaona kujiandikisha gym kupitia kivinjari kwa akaunti yako.",
       'secAct.row.title': "Kuingia gym kupitia kivinjari", // TODO(sw-review)
       'secAct.row.gymUnknown': "gym ya FitFlex",
       'secAct.status.inbox': "Tahadhari ilitumwa",
       'secAct.status.recorded': "Imerekodiwa",
       'secAct.kind.other': "Tukio la usalama",
       'secAct.empty.title': "Hakuna cha kukagua",
-      'secAct.empty.body': "Mtu akijiandikisha gym kupitia kivinjari kwa akaunti yako, utaliona hapa.",
+      'secAct.empty.body':
+          "Mtu akijiandikisha gym kupitia kivinjari kwa akaunti yako, utaliona hapa.",
       'secAct.off.title': "Bado haipatikani",
       'secAct.off.body': "Shughuli za usalama bado hazijawashwa.",
       'secAct.loadMore': "Pakia zaidi",
-      'secAct.loadFailed': "Imeshindikana kupakia shughuli zako za usalama", // TODO(sw-review)
+      'secAct.loadFailed':
+          "Imeshindikana kupakia shughuli zako za usalama", // TODO(sw-review)
       'secAct.review': "Kagua shughuli",
       // Ripoti ya "Sikuwa mimi" (S4c). Swahili drafts for native review.
       'secAct.report.action': "Sikuwa mimi", // TODO(sw-review)
-      'secAct.report.actionHint': "Ripoti kujiandikisha huku kwa timu ya msaada ya FitFlex", // TODO(sw-review)
-      'secAct.report.sheet.title': "Ripoti kujiandikisha huku", // TODO(sw-review)
-      'secAct.report.sheet.body': "Tutarekodi ripoti, na timu ya msaada ya FitFlex itaipitia.", // TODO(sw-review)
-      'secAct.report.sheet.notRemoved': "Ziara haiondolewi kiotomatiki.", // TODO(sw-review)
-      'secAct.report.sheet.secure': "Ripoti na linda akaunti yangu", // TODO(sw-review)
-      'secAct.report.sheet.secureHint': "Utatolewa kwenye kila kifaa. Kama unaingia kwa PIN, kisha utaweka PIN mpya kupitia Umesahau PIN.", // TODO(sw-review)
+      'secAct.report.actionHint':
+          "Ripoti kujiandikisha huku kwa timu ya msaada ya FitFlex", // TODO(sw-review)
+      'secAct.report.sheet.title':
+          "Ripoti kujiandikisha huku", // TODO(sw-review)
+      'secAct.report.sheet.body':
+          "Tutarekodi ripoti, na timu ya msaada ya FitFlex itaipitia.", // TODO(sw-review)
+      'secAct.report.sheet.notRemoved':
+          "Ziara haiondolewi kiotomatiki.", // TODO(sw-review)
+      'secAct.report.sheet.secure':
+          "Ripoti na linda akaunti yangu", // TODO(sw-review)
+      'secAct.report.sheet.secureHint':
+          "Utatolewa kwenye kila kifaa. Kama unaingia kwa PIN, kisha utaweka PIN mpya kupitia Umesahau PIN.", // TODO(sw-review)
       'secAct.report.sheet.only': "Ripoti tu", // TODO(sw-review)
-      'secAct.report.sheet.onlyHint': "Inatuma ripoti. Hakuna kingine kinachobadilika kwenye akaunti yako.", // TODO(sw-review)
+      'secAct.report.sheet.onlyHint':
+          "Inatuma ripoti. Hakuna kingine kinachobadilika kwenye akaunti yako.", // TODO(sw-review)
       'secAct.report.status.open': "Imeripotiwa", // TODO(sw-review)
       'secAct.report.status.acknowledged': "Inapitiwa", // TODO(sw-review)
       'secAct.report.status.resolved': "Imepitiwa", // TODO(sw-review)
-      'secAct.report.done': "Ripoti imetumwa. Timu ya msaada ya FitFlex itaipitia.", // TODO(sw-review)
-      'secAct.report.limited': "Ripoti imerekodiwa. Akaunti yako ililindwa hivi karibuni, kwa hiyo hakuna kingine kilichobadilishwa.", // TODO(sw-review)
-      'secAct.report.failed': "Ripoti imerekodiwa, lakini hatukuweza kulinda akaunti yako.", // TODO(sw-review)
-      'secAct.report.failedChangePin': "Ripoti imerekodiwa, lakini hatukuweza kulinda akaunti yako. Badilisha PIN yako sasa.", // TODO(sw-review)
-      'secAct.report.failedForgotPin': "Ripoti imerekodiwa, lakini hatukuweza kumaliza kulinda akaunti yako. PIN yako haifanyi kazi tena. Weka PIN mpya kupitia Umesahau PIN.", // TODO(sw-review)
+      'secAct.report.done':
+          "Ripoti imetumwa. Timu ya msaada ya FitFlex itaipitia.", // TODO(sw-review)
+      'secAct.report.limited':
+          "Ripoti imerekodiwa. Akaunti yako ililindwa hivi karibuni, kwa hiyo hakuna kingine kilichobadilishwa.", // TODO(sw-review)
+      'secAct.report.failed':
+          "Ripoti imerekodiwa, lakini hatukuweza kulinda akaunti yako.", // TODO(sw-review)
+      'secAct.report.failedChangePin':
+          "Ripoti imerekodiwa, lakini hatukuweza kulinda akaunti yako. Badilisha PIN yako sasa.", // TODO(sw-review)
+      'secAct.report.failedForgotPin':
+          "Ripoti imerekodiwa, lakini hatukuweza kumaliza kulinda akaunti yako. PIN yako haifanyi kazi tena. Weka PIN mpya kupitia Umesahau PIN.", // TODO(sw-review)
       'secAct.report.failedRetry': "Jaribu kulinda tena", // TODO(sw-review)
-      'secAct.report.failedSupport': "Ripoti imerekodiwa, lakini hatukuweza kulinda akaunti yako. Wasiliana na timu ya msaada ya FitFlex.", // TODO(sw-review)
-      'secAct.report.support': "Kujaribu tena hapa hakutalinda akaunti yako. Wasiliana na timu ya msaada ya FitFlex.", // TODO(sw-review)
-      'secAct.report.retryWait': "Subiri dakika moja kisha ujaribu tena.", // TODO(sw-review)
-      'secAct.report.signedOut.title': "Umetolewa kwenye akaunti", // TODO(sw-review)
-      'secAct.report.signedOut.pin': "Ripoti imerekodiwa na akaunti yako imelindwa. Umetolewa kwenye kila kifaa. Ili kuingia, tumia Umesahau PIN kisha weka PIN mpya.", // TODO(sw-review)
-      'secAct.report.signedOut.again': "Ripoti imerekodiwa na akaunti yako imelindwa. Umetolewa kwenye kila kifaa. Ingia tena ili kuendelea.", // TODO(sw-review)
+      'secAct.report.failedSupport':
+          "Ripoti imerekodiwa, lakini hatukuweza kulinda akaunti yako. Wasiliana na timu ya msaada ya FitFlex.", // TODO(sw-review)
+      'secAct.report.support':
+          "Kujaribu tena hapa hakutalinda akaunti yako. Wasiliana na timu ya msaada ya FitFlex.", // TODO(sw-review)
+      'secAct.report.retryWait':
+          "Subiri dakika moja kisha ujaribu tena.", // TODO(sw-review)
+      'secAct.report.signedOut.title':
+          "Umetolewa kwenye akaunti", // TODO(sw-review)
+      'secAct.report.signedOut.pin':
+          "Ripoti imerekodiwa na akaunti yako imelindwa. Umetolewa kwenye kila kifaa. Ili kuingia, tumia Umesahau PIN kisha weka PIN mpya.", // TODO(sw-review)
+      'secAct.report.signedOut.again':
+          "Ripoti imerekodiwa na akaunti yako imelindwa. Umetolewa kwenye kila kifaa. Ingia tena ili kuendelea.", // TODO(sw-review)
       'secAct.report.signedOut.action': "Ingia", // TODO(sw-review)
-      'secAct.report.err.limit': "Umefikia idadi ya ripoti zinazoruhusiwa kwa sasa. Jaribu tena baadaye.", // TODO(sw-review)
-      'secAct.report.err.limitMinute': "Umefikia idadi ya ripoti zinazoruhusiwa kwa sasa. Jaribu tena baada ya takriban dakika moja.", // TODO(sw-review)
-      'secAct.report.err.limitMinutes': "Umefikia idadi ya ripoti zinazoruhusiwa kwa sasa. Jaribu tena baada ya takriban dakika {n}.", // TODO(sw-review)
-      'secAct.report.err.limitHour': "Umefikia idadi ya ripoti zinazoruhusiwa kwa sasa. Jaribu tena baada ya takriban saa moja.", // TODO(sw-review)
-      'secAct.report.err.limitHours': "Umefikia idadi ya ripoti zinazoruhusiwa kwa sasa. Jaribu tena baada ya takriban saa {n}.", // TODO(sw-review)
-      'secAct.report.err.unavailable': "Kuripoti hakupatikani kwa kujiandikisha huku.", // TODO(sw-review)
-      'secAct.report.err.failed': "Hatukuweza kutuma ripoti yako. Jaribu tena.", // TODO(sw-review)
-      'secAct.report.err.retryFailed': "Hatukuweza kuwasiliana na FitFlex ili kulinda akaunti yako. Jaribu tena.", // TODO(sw-review)
-      'secAct.report.err.network': "Hakuna intaneti. Angalia intaneti yako kisha ujaribu tena.", // TODO(sw-review)
+      'secAct.report.err.limit':
+          "Umefikia idadi ya ripoti zinazoruhusiwa kwa sasa. Jaribu tena baadaye.", // TODO(sw-review)
+      'secAct.report.err.limitMinute':
+          "Umefikia idadi ya ripoti zinazoruhusiwa kwa sasa. Jaribu tena baada ya takriban dakika moja.", // TODO(sw-review)
+      'secAct.report.err.limitMinutes':
+          "Umefikia idadi ya ripoti zinazoruhusiwa kwa sasa. Jaribu tena baada ya takriban dakika {n}.", // TODO(sw-review)
+      'secAct.report.err.limitHour':
+          "Umefikia idadi ya ripoti zinazoruhusiwa kwa sasa. Jaribu tena baada ya takriban saa moja.", // TODO(sw-review)
+      'secAct.report.err.limitHours':
+          "Umefikia idadi ya ripoti zinazoruhusiwa kwa sasa. Jaribu tena baada ya takriban saa {n}.", // TODO(sw-review)
+      'secAct.report.err.unavailable':
+          "Kuripoti hakupatikani kwa kujiandikisha huku.", // TODO(sw-review)
+      'secAct.report.err.failed':
+          "Hatukuweza kutuma ripoti yako. Jaribu tena.", // TODO(sw-review)
+      'secAct.report.err.retryFailed':
+          "Hatukuweza kuwasiliana na FitFlex ili kulinda akaunti yako. Jaribu tena.", // TODO(sw-review)
+      'secAct.report.err.network':
+          "Hakuna intaneti. Angalia intaneti yako kisha ujaribu tena.", // TODO(sw-review)
       'inbox.filter.all': 'Zote',
       'inbox.filter.membership': 'Uanachama',
       'inbox.filter.payments': 'Malipo',
@@ -15260,6 +15788,36 @@ class FFLocale extends ChangeNotifier {
       'events.claim.verify': 'Thibitisha {masked} ili uchukue',
       'events.claim.emailNotYet':
           'Uthibitisho wa barua pepe bado haupatikani kwenye app; muombe {name} atumie namba yako ya simu badala yake.',
+      'events.handover.action': '[SW-PENDING] Change runner',
+      'events.handover.title': '[SW-PENDING] Change who runs',
+      'events.handover.intro':
+          '[SW-PENDING] Give {name}\'s place to someone else. Enter the new runner\'s details.',
+      'events.handover.left':
+          '[SW-PENDING] You can change the runner {n} more time(s) for this place ({max} in total).',
+      'events.handover.effects':
+          '[SW-PENDING] When you save, the old link and ticket QR stop working, and the new runner gets a new link by SMS. You can change the runner until registration closes, and not after the kit has been collected.',
+      'events.handover.submit': '[SW-PENDING] Save new runner',
+      'events.handover.confirm.title': '[SW-PENDING] Change the runner?',
+      'events.handover.confirm.body':
+          '[SW-PENDING] {old} will no longer be able to use this place. {new} gets a new link and ticket.',
+      'events.handover.confirm.go': '[SW-PENDING] Change runner',
+      'events.handover.done':
+          '[SW-PENDING] Runner changed. The new link was sent.',
+      'events.handover.notSent':
+          '[SW-PENDING] Runner changed, but the new link couldn\'t be sent. Use Resend link.',
+      'events.handover.consentNeeded':
+          '[SW-PENDING] Confirm you have their permission to register them.',
+      'events.handover.unavailable.title':
+          '[SW-PENDING] This place can\'t be changed',
+      'events.handover.unavailable.body':
+          '[SW-PENDING] It may already be claimed, its kit collected, registration closed, or the change limit reached.',
+      'events.claim.linkTicket.title': '[SW-PENDING] Your ticket',
+      'events.claim.linkTicket.once':
+          '[SW-PENDING] Show this QR code at kit collection. It can be used once.',
+      'events.claim.linkTicket.optional':
+          '[SW-PENDING] Claiming the place is optional. Claim it to keep your results, badges and leaderboard places.',
+      'events.claim.phoneNotYet':
+          '[SW-PENDING] Phone codes can\'t be sent right now. Try again later, or ask {name} for help.',
       'events.claim.signIn': 'Ingia ili uchukue tiketi yako',
       'events.reg.title': 'Usajili',
       'events.reg.ticket': 'Tiketi',
@@ -15343,23 +15901,8 @@ class FFLocale extends ChangeNotifier {
       'events.pay.title': 'Lipia tiketi zako',
       'events.pay.cta': 'Lipa · {amount}',
       'events.pay.cta.a11y': 'Lipa {amount} kwa oda {ref}',
-      'events.pay.manual.badge': 'Uthibitisho wa mkono',
-      'events.pay.manual.banner.title':
-          'Uthibitisho wa mkono: FitFlex inakagua malipo yako',
-      'events.pay.manual.banner.body':
-          'Unalipa Lipa Namba kwa simu yako, kisha unatutumia namba ya muamala. Wafanyakazi wa FitFlex wanaikagua kwenye taarifa ya Lipa Namba, ndani ya saa {hours}. Tiketi zako zitaonekana baada ya FitFlex kuthibitisha.',
       'events.pay.recap.title': 'Oda yako',
       'events.pay.exact': 'Lipa kiasi kamili: {amount}',
-      'events.pay.confirmCheck':
-          'Nimelipa {amount} kwa {name} kutoka namba hii',
-      'events.pay.submit': 'Nimelipa · Tuma ikaguliwe',
-      'events.pay.sending': 'Inatuma…',
-      'events.pay.sent.snack': 'Imetumwa ikaguliwe',
-      'events.pay.late.banner.title': 'Muda wa kushikilia umeisha',
-      'events.pay.late.banner.body':
-          'Tuma namba ya muamala ikiwa tayari umelipa tu. Tutajaribu kukuwekea tiketi tena; zikiwa zimeisha tutakurejeshea pesa zote. Usilipe tena.',
-      'events.pay.late.cta': 'Tuma namba yangu ya muamala',
-      'events.pay.alreadyPaid': 'Nimeshalipa',
       'events.pay.uncertain.title': 'Hatukuweza kujua kama imetumwa',
       'events.pay.uncertain.body':
           'Angalia oda yako kabla ya kutuma tena. Ikisema "Malipo yametumwa kukaguliwa", umemaliza.',
@@ -15729,6 +16272,12 @@ class FFLocale extends ChangeNotifier {
       'ownerScan.eventTicket.title': 'Hii ni tiketi ya tukio',
       'ownerScan.eventTicket.body':
           'Tiketi za matukio huskaniwa kwenye Uchukuaji wa vifaa kwenye portal ya mwandaaji, si hapa.',
+      // Member gym scan camera errors. TODO(sw-review): no new translation;
+      // these reuse the wording of the matching ownerScan.camera.* strings.
+      'memberScan.camera.denied':
+          'Ruhusa ya kamera imezimwa. Ruhusu kamera kwa FitFlex kwenye mipangilio, kisha ujaribu tena.',
+      'memberScan.camera.unsupported': 'Kifaa hiki hakiwezi kuskani QR.',
+      'memberScan.camera.error': 'Kamera imeshindwa kuwaka. Jaribu tena.',
       'memberScan.eventTicket.title': 'Hii ni tiketi ya tukio',
       'memberScan.eventTicket.body':
           'Ioneshe kwenye dawati la vifaa vya mbio; haiwezi kutumika kuingia gym.',
@@ -15862,6 +16411,11 @@ class FFLocale extends ChangeNotifier {
       'events.refund.requestedOn': 'Imeombwa {date}',
       'events.refund.support': 'Wasiliana na msaada ukiwa na kumbukumbu {ref}.',
       'events.invite.expiredAsk': 'Mwombe {name} atume mwaliko tena.',
+      // TODO(sw-review): invalid-link help (15 Dec 2026). [SW-PENDING] = English placeholder.
+      'events.claim.invalidAsk':
+          '[SW-PENDING] Text messages sometimes change a link on the way. Ask {name} to send the invitation again.',
+      'friendInvite.invalidBody':
+          '[SW-PENDING] Text messages sometimes change a link on the way. Ask the person who invited you to send it again.',
       'pay.product.eventOrder': 'Tiketi za tukio',
       'momo.successBody.eventOrder':
           'Asante. Usajili wako umethibitishwa na tiketi zako ziko kwenye Tiketi zangu.',
@@ -16264,8 +16818,7 @@ class FFLocale extends ChangeNotifier {
       'vendor.permission.purchases': 'Wasambazaji na kupokea Stock',
       'vendor.permission.purchasesHint':
           'Wasambazaji, kupokea Stock, bei za kununua na madeni yako',
-      'vendor.permission.import':
-          'Kuingiza data',
+      'vendor.permission.import': 'Kuingiza data',
       'vendor.permission.importHint':
           'Inawawezesha kuongeza bidhaa na hesabu za Stock kutoka kwenye faili, hata bila ruhusa ya Bidhaa.',
       'vendor.stock.reason.stock_in': 'Imepokelewa kutoka kwa msambazaji',
@@ -16274,13 +16827,17 @@ class FFLocale extends ChangeNotifier {
       'vendor.stock.note.variantGone': 'Chaguo hili halipo tena',
       'vendor.purchases.qtyFor': 'Idadi iliyopokelewa ya {name}',
       'vendor.purchases.variantCountOne': 'Chaguo {n}',
-      'vendor.purchases.confirmTitleOne': 'Upokee bidhaa {units} kutoka kwa {supplier}?',
+      'vendor.purchases.confirmTitleOne':
+          'Upokee bidhaa {units} kutoka kwa {supplier}?',
       'vendor.purchases.confirmTitleNoSupplierOne': 'Upokee bidhaa {units}?',
-      'vendor.purchases.voidPaymentsOne': 'Malipo {n} yaliyorekodiwa ({amount}) yatabatilishwa pia. Dai pesa yako kutoka kwa msambazaji wewe mwenyewe.',
+      'vendor.purchases.voidPaymentsOne':
+          'Malipo {n} yaliyorekodiwa ({amount}) yatabatilishwa pia. Dai pesa yako kutoka kwa msambazaji wewe mwenyewe.',
       'vendor.purchases.inst.overdueOne': 'Imechelewa siku {n}',
       'vendor.purchases.inst.dueInOne': 'Inadaiwa baada ya siku {n}',
-      'vendor.purchases.costChangesOne': 'Bei ya kununua inabadilika kwa bidhaa {n}',
-      'vendor.suppliers.boughtOne': 'Umenunua {amount} kwa mzigo {n} · umelipa {paid}',
+      'vendor.purchases.costChangesOne':
+          'Bei ya kununua inabadilika kwa bidhaa {n}',
+      'vendor.suppliers.boughtOne':
+          'Umenunua {amount} kwa mzigo {n} · umelipa {paid}',
       'vendor.purchases.lastCostNoSupplier': 'Mara ya mwisho: {amount}, {date}',
       'vendor.purchases.qtyForValue': 'Idadi iliyopokelewa ya {name}, {qty}',
       'vendor.purchases.unitCostForValue':
@@ -16549,7 +17106,8 @@ class FFLocale extends ChangeNotifier {
       'vendor.suppliers.notFound': 'Msambazaji huyu hapatikani.',
       'vendor.purchases.offline':
           'Kupokea Stock kunahitaji intaneti. Rasimu yako imehifadhiwa.',
-      'vendor.purchases.offlineWrite': 'Hakuna intaneti. Hakuna kilichohifadhiwa; jaribu tena ukiwa na intaneti.',
+      'vendor.purchases.offlineWrite':
+          'Hakuna intaneti. Hakuna kilichohifadhiwa; jaribu tena ukiwa na intaneti.',
       'vendor.purchases.err.server':
           'Imeshindikana kuhifadhi. Hakuna kilichobadilishwa.',
       'vendor.purchases.err.productGone':
@@ -16574,14 +17132,14 @@ class FFLocale extends ChangeNotifier {
           'Chagua tarehe kati ya {earliest} na {latest}.',
       'vendor.purchases.err.tooLong':
           'Namba ya ankara au maelezo ni marefu mno.',
-      'vendor.purchases.err.hasOthersPayments': 'Mwombe mmiliki au admin abatilishe hii; ina malipo yaliyorekodiwa na mtu mwingine.',
+      'vendor.purchases.err.hasOthersPayments':
+          'Mwombe mmiliki au admin abatilishe hii; ina malipo yaliyorekodiwa na mtu mwingine.',
       'vendor.purchases.notFound': 'Mzigo huu haupatikani.',
       // Vendor smart import V3: Swahili is a draft for native review.
       'vendor.import.tile': 'Ingiza data ya biashara',
       'vendor.import.tileSubtitle':
           'Ongeza bidhaa, Stock au wasifu kutoka CSV.',
-      'vendor.import.title':
-          'Ingiza data',
+      'vendor.import.title': 'Ingiza data',
       'vendor.import.new': 'Uingizaji mpya',
       'vendor.import.loading': 'Inapakia uingizaji',
       'vendor.import.more': 'Onyesha zaidi',
@@ -16590,8 +17148,7 @@ class FFLocale extends ChangeNotifier {
           'Pakia faili ya CSV ili kuongeza bidhaa nyingi au hesabu za Stock kwa wakati mmoja.',
       'vendor.import.noName': 'Faili isiyo na jina',
       'vendor.import.rowsTotal': 'Safu mlalo: {n}',
-      'vendor.import.status.mapping_required':
-          'Unganisha safu wima',
+      'vendor.import.status.mapping_required': 'Unganisha safu wima',
       'vendor.import.status.ready': 'Tayari kuingizwa',
       'vendor.import.status.applying': 'Inaingizwa',
       'vendor.import.status.applied': 'Imeingizwa',
@@ -16621,17 +17178,14 @@ class FFLocale extends ChangeNotifier {
       'vendor.import.step.file': 'Faili yako ya CSV',
       'vendor.import.template.body':
           'Anza na kiolezo chetu ili safu wima ziendane. Chagua lugha yake.',
-      'vendor.import.template.english':
-          'English',
+      'vendor.import.template.english': 'English',
       'vendor.import.template.swahili': 'Kiswahili',
       'vendor.import.template.example': 'Jumuisha safu mlalo mbili za mfano',
       'vendor.import.template.download': 'Pakua kiolezo',
       'vendor.import.file.hint':
           'Faili ya CSV iliyohifadhiwa kama UTF-8, hadi {size} na safu mlalo {rows}.',
-      'vendor.import.unit.mb':
-          '{n} MB',
-      'vendor.import.unit.kb':
-          '{n} KB',
+      'vendor.import.unit.mb': '{n} MB',
+      'vendor.import.unit.kb': '{n} KB',
       'vendor.import.file.pick': 'Chagua faili ya CSV',
       'vendor.import.file.change': 'Chagua faili nyingine',
       'vendor.import.file.spreadsheet':
@@ -16653,8 +17207,7 @@ class FFLocale extends ChangeNotifier {
       'vendor.import.match.synonym': 'Jina linalofanana',
       'vendor.import.match.fuzzy': 'Tahajia ya karibu, inahitaji kuthibitishwa',
       'vendor.import.match.none': 'Hakuna linalolingana',
-      'vendor.import.count.valid':
-          'Safu mlalo tayari',
+      'vendor.import.count.valid': 'Safu mlalo tayari',
       'vendor.import.count.needs_review': 'Safu mlalo za kuhakiki',
       'vendor.import.count.invalid': 'Safu mlalo zisizo sahihi',
       'vendor.import.count.total': 'Safu mlalo zote',
@@ -16671,8 +17224,7 @@ class FFLocale extends ChangeNotifier {
       'vendor.import.rowNo': 'Safu mlalo {n}',
       'vendor.import.rowStatus.invalid': 'Si sahihi',
       'vendor.import.rowStatus.needs_review': 'Inahitaji kuhakikiwa',
-      'vendor.import.rowStatus.valid':
-          'Tayari',
+      'vendor.import.rowStatus.valid': 'Tayari',
       'vendor.import.rowStatus.failed': 'Imeshindikana',
       'vendor.import.rowError': 'Safu mlalo hii haikuweza kuingizwa.',
       'vendor.import.issue.generic': 'Safu mlalo hii ina tatizo.',
@@ -16723,12 +17275,10 @@ class FFLocale extends ChangeNotifier {
       'vendor.import.result.profile':
           'Sehemu tupu za wasifu zimejazwa. Hakuna kilichochapishwa.',
       'vendor.import.result.viewProducts': 'Nenda kwenye Bidhaa',
-      'vendor.import.result.retry':
-          'Jaribu tena safu mlalo zilizoshindikana',
+      'vendor.import.result.retry': 'Jaribu tena safu mlalo zilizoshindikana',
       'vendor.import.result.newImport': 'Uingizaji mpya',
       'vendor.import.result.rowsTitle': 'Safu mlalo za kuhakiki',
-      'vendor.import.errorsCsv':
-          'Pakua faili ya matatizo',
+      'vendor.import.errorsCsv': 'Pakua faili ya matatizo',
       'vendor.import.errorsCsv.help':
           'Faili hii inaorodhesha matatizo yaliyopatikana safu mlalo zilipohakikiwa. Safu mlalo zilizoshindikana wakati wa kuingiza zimeorodheshwa kwenye skrini hii.',
       'vendor.import.expired.title': 'Uingizaji huu umekwisha muda',
@@ -16802,7 +17352,8 @@ class FFLocale extends ChangeNotifier {
       'vendor.import.err.empty': 'Faili haina safu mlalo za data.',
       // Vendor tools · S8 (barcodes). SWAHILI IS A DRAFT for native review; msimbopau (plural misimbopau) is new to the glossary.
       'vendor.barcodes.title': 'Misimbopau',
-      'vendor.barcodes.help': 'Skani au andika msimbo uliochapishwa kwenye bidhaa. Wateja hawauoni kamwe.',
+      'vendor.barcodes.help':
+          'Skani au andika msimbo uliochapishwa kwenye bidhaa. Wateja hawauoni kamwe.',
       'vendor.barcodes.field': 'Msimbopau',
       'vendor.barcodes.add': 'Ongeza msimbopau',
       'vendor.barcodes.for': 'Kwa ajili ya',
@@ -16813,24 +17364,35 @@ class FFLocale extends ChangeNotifier {
       'vendor.barcodes.remove': 'Ondoa msimbopau {code}',
       'vendor.barcodes.rowLabel': 'Msimbopau {code}, {for}',
       'vendor.barcodes.dialogTitle': 'Misimbopau ya {name}',
-      'vendor.barcodes.scannerHint': 'Skana ya USB huandika msimbo na kubonyeza Enter.',
+      'vendor.barcodes.scannerHint':
+          'Skana ya USB huandika msimbo na kubonyeza Enter.',
       'vendor.barcodes.saved': 'Misimbopau imehifadhiwa.',
-      'vendor.barcodes.removedWithVariant': 'Misimbopau {n} imeondolewa pamoja na chaguo hilo.',
-      'vendor.barcodes.removedWithVariantOne': 'Msimbopau 1 umeondolewa pamoja na chaguo hilo.',
+      'vendor.barcodes.removedWithVariant':
+          'Misimbopau {n} imeondolewa pamoja na chaguo hilo.',
+      'vendor.barcodes.removedWithVariantOne':
+          'Msimbopau 1 umeondolewa pamoja na chaguo hilo.',
       'vendor.barcodes.unavailable': 'Misimbopau haipatikani kwa sasa.',
-      'vendor.barcodes.notSaved': 'Mabadiliko yako mengine yamehifadhiwa. Misimbopau iliyo hapo juu haijahifadhiwa.',
-      'vendor.barcodes.notSavedNew': 'Bidhaa imehifadhiwa bila misimbopau yake. Iongeze baadaye kwenye fomu ya bidhaa.',
+      'vendor.barcodes.notSaved':
+          'Mabadiliko yako mengine yamehifadhiwa. Misimbopau iliyo hapo juu haijahifadhiwa.',
+      'vendor.barcodes.notSavedNew':
+          'Bidhaa imehifadhiwa bila misimbopau yake. Iongeze baadaye kwenye fomu ya bidhaa.',
       'vendor.barcodes.discardTitle': 'Ufute mabadiliko ya misimbopau?',
       'vendor.barcodes.err.tooShort': 'Msimbopau una angalau herufi 4.',
       'vendor.barcodes.err.tooLong': 'Msimbopau hauzidi herufi 48.',
-      'vendor.barcodes.err.badChars': 'Tumia herufi, namba na alama tu, bila nafasi.',
-      'vendor.barcodes.err.checkDigit': 'Namba hii haionekani sahihi. Angalia tarakimu ya mwisho.',
-      'vendor.barcodes.err.duplicate': 'Msimbopau huu tayari upo kwenye orodha.',
+      'vendor.barcodes.err.badChars':
+          'Tumia herufi, namba na alama tu, bila nafasi.',
+      'vendor.barcodes.err.checkDigit':
+          'Namba hii haionekani sahihi. Angalia tarakimu ya mwisho.',
+      'vendor.barcodes.err.duplicate':
+          'Msimbopau huu tayari upo kwenye orodha.',
       'vendor.barcodes.err.inUse': 'Tayari upo kwenye {name}.',
       'vendor.barcodes.err.inUseRetry': 'Msimbopau huu unatumika. Jaribu tena.',
-      'vendor.barcodes.err.saveConflict': 'Bidhaa hii ilibadilishwa wakati huo huo. Jaribu tena.',
-      'vendor.barcodes.err.tooMany': 'Bidhaa inaweza kuwa na misimbopau hadi {max}.',
-      'vendor.barcodes.err.variantGone': 'Chaguo {variant} halipo tena. Chagua tena.',
+      'vendor.barcodes.err.saveConflict':
+          'Bidhaa hii ilibadilishwa wakati huo huo. Jaribu tena.',
+      'vendor.barcodes.err.tooMany':
+          'Bidhaa inaweza kuwa na misimbopau hadi {max}.',
+      'vendor.barcodes.err.variantGone':
+          'Chaguo {variant} halipo tena. Chagua tena.',
       'vendor.scan.open': 'Skani msimbopau',
       'vendor.scan.findProduct': 'Tafuta bidhaa kwa kuskani',
       'vendor.scan.scanItems': 'Skani bidhaa',
@@ -16857,24 +17419,31 @@ class FFLocale extends ChangeNotifier {
       'vendor.scan.oneMoreScanned': 'Moja zaidi {name}, iliyoskaniwa mwisho',
       'vendor.scan.oneFewerScanned': 'Moja pungufu {name}, iliyoskaniwa mwisho',
       'vendor.scan.notFound': 'Hakuna bidhaa yenye msimbo {code}.',
-      'vendor.scan.notFoundOffline': '{code} haipo kwenye orodha ya bidhaa iliyohifadhiwa. Tafuta kwa jina, au jaribu tena ukiwa mtandaoni.',
+      'vendor.scan.notFoundOffline':
+          '{code} haipo kwenye orodha ya bidhaa iliyohifadhiwa. Tafuta kwa jina, au jaribu tena ukiwa mtandaoni.',
       'vendor.scan.addToProduct': 'Weka msimbo huu kwenye bidhaa',
       'vendor.scan.createProduct': 'Bidhaa mpya yenye msimbo huu',
       'vendor.scan.searchByName': 'Tafuta kwa jina',
       'vendor.scan.again': 'Skani tena',
-      'vendor.scan.askProducts': 'Mwombe anayesimamia bidhaa aongeze msimbo huu.',
+      'vendor.scan.askProducts':
+          'Mwombe anayesimamia bidhaa aongeze msimbo huu.',
       'vendor.scan.chooseProduct': 'Chagua bidhaa',
       'vendor.scan.confirmAddTitle': 'Uweke msimbo {code} kwenye {name}?',
       'vendor.scan.confirmAdd': 'Weka msimbo',
       'vendor.scan.codeAdded': 'Msimbo umewekwa kwenye {name}.',
-      'vendor.scan.pickMatch': 'Zaidi ya bidhaa moja ina msimbo huu. Chagua moja.',
-      'vendor.scan.archived': '{name} imewekwa kando. Irejeshe kwenye Bidhaa kwanza.',
+      'vendor.scan.pickMatch':
+          'Zaidi ya bidhaa moja ina msimbo huu. Chagua moja.',
+      'vendor.scan.archived':
+          '{name} imewekwa kando. Irejeshe kwenye Bidhaa kwanza.',
       'vendor.scan.archivedBadge': 'Imewekwa kando',
       'vendor.scan.outOfStock': 'Stock ya {name} imeisha.',
       'vendor.scan.notProduct': 'Huu si msimbopau wa bidhaa.',
-      'vendor.scan.rateLimited': 'Umeskani mara nyingi mno. Subiri sekunde {s}.',
-      'vendor.scan.rateLimitedOne': 'Umeskani mara nyingi mno. Subiri sekunde 1.',
-      'vendor.scan.lookupFailed': 'Imeshindikana kuangalia msimbo huu. Jaribu tena.',
+      'vendor.scan.rateLimited':
+          'Umeskani mara nyingi mno. Subiri sekunde {s}.',
+      'vendor.scan.rateLimitedOne':
+          'Umeskani mara nyingi mno. Subiri sekunde 1.',
+      'vendor.scan.lookupFailed':
+          'Imeshindikana kuangalia msimbo huu. Jaribu tena.',
       'vendor.scan.noAccess': 'Huna ruhusa ya bidhaa. Muulize mmiliki.',
       'vendor.scan.stockNow': 'Stock sasa: {n}',
       'vendor.scan.countStock': 'Hesabu Stock',
@@ -16886,10 +17455,14 @@ class FFLocale extends ChangeNotifier {
       'vendor.scan.countedOne': '1 imehesabiwa',
       'vendor.scan.counted': '{n} zimehesabiwa',
       'vendor.scan.otherProduct': 'Hiyo ni {name}. Hifadhi hesabu hii kwanza.',
-      'vendor.scan.camera.denied': 'Ruhusa ya kamera imezimwa. Ruhusu kamera kwa FitFlex kwenye mipangilio, au andika msimbo.',
-      'vendor.scan.camera.unsupported': 'Kifaa hiki hakiwezi kuskani hapa. Andika msimbo au tumia skana ya USB.',
-      'vendor.scan.camera.insecure': 'Kamera inafanya kazi kwenye ukurasa salama (https) tu. Andika msimbo badala yake.',
-      'vendor.scan.camera.error': 'Imeshindikana kuwasha kamera. Jaribu tena, au andika msimbo.',
+      'vendor.scan.camera.denied':
+          'Ruhusa ya kamera imezimwa. Ruhusu kamera kwa FitFlex kwenye mipangilio, au andika msimbo.',
+      'vendor.scan.camera.unsupported':
+          'Kifaa hiki hakiwezi kuskani hapa. Andika msimbo au tumia skana ya USB.',
+      'vendor.scan.camera.insecure':
+          'Kamera inafanya kazi kwenye ukurasa salama (https) tu. Andika msimbo badala yake.',
+      'vendor.scan.camera.error':
+          'Imeshindikana kuwasha kamera. Jaribu tena, au andika msimbo.',
       // Structural localization (mobile#62). TODO(sw-review): Swahili drafts
       // pending native review.
       'wire.status.pending': 'Inasubiri',
@@ -16932,6 +17505,205 @@ class FFLocale extends ChangeNotifier {
       'kyc.country.GB': 'Uingereza',
       'kyc.country.US': 'Marekani',
       'kyc.country.IN': 'India',
+      // Custom Gym Passes (phase 4) [SW pending review: placeholders, native review needed].
+      'gymPass.sectionTitle':
+          "[SW pending review] Gym Membership Plans", // TODO(sw-review)
+      'gymPass.sectionNote':
+          "[SW pending review] Passes set by this gym. They are separate from FitFlex Pass and the daily, weekly and monthly plans.", // TODO(sw-review)
+      'gymPass.category.individual':
+          "[SW pending review] Individual (1 person)", // TODO(sw-review)
+      'gymPass.category.couples':
+          "[SW pending review] Couples (2 people)", // TODO(sw-review)
+      'gymPass.category.group':
+          "[SW pending review] Group (up to {n} people)", // TODO(sw-review)
+      'gymPass.duration.day': "[SW pending review] {n} day", // TODO(sw-review)
+      'gymPass.duration.days':
+          "[SW pending review] {n} days", // TODO(sw-review)
+      'gymPass.duration.week':
+          "[SW pending review] {n} week", // TODO(sw-review)
+      'gymPass.duration.weeks':
+          "[SW pending review] {n} weeks", // TODO(sw-review)
+      'gymPass.duration.month':
+          "[SW pending review] {n} month", // TODO(sw-review)
+      'gymPass.duration.months':
+          "[SW pending review] {n} months", // TODO(sw-review)
+      'gymPass.genericLabel': "[SW pending review] Gym pass", // TODO(sw-review)
+      'gymPass.buyTitle':
+          "[SW pending review] Buy a gym pass", // TODO(sw-review)
+      'gymPass.buyAction': "[SW pending review] Buy pass", // TODO(sw-review)
+      'gymPass.price': "[SW pending review] Price", // TODO(sw-review)
+      'gymPass.priceNote':
+          "[SW pending review] The gym set this price. You pay once for everyone on the pass.", // TODO(sw-review)
+      'gymPass.coversYou':
+          "[SW pending review] This pass covers you.", // TODO(sw-review)
+      'gymPass.othersHint':
+          "[SW pending review] Who else is on this pass? Enter a phone number or email for each person (up to {max} besides you).", // TODO(sw-review)
+      'gymPass.notifyNote':
+          "[SW pending review] People you add are told, not asked to approve. Anyone without a FitFlex account gets an invite link and joins the pass when they sign up and verify that contact.", // TODO(sw-review)
+      'gymPass.personLabel':
+          "[SW pending review] Person {n}", // TODO(sw-review)
+      'gymPass.personHint':
+          "[SW pending review] Phone number or email", // TODO(sw-review)
+      'gymPass.personLabelAdd':
+          "[SW pending review] Phone number or email", // TODO(sw-review)
+      'gymPass.removeField':
+          "[SW pending review] Remove this person", // TODO(sw-review)
+      'gymPass.addAnother':
+          "[SW pending review] Add another person", // TODO(sw-review)
+      'gymPass.terms': "[SW pending review] Terms", // TODO(sw-review)
+      'gymPass.acceptTerms':
+          "[SW pending review] I accept these terms", // TODO(sw-review)
+      'gymPass.buyFailed':
+          "[SW pending review] Could not start this purchase. Try again.", // TODO(sw-review)
+      'gymPass.bought':
+          "[SW pending review] Pass requested. It starts once the payment is approved.", // TODO(sw-review)
+      'gymPass.error.termsNeeded':
+          "[SW pending review] Accept the terms to continue.", // TODO(sw-review)
+      'gymPass.error.invalidBeneficiaries':
+          "[SW pending review] One of the people you entered can't be added to this pass. Check the contacts or choose someone else.", // TODO(sw-review)
+      'gymPass.error.cannotAddPerson':
+          "[SW pending review] This person can't be added to this pass.", // TODO(sw-review)
+      'gymPass.error.rateLimited':
+          "[SW pending review] Too many attempts. Try again later.", // TODO(sw-review)
+      'gymPass.error.rateLimitedSeconds':
+          "[SW pending review] Too many attempts. Try again in {time}.", // TODO(sw-review)
+      'gymPass.error.tooSoon':
+          "[SW pending review] An invite was sent a moment ago. Try again later.", // TODO(sw-review)
+      'gymPass.error.removedByOwner':
+          "[SW pending review] The gym removed this person from this pass, so you can't add them again.", // TODO(sw-review)
+      'gymPass.error.suspendedByOther':
+          "[SW pending review] Only the gym can let this person back in.", // TODO(sw-review)
+      'gymPass.error.replacementLimit':
+          "[SW pending review] You can't replace any more people on this pass.", // TODO(sw-review)
+      'gymPass.error.limitExceeded':
+          "[SW pending review] This pass has no free place.", // TODO(sw-review)
+      'gymPass.error.contactProblem':
+          "[SW pending review] Check the phone number or email. Each person needs a different, valid contact.", // TODO(sw-review)
+      'gymPass.error.headcount':
+          "[SW pending review] This pass needs a different number of people.", // TODO(sw-review)
+      'gymPass.error.planUnavailable':
+          "[SW pending review] This pass isn't available any more.", // TODO(sw-review)
+      'gymPass.error.termsChanged':
+          "[SW pending review] The terms changed. Close this and open the pass again.", // TODO(sw-review)
+      'gymPass.error.paymentPending':
+          "[SW pending review] You already have a payment waiting for this gym. Finish or cancel it first.", // TODO(sw-review)
+      'gymPass.error.passNotActive':
+          "[SW pending review] This pass isn't running yet.", // TODO(sw-review)
+      'gymPass.error.invalidTransition':
+          "[SW pending review] That can't be done right now.", // TODO(sw-review)
+      'gymPass.error.cannotRemoveBuyer':
+          "[SW pending review] The person who bought the pass can't be removed.", // TODO(sw-review)
+      'gymPass.error.unavailable':
+          "[SW pending review] Gym passes aren't available right now.", // TODO(sw-review)
+      'gymPass.wait.seconds':
+          "[SW pending review] {n} seconds", // TODO(sw-review)
+      'gymPass.wait.minutes':
+          "[SW pending review] {n} minutes", // TODO(sw-review)
+      'gymPass.mineTitle':
+          "[SW pending review] My gym passes", // TODO(sw-review)
+      'gymPass.mineTile':
+          "[SW pending review] Passes you bought or share", // TODO(sw-review)
+      'gymPass.mineEmpty':
+          "[SW pending review] No gym passes yet", // TODO(sw-review)
+      'gymPass.mineEmptyBody':
+          "[SW pending review] When you buy a pass, or someone adds you to one, it shows here.", // TODO(sw-review)
+      'gymPass.unavailable':
+          "[SW pending review] Gym passes aren't available right now.", // TODO(sw-review)
+      'gymPass.bought.title':
+          "[SW pending review] Passes I bought", // TODO(sw-review)
+      'gymPass.covered.title':
+          "[SW pending review] Passes I'm covered by", // TODO(sw-review)
+      'gymPass.status.pending_payment':
+          "[SW pending review] Waiting for payment", // TODO(sw-review)
+      'gymPass.status.active': "[SW pending review] Active", // TODO(sw-review)
+      'gymPass.status.expired':
+          "[SW pending review] Expired", // TODO(sw-review)
+      'gymPass.status.cancelled':
+          "[SW pending review] Cancelled", // TODO(sw-review)
+      'gymPass.person.awaiting_payment':
+          "[SW pending review] Waiting for payment", // TODO(sw-review)
+      'gymPass.person.invited':
+          "[SW pending review] Invited", // TODO(sw-review)
+      'gymPass.person.pending_registration':
+          "[SW pending review] Invited", // TODO(sw-review)
+      'gymPass.person.active': "[SW pending review] Active", // TODO(sw-review)
+      'gymPass.person.suspended':
+          "[SW pending review] Suspended", // TODO(sw-review)
+      'gymPass.person.removed':
+          "[SW pending review] Removed", // TODO(sw-review)
+      'gymPass.person.you': "[SW pending review] You", // TODO(sw-review)
+      'gymPass.person.buyer':
+          "[SW pending review] Bought the pass", // TODO(sw-review)
+      'gymPass.person.slot':
+          "[SW pending review] Person {n}", // TODO(sw-review)
+      'gymPass.person.added':
+          "[SW pending review] Person added. They are being told.", // TODO(sw-review)
+      'gymPass.awaitingPayment':
+          "[SW pending review] Starts once the payment is approved.", // TODO(sw-review)
+      'gymPass.sharedExpiry':
+          "[SW pending review] Everyone on this pass: valid until {date}", // TODO(sw-review)
+      'gymPass.slots':
+          "[SW pending review] {used} of {limit} places used", // TODO(sw-review)
+      'gymPass.addPerson':
+          "[SW pending review] Add a person", // TODO(sw-review)
+      'gymPass.addPersonConfirm': "[SW pending review] Add", // TODO(sw-review)
+      'gymPass.personMenu':
+          "[SW pending review] Person options", // TODO(sw-review)
+      'gymPass.action.suspend':
+          "[SW pending review] Pause entry", // TODO(sw-review)
+      'gymPass.action.resume':
+          "[SW pending review] Let back in", // TODO(sw-review)
+      'gymPass.action.remove':
+          "[SW pending review] Remove from pass", // TODO(sw-review)
+      'gymPass.action.invite':
+          "[SW pending review] Share invite link", // TODO(sw-review)
+      'gymPass.invite.none':
+          "[SW pending review] No invite link to share for this person right now.", // TODO(sw-review)
+      'gymPass.removeTitle':
+          "[SW pending review] Remove this person?", // TODO(sw-review)
+      'gymPass.removeBody':
+          "[SW pending review] They lose access to this pass. Nothing is refunded and the pass keeps running. You can add someone else in their place.", // TODO(sw-review)
+      'gymPass.removeConfirm': "[SW pending review] Remove", // TODO(sw-review)
+      'gymPass.cancelTitle':
+          "[SW pending review] Cancel this purchase?", // TODO(sw-review)
+      'gymPass.cancelBody':
+          "[SW pending review] The pass has not been paid for yet. Its payment request is cancelled with it.", // TODO(sw-review)
+      'gymPass.cancelConfirm':
+          "[SW pending review] Cancel purchase", // TODO(sw-review)
+      'gymPass.cancelAction':
+          "[SW pending review] Cancel purchase", // TODO(sw-review)
+      'gymPass.leaveAction':
+          "[SW pending review] Leave this pass", // TODO(sw-review)
+      'gymPass.leaveTitle':
+          "[SW pending review] Leave this pass?", // TODO(sw-review)
+      'gymPass.leaveBody':
+          "[SW pending review] This is permanent. You lose access, nothing is refunded, and neither the buyer nor the gym can add you again to this pass or to any other pass this buyer buys.", // TODO(sw-review)
+      'gymPass.leaveConfirm':
+          "[SW pending review] Leave pass", // TODO(sw-review)
+      'gymPass.showQr': "[SW pending review] Show my QR", // TODO(sw-review)
+      'gymPass.error.referenceDuplicate':
+          "[SW pending review] This transaction ID was already used. Check it and try again.", // TODO(sw-review)
+      'gymPass.error.alreadyBeneficiary':
+          "[SW pending review] This person is already on this pass.", // TODO(sw-review)
+      'gymPass.error.tooManyAttempts':
+          "[SW pending review] Too many attempts. Wait a while and try again.", // TODO(sw-review)
+      'gymPass.error.cannotModifyBuyer':
+          "[SW pending review] The person who bought the pass can't be changed.", // TODO(sw-review)
+      'gymPass.error.notAllowed':
+          "[SW pending review] You can't do this.", // TODO(sw-review)
+      'gymPass.status.unknown':
+          "[SW pending review] Unknown", // TODO(sw-review)
+      'gymPass.person.unknown':
+          "[SW pending review] Unknown", // TODO(sw-review)
+      'gymPass.payLater':
+          "[SW pending review] Your pass was requested, but the payment did not finish. Finish the payment from My gym passes.", // TODO(sw-review)
+      'gymPass.closeSheet': "[SW pending review] Close", // TODO(sw-review)
+      'gymPass.error.priceChanged':
+          "[SW pending review] The price changed to {amount}. Check it and tap Buy again to confirm.", // TODO(sw-review)
+      'gymPass.error.priceChangedGeneric':
+          "[SW pending review] The price changed. Check the new price and tap Buy again to confirm.", // TODO(sw-review)
+      'gymPass.invite.sentByMessage':
+          "[SW pending review] The invitation was sent by message.", // TODO(sw-review)
     },
   };
 }

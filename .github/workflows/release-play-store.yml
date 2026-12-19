@@ -63,6 +63,17 @@ jobs:
       PHOTO_HERO_UI: ${{ vars.PHOTO_HERO_UI || 'false' }}
       PHOTO_FOOTER_UI: ${{ vars.PHOTO_FOOTER_UI || 'false' }}
       # With PHOTO_HERO_UI on, the release guard runs before the build.
+      # Partner home photo and logo (PARTNER_MEDIA_UI): off unless the
+      # repository variable is true; the app ignores it unless PHOTO_HERO_UI
+      # is on too, and shows nothing while the server's PARTNER_MEDIA is off.
+      PARTNER_MEDIA_UI: ${{ vars.PARTNER_MEDIA_UI || 'false' }}
+      # Custom gym passes (GYM_CUSTOM_PASSES) and member event discovery
+      # (EVENTS_DISCOVERY): off unless the repository variable is true. Both
+      # are gated on the server as well (GYM_CUSTOM_PASSES; EVENTS_MODULE and
+      # GET /events/options), so a build with them on shows nothing until the
+      # server switch is on.
+      GYM_CUSTOM_PASSES: ${{ vars.GYM_CUSTOM_PASSES || 'false' }}
+      EVENTS_DISCOVERY: ${{ vars.EVENTS_DISCOVERY || 'false' }}
 
     steps:
       - name: Checkout repository
@@ -204,7 +215,7 @@ jobs:
           flutter build appbundle --release \
             --build-name="${{ steps.ver.outputs.name }}" \
             --build-number="${{ steps.ver.outputs.code }}" \
-            --dart-define=API_BASE="$API_BASE" --dart-define=SHOP_HOME_V2="$SHOP_HOME_V2" --dart-define=PHOTO_HERO_UI="$PHOTO_HERO_UI" --dart-define=PHOTO_FOOTER_UI="$PHOTO_FOOTER_UI"
+            --dart-define=API_BASE="$API_BASE" --dart-define=SHOP_HOME_V2="$SHOP_HOME_V2" --dart-define=PHOTO_HERO_UI="$PHOTO_HERO_UI" --dart-define=PHOTO_FOOTER_UI="$PHOTO_FOOTER_UI" --dart-define=PARTNER_MEDIA_UI="$PARTNER_MEDIA_UI" --dart-define=GYM_CUSTOM_PASSES="$GYM_CUSTOM_PASSES" --dart-define=EVENTS_DISCOVERY="$EVENTS_DISCOVERY"
 
       - name: Write release notes
         env:

@@ -5,13 +5,15 @@
 import 'package:flutter/foundation.dart';
 
 import '../kept_link_token.dart';
+import '../sms_link_token.dart';
 import '../pending_friend_invite.dart' show friendInviteTokenShape;
 
 export 'event_claim_url.dart' show showEventClaimWithoutToken;
 
 const _claimPath = '/event-claim';
 
-/// The claim-link token shape (43-char base64url; the same rule as friend
+/// The claim-link token shape (43 characters: letters and digits, or
+/// base64url for links sent before 15 Dec 2026; the same rule as friend
 /// invitations).
 RegExp get eventClaimTokenShape => friendInviteTokenShape;
 
@@ -30,7 +32,12 @@ EventClaimLink? eventClaimLinkFrom(Uri uri) {
   while (path.length > 1 && path.endsWith('/')) {
     path = path.substring(0, path.length - 1);
   }
-  String? valid(String t) => eventClaimTokenShape.hasMatch(t) ? t : null;
+  String? valid(String raw) {
+    // A link sent by SMS may carry "§" where the token has "_".
+    final t = repairSmsLinkToken(raw);
+    return eventClaimTokenShape.hasMatch(t) ? t : null;
+  }
+
   if (path == _claimPath) {
     if (!uri.hasFragment || uri.fragment.isEmpty) return null;
     return EventClaimLink(valid(uri.fragment));

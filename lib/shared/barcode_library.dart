@@ -1,7 +1,7 @@
 // Flutter web only: where mobile_scanner loads its barcode library from
 // (vendor tools S8, Q-3, owner decision 2026-11-09).
 //
-// mobile_scanner 6.0.11 on the web reads codes with ZXing, which it loads
+// mobile_scanner 7.2.1 on the web reads codes with ZXing, which it loads
 // at run time from https://unpkg.com/@zxing/library@0.21.3 unless told
 // otherwise. The app ships a pinned copy instead, served from its own
 // origin, so the web app runs no third-party CDN code and the camera still
@@ -22,7 +22,7 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 /// The pinned ZXing build, relative to the page's `<base href>`.
 const zxingLibraryPath = 'vendor/zxing-library-0.21.3/index.min.js';
 
-/// The version the pinned file is (mobile_scanner 6.0.11 expects 0.21.3).
+/// The version the pinned file is (mobile_scanner 7.2.1 expects 0.21.3).
 const zxingLibraryVersion = '0.21.3';
 
 /// The sha256 of the pinned file (checked by a test).

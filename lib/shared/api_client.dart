@@ -138,9 +138,7 @@ class ApiClient {
     try {
       switch (method) {
         case 'GET':
-          res = await http
-              .get(uri, headers: headers)
-              .timeout(timeout);
+          res = await http.get(uri, headers: headers).timeout(timeout);
           break;
         case 'POST':
           res = await http
@@ -808,42 +806,83 @@ class ApiClient {
     return await _request('GET', '/me/checkins?$query');
   }
 
-  /// [reference] is the member's mobile-money transaction ID and
-  /// [payerPhone] the number they paid from, sent only while manual Lipa
-  /// Namba payment is on (fitflex-functions#188).
-  Future<Map<String, dynamic>> requestPass(
-    String tier, {
-    String? reference,
-    String? payerPhone,
-  }) async => await _request(
+  /// Asks for a FitFlex Pass: the answer carries the `paymentRequest` to pay.
+  Future<Map<String, dynamic>> requestPass(String tier) async => await _request(
     'POST',
     '/me/subscribe',
-    body: {
-      'tier': tier,
-      'type': 'platform_pass',
-      'reference': ?reference,
-      'payerPhone': ?payerPhone,
-    },
+    body: {'tier': tier, 'type': 'platform_pass'},
   );
 
   Future<Map<String, dynamic>> subscribe(String tier) async =>
       await requestPass(tier);
 
-  /// Whether paying by mobile money is available: {enabled, environment}.
+  /// Whether paying by mobile money (AzamPay, the only payment method) is
+  /// available: {enabled, provider, environment, mobileMoney?: {products}}.
   /// `environment` is 'sandbox' while it is being tested (no real money).
   Future<Map<String, dynamic>> paymentOptions() async =>
       await _request('GET', '/payments/options') as Map<String, dynamic>;
 
   /// Ask the member's phone to approve a pending payment request.
+  ///
+  /// [network] is the wallet that pays (`Mpesa`, `Tigo`, `Airtel`,
+  /// `Halopesa`, `Azampesa`). Left out of the body when null: the server
+  /// then takes it from the number (400 `network_required` when it cannot).
   Future<Map<String, dynamic>> payByMobileMoney(
     String paymentRequestId,
-    String phone,
-  ) async =>
+    String phone, {
+    String? network,
+  }) async =>
       await _request(
             'POST',
             '/me/payments/$paymentRequestId/mobile-money',
-            body: {'phone': phone},
+            body: {'phone': phone, 'network': ?network},
           )
+          as Map<String, dynamic>;
+
+  /// Pays a pending payment request by AzamPay bank checkout
+  /// (`AZAMPAY_BANK_CHECKOUT`). [otp] is the one-time password the payer's
+  /// own bank gave them: it is sent once and kept nowhere in the app.
+  Future<Map<String, dynamic>> payByBank(
+    String paymentRequestId, {
+    required String bank,
+    required String accountNumber,
+    required String phone,
+    required String otp,
+  }) async =>
+      await _request(
+            'POST',
+            '/me/payments/${_e(paymentRequestId)}/bank',
+            body: {
+              'bank': bank,
+              'accountNumber': accountNumber,
+              'phone': phone,
+              'otp': otp,
+            },
+          )
+          as Map<String, dynamic>;
+
+  /// Opens AzamPay's hosted payment page for a pending payment request
+  /// (`AZAMPAY_CHECKOUT_PAGE`) → `{state, method: page, checkoutUrl}`.
+  /// [returnTo] is a name the server listed (`app`), never an address;
+  /// while the page is open the same call answers with the same page.
+  Future<Map<String, dynamic>> openCheckoutPage(
+    String paymentRequestId, {
+    String? returnTo,
+    String? language,
+  }) async =>
+      await _request(
+            'POST',
+            '/me/payments/${_e(paymentRequestId)}/checkout-page',
+            body: {'returnTo': ?returnTo, 'language': ?language},
+          )
+          as Map<String, dynamic>;
+
+  /// Where a payment stands, for every method (mobile money, bank, page):
+  /// {state: in_progress | completed | failed | held | none, reason?,
+  /// checkoutUrl? (while a payment page is open)}. Only on a server whose
+  /// `/payments/options` lists `methods`; it settles nothing.
+  Future<Map<String, dynamic>> refreshPayment(String paymentRequestId) async =>
+      await _request('POST', '/me/payments/${_e(paymentRequestId)}/refresh')
           as Map<String, dynamic>;
 
   /// Has the mobile-money payment gone through? state: in_progress |
@@ -863,38 +902,80 @@ class ApiClient {
       await _request('GET', '/me/upgrade-options') as Map<String, dynamic>;
 
   /// Upgrade the FitFlex Pass by paying the price difference.
-  Future<Map<String, dynamic>> upgradePass(
-    String tier, {
-    String? reference,
-    String? payerPhone,
-  }) async =>
-      await _request(
-            'POST',
-            '/me/upgrade',
-            body: {
-              'tier': tier,
-              'reference': ?reference,
-              'payerPhone': ?payerPhone,
-            },
-          )
+  Future<Map<String, dynamic>> upgradePass(String tier) async =>
+      await _request('POST', '/me/upgrade', body: {'tier': tier})
           as Map<String, dynamic>;
 
   /// A7: subscribe to a gym's own Daily/Weekly/Monthly plan.
   Future<Map<String, dynamic>> subscribeDirect({
     required String gymId,
     required String plan,
-    String? reference,
-    String? payerPhone,
   }) async => await _request(
     'POST',
     '/me/subscribe',
+    body: {'type': 'direct_sub', 'homeGymId': gymId, 'plan': plan},
+  );
+
+  // ── Custom gym passes (GYM_CUSTOM_PASSES; docs/custom-gym-passes-api.md) ──
+  // Every route answers 404 `feature_disabled` while the server flag is off.
+
+  /// A live gym's active custom passes (public).
+  Future<List<dynamic>> gymPassPlans(String gymId) async {
+    final out = await _map('GET', '/gyms/${_e(gymId)}/pass-plans');
+    return (out['plans'] as List?) ?? const [];
+  }
+
+  /// Buys a custom pass. The price is the plan's; [others] are `{phone}` or
+  /// `{email}` for the people covered besides the buyer. One payment request
+  /// for the full price comes back as `paymentRequest`.
+  Future<Map<String, dynamic>> buyGymPass({
+    required String planId,
+    List<Map<String, String>> others = const [],
+    int? termsVersion,
+    num? expectedPriceTzs,
+  }) => _map(
+    'POST',
+    '/me/gym-pass-purchases',
     body: {
-      'type': 'direct_sub',
-      'homeGymId': gymId,
-      'plan': plan,
-      'reference': ?reference,
-      'payerPhone': ?payerPhone,
+      'planId': planId,
+      if (others.isNotEmpty) 'beneficiaries': others,
+      'termsVersion': ?termsVersion,
+      // The price the member was shown: the server answers 409
+      // price_changed (nothing created) when it no longer matches.
+      'expectedPriceTzs': ?expectedPriceTzs,
     },
+  );
+
+  /// The passes I bought and the passes I am covered by. Opening it also
+  /// attaches me to passes waiting on a contact I have verified, so the app
+  /// calls it after sign-in and when it comes back to the foreground.
+  Future<Map<String, dynamic>> myGymPasses() => _map('GET', '/me/gym-passes');
+
+  Future<Map<String, dynamic>> cancelGymPassPurchase(String purchaseId) =>
+      _map('POST', '/me/gym-pass-purchases/${_e(purchaseId)}/cancel');
+
+  /// A covered person leaves a pass. Final for that buyer.
+  Future<Map<String, dynamic>> leaveGymPass(String purchaseId) =>
+      _map('POST', '/me/gym-passes/${_e(purchaseId)}/leave');
+
+  /// Buyer: adds a person (`{phone}` or `{email}`) to a running pass.
+  Future<Map<String, dynamic>> addGymPassPerson(
+    String purchaseId,
+    Map<String, String> contact,
+  ) => _map(
+    'POST',
+    '/me/gym-pass-purchases/${_e(purchaseId)}/beneficiaries',
+    body: contact,
+  );
+
+  /// Buyer: `suspend` | `resume` | `remove` | `invite` on one person.
+  Future<Map<String, dynamic>> changeGymPassPerson(
+    String purchaseId,
+    String beneficiaryId,
+    String action,
+  ) => _map(
+    'POST',
+    '/me/gym-pass-purchases/${_e(purchaseId)}/beneficiaries/${_e(beneficiaryId)}/$action',
   );
 
   Future<Map<String, dynamic>> myQr() async => await _request('GET', '/me/qr');
@@ -1157,6 +1238,42 @@ class ApiClient {
         'POST',
         '/me/training-plans/${Uri.encodeComponent(id)}/cancel',
       );
+
+  // ── Programmes (P1, M1): FitFlex's free day-by-day plans ───────────────
+  /// `{ programmes }` — live programmes without their days. 404
+  /// `feature_disabled` while PROGRAMMES_CATALOGUE is off.
+  Future<Map<String, dynamic>> programmes(Map<String, String> filters) async {
+    final query = Uri(queryParameters: filters.isEmpty ? null : filters).query;
+    return await _request(
+      'GET',
+      query.isEmpty ? '/programmes' : '/programmes?$query',
+    );
+  }
+
+  /// `{ programme }` with `days[]`; 404 for a draft, retired or missing one.
+  Future<Map<String, dynamic>> programme(String id, {String? lang}) async {
+    final query = Uri(queryParameters: {'lang': ?lang}).query;
+    final path = '/programmes/${Uri.encodeComponent(id)}';
+    return await _request('GET', query.isEmpty ? path : '$path?$query');
+  }
+
+  /// `{ plans }` — every plan the member has had, newest first, without days.
+  Future<Map<String, dynamic>> trainingPlans() async =>
+      await _request('GET', '/me/training-plans');
+
+  /// `{ plan }` — one of the member's plans in full, finished ones too.
+  Future<Map<String, dynamic>> trainingPlan(String id) async =>
+      await _request('GET', '/me/training-plans/${Uri.encodeComponent(id)}');
+
+  /// Starts a programme: `{ startDate?, replace?, lang? }` → 201 `{ plan }`.
+  Future<Map<String, dynamic>> startProgramme(
+    String id,
+    Map<String, dynamic> body,
+  ) async => await _request(
+    'POST',
+    '/programmes/${Uri.encodeComponent(id)}/enrol',
+    body: body,
+  );
 
   // ── Trainer ↔ member connections ──────────────────────────────────────
   Future<List<dynamic>> myTrainerConnections() async {
@@ -2113,7 +2230,6 @@ class ApiClient {
     required String deliveryMethod,
     String? pickupGymId,
     String? deliveryAddress,
-    required String paymentMethod,
     String paymentOutcome = 'success',
 
     /// Makes a retry safe: the server returns the order this key already made
@@ -2129,7 +2245,8 @@ class ApiClient {
       'deliveryMethod': deliveryMethod,
       'pickupGymId': ?pickupGymId,
       'deliveryAddress': ?deliveryAddress,
-      'paymentMethod': paymentMethod,
+      // No `paymentMethod`: the choice never drove a payment (the server
+      // keeps its default). A member pays the order by AzamPay prompt.
       'paymentOutcome': paymentOutcome,
     },
   );
@@ -3603,6 +3720,30 @@ class ApiClient {
   /// closingSoonHours, regions, timezones}`. Answers even while the server
   /// module is off (`discovery: false`); the caller treats a 404 or a
   /// network error as "off".
+  /// Place handover (D86–D89): give a paid, unclaimed place to someone
+  /// else. [body] is the participant (as at checkout) plus `acceptedTerms`
+  /// and `consentTextVersion`.
+  Future<Map<String, dynamic>> changeEventParticipant(
+    String registrationId,
+    Map<String, dynamic> body,
+  ) async {
+    final out = await _request(
+      'POST',
+      '/me/event-registrations/${Uri.encodeComponent(registrationId)}/participant',
+      body: body,
+    );
+    return out is Map ? Map<String, dynamic>.from(out) : <String, dynamic>{};
+  }
+
+  /// Place handover (D89): the ticket behind a claim link, no sign-in.
+  Future<Map<String, dynamic>> eventClaimTicket(String token) async {
+    final out = await _request(
+      'GET',
+      '/event-claims/ticket/${Uri.encodeComponent(token)}',
+    );
+    return out is Map ? Map<String, dynamic>.from(out) : <String, dynamic>{};
+  }
+
   Future<Map<String, dynamic>> eventsOptions() async {
     final out = await _request('GET', '/events/options');
     return out is Map ? Map<String, dynamic>.from(out) : <String, dynamic>{};
@@ -3809,9 +3950,9 @@ class ApiClient {
   // needs the server's payment flags; tickets, cancel and refunds need only
   // EVENTS_REGISTRATION so a member who paid is never stranded.
 
-  /// Starts a payment for an awaiting order (§3.4.1). The body depends on
-  /// the server's mode and never carries an amount, currency or provider:
-  /// `{reference, payerPhone}` for `manual`, `{}` for `provider`.
+  /// Starts a payment for an awaiting order (§3.4.1). A member's [body] is
+  /// `{}`: it never carries an amount, currency, provider, reference or
+  /// paying number (409 `payment_mode_mismatch` otherwise).
   /// [idempotencyKey] is required; a replay returns the first payment.
   Future<Map<String, dynamic>> payEventOrder(
     String orderId, {

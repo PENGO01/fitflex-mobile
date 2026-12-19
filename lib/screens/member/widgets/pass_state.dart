@@ -1,8 +1,11 @@
 import 'package:flutter/widgets.dart';
 
 import '../../../shared/components/components.dart';
+import '../../../router.dart';
 import '../../../shared/formatters.dart';
+import '../../../shared/gym_passes/gym_passes_flag.dart';
 import '../../../shared/i18n.dart';
+import '../../../shared/models.dart';
 import '../member_shell.dart';
 
 /// What the member's pass is doing right now. One place decides this, so
@@ -56,6 +59,14 @@ int? visitsLeft(MemberData d) {
   if (cap == null || cap <= 0) return null;
   final left = cap - (d.me?.visitsUsed ?? 0);
   return left < 0 ? 0 : left;
+}
+
+/// Where "View payment" leads for the open payment. A custom gym pass is paid
+/// on My gym passes, never on the FitFlex Pass page. Null when this build has
+/// no screen to offer for it (the pass screens are off): no button then.
+String? pendingPaymentRoute(PaymentRequest? pending) {
+  if ((pending?.passPurchaseId ?? '').isEmpty) return AppRoutes.memberPasses;
+  return gymCustomPassesEnabled ? AppRoutes.memberGymPasses : null;
 }
 
 PassState passStateFor(MemberData d) {

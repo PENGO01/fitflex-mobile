@@ -68,6 +68,16 @@ class _MemberScanGymPageState extends State<MemberScanGymPage> {
     }
   }
 
+  /// Tries the camera again after it failed to start.
+  Future<void> _retryCamera() async {
+    try {
+      await _camera.stop();
+      await _camera.start();
+    } catch (_) {
+      // Still unavailable: the error view stays up.
+    }
+  }
+
   Future<void> _scanAgain() async {
     setState(() {
       _result = null;
@@ -100,6 +110,10 @@ class _MemberScanGymPageState extends State<MemberScanGymPage> {
                   key: const Key('member-gym-scanner'),
                   controller: _camera,
                   onDetect: _onDetect,
+                  errorBuilder: (context, error) => MemberScanCameraError(
+                    code: error.errorCode,
+                    onRetry: _retryCamera,
+                  ),
                 ),
               ),
             ),
@@ -158,6 +172,66 @@ class _MemberScanGymPageState extends State<MemberScanGymPage> {
             ),
           ],
         ],
+      ),
+    );
+  }
+}
+
+/// i18n key for why the camera could not start.
+String memberScanCameraErrorKey(MobileScannerErrorCode code) => switch (code) {
+  MobileScannerErrorCode.permissionDenied => 'memberScan.camera.denied',
+  MobileScannerErrorCode.unsupported => 'memberScan.camera.unsupported',
+  _ => 'memberScan.camera.error',
+};
+
+/// Shown in place of the camera when it cannot start: why, in the member's
+/// language, with a way to try again (not offered when the device has no
+/// camera to try).
+class MemberScanCameraError extends StatelessWidget {
+  const MemberScanCameraError({
+    super.key,
+    required this.code,
+    required this.onRetry,
+  });
+
+  final MobileScannerErrorCode code;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return ColoredBox(
+      key: const Key('member-scan-camera-error'),
+      color: theme.colorScheme.surface,
+      child: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(FFTokens.spacingLg),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                Icons.no_photography_outlined,
+                size: 40,
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+              const SizedBox(height: FFTokens.spacingSm),
+              Text(
+                context.tr(memberScanCameraErrorKey(code)),
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodyLarge,
+              ),
+              if (code != MobileScannerErrorCode.unsupported) ...[
+                const SizedBox(height: FFTokens.spacingMd),
+                FFButton(
+                  key: const Key('member-scan-retry'),
+                  label: context.tr('common.retry'),
+                  icon: Icons.refresh,
+                  onPressed: onRetry,
+                ),
+              ],
+            ],
+          ),
+        ),
       ),
     );
   }

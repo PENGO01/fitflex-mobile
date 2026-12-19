@@ -20,13 +20,23 @@ void main() {
     }
   });
 
-  test('no background location: iPhone has no run recording', () {
-    // UIBackgroundModes comes in if GeolocatorGpsSource is enabled on iOS.
+  test('runs record on iPhone with the location background mode', () {
     final gps = File(
       'lib/shared/activity/providers/geolocator_gps_source.dart',
     ).readAsStringSync();
-    expect(gps, contains('defaultTargetPlatform == TargetPlatform.android'));
-    expect(plist, isNot(contains('UIBackgroundModes')));
+    expect(gps, contains('defaultTargetPlatform == TargetPlatform.iOS'));
+    expect(
+      RegExp(
+        r'<key>UIBackgroundModes</key>\s*<array>\s*<string>location</string>\s*</array>',
+      ).hasMatch(plist),
+      isTrue,
+    );
+    // Location only: no audio, fetch or processing modes slipped in.
+    final modes = RegExp(
+      r'<key>UIBackgroundModes</key>\s*<array>(.*?)</array>',
+      dotAll: true,
+    ).firstMatch(plist)!.group(1)!;
+    expect(RegExp('<string>').allMatches(modes).length, 1);
   });
 
   test('the Always purpose text is there and says the truth', () {
@@ -35,18 +45,32 @@ void main() {
     const key = 'NSLocationAlwaysAndWhenInUseUsageDescription';
     expect(plist, contains(key));
     for (final text in [plist, en]) {
-      expect(text, contains('does not track your location in the background'));
+      expect(text, contains('only while recording a run you started'));
+      expect(text, isNot(contains('does not track your location')));
     }
     expect(sw, contains('$key" = "'));
-    expect(sw, contains('chinichini'));
+    // Never a Swahili text that still says nothing runs in the background.
+    expect(sw, isNot(contains('chinichini')));
   });
 
-  test('the location prompt does not promise runs on iPhone', () {
+  test('the location prompt says runs are recorded', () {
     for (final text in [plist, en]) {
-      expect(text, isNot(contains('record your runs')));
+      expect(text, contains('record the distance and pace of a run you start'));
       expect(text, contains('pickup gyms'));
     }
-    expect(sw, isNot(contains('kurekodi mbio')));
+  });
+
+  test('the changed Swahili prompt is marked for native review', () {
+    // The background-use prompt is an English placeholder (its old Swahili
+    // said nothing runs in the background). The While-Using one keeps its
+    // Swahili, which is still true.
+    expect(
+      'PLACEHOLDER (English) pending native Swahili review'
+          .allMatches(sw)
+          .length,
+      1,
+    );
+    expect(sw, contains('kukadiria eneo lako kwa ajili ya duka'));
   });
 
   test('only keys the app needs are declared', () {

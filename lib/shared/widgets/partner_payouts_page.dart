@@ -291,11 +291,11 @@ class _PartnerPayoutDetailPageState extends State<PartnerPayoutDetailPage> {
       subtitle: Text(
         [
           '${l['date']}${l['slot'] != null ? ' · ${context.localSlotTime('${l['slot']}')}' : ''}',
-          context.tr(
-            l['basis'] == 'completed'
-                ? 'payouts.basis.completed'
-                : 'payouts.basis.tookPlace',
-          ),
+          context.tr(switch (l['basis']) {
+            'completed' => 'payouts.basis.completed',
+            'no_show' => 'booking.status.no_show',
+            _ => 'payouts.basis.tookPlace',
+          }),
         ].join(' · '),
       ),
       trailing: amount,

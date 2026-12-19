@@ -7,15 +7,18 @@ import '../../i18n.dart';
 
 /// GPS through geolocator. On Android it runs as a foreground service with
 /// an ongoing notification, so a run keeps recording with the screen off.
-/// Only "while in use" permission is needed: the member starts the run.
-/// Not on iOS: giving it runs means adding `UIBackgroundModes` location to
-/// Info.plist and rewriting its Always purpose text.
+/// On iPhone the `location` background mode (Info.plist) keeps it going
+/// with the screen locked, and the system shows its blue location
+/// indicator while it does. Only "while in use" permission is needed on
+/// both: the member starts the run from the app.
 class GeolocatorGpsSource implements GpsSource {
   const GeolocatorGpsSource();
 
   @override
   bool get isSupported =>
-      !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+      !kIsWeb &&
+      (defaultTargetPlatform == TargetPlatform.android ||
+          defaultTargetPlatform == TargetPlatform.iOS);
 
   @override
   Future<GpsAccess> ensureAccess() async {
@@ -40,17 +43,10 @@ class GeolocatorGpsSource implements GpsSource {
     required String notificationText,
   }) =>
       Geolocator.getPositionStream(
-        locationSettings: AndroidSettings(
-          accuracy: LocationAccuracy.best,
-          distanceFilter: 3,
-          intervalDuration: const Duration(seconds: 2),
-          foregroundNotificationConfig: ForegroundNotificationConfig(
-            notificationTitle: notificationTitle,
-            notificationText: notificationText,
-            notificationChannelName: FFLocale.text('run.channelName'),
-            enableWakeLock: true,
-            setOngoing: true,
-          ),
+        locationSettings: settingsFor(
+          defaultTargetPlatform,
+          notificationTitle: notificationTitle,
+          notificationText: notificationText,
         ),
       ).map(
         (p) => TrackPoint(
@@ -61,6 +57,36 @@ class GeolocatorGpsSource implements GpsSource {
           p.accuracy,
         ),
       );
+
+  /// How to track a run on each platform.
+  @visibleForTesting
+  static LocationSettings settingsFor(
+    TargetPlatform platform, {
+    required String notificationTitle,
+    required String notificationText,
+  }) => platform == TargetPlatform.iOS
+      ? AppleSettings(
+          accuracy: LocationAccuracy.best,
+          activityType: ActivityType.fitness,
+          distanceFilter: 3,
+          // A runner stopped at a crossing must not end the recording.
+          pauseLocationUpdatesAutomatically: false,
+          allowBackgroundLocationUpdates: true,
+          // The blue pill tells the member FitFlex is still recording.
+          showBackgroundLocationIndicator: true,
+        )
+      : AndroidSettings(
+          accuracy: LocationAccuracy.best,
+          distanceFilter: 3,
+          intervalDuration: const Duration(seconds: 2),
+          foregroundNotificationConfig: ForegroundNotificationConfig(
+            notificationTitle: notificationTitle,
+            notificationText: notificationText,
+            notificationChannelName: FFLocale.text('run.channelName'),
+            enableWakeLock: true,
+            setOngoing: true,
+          ),
+        );
 
   @override
   Future<void> openAppSettings() => Geolocator.openAppSettings();

@@ -146,11 +146,12 @@ class MemberHomeHero extends StatelessWidget {
         context.tr('home.hero.pending.accent'),
         context.tr('pass.state.pending'),
         [
-          primary(
-            'home-hero-primary',
-            context.tr('pass.state.viewPayment'),
-            AppRoutes.memberPasses,
-          ),
+          if (pendingPaymentRoute(data.pendingPayment) case final route?)
+            primary(
+              'home-hero-primary',
+              context.tr('pass.state.viewPayment'),
+              route,
+            ),
         ],
       ),
       HomeHeroState.ended => (

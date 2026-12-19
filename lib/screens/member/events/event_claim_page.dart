@@ -9,6 +9,7 @@ import '../../../shared/components/components.dart';
 import '../../../shared/design_tokens.dart';
 import '../../../shared/events/event_claim_link.dart';
 import '../../../shared/events/event_order.dart';
+import '../../../shared/events/event_ticket.dart';
 import '../../../shared/events/event_time.dart';
 import '../../../shared/events/events_analytics.dart';
 import '../../../shared/events/events_options.dart';
@@ -50,8 +51,18 @@ class _EventClaimPageState extends State<EventClaimPage> {
   String? _refusal;
   bool _busy = false;
 
+  /// Place handover (D89): the place's ticket from the link, for a runner
+  /// who only wants their kit (no sign-in). Null when off or not available.
+  EventTicketPayload? _linkTicket;
+
   ApiClient get _api => AppScope.of(context).api;
-  EventsOptions get _options => eventsOptionsOf(context, widget.options);
+
+  /// A claim link opens this page on its own, outside the member area that
+  /// holds the events options; it reads them itself (live test 2026-12-16:
+  /// without them "Verify now" never showed and no code could be sent).
+  EventsOptions? _fetchedOptions;
+  EventsOptions get _options =>
+      widget.options ?? _fetchedOptions ?? eventsOptionsOf(context, null);
   bool get _signedIn => AppScope.of(context).auth.isSignedIn;
 
   @override
@@ -73,6 +84,15 @@ class _EventClaimPageState extends State<EventClaimPage> {
       _refusal = null;
     });
     try {
+      if (widget.linkMode && widget.options == null) {
+        try {
+          final fresh = EventsOptions.fromJson(await _api.eventsOptions());
+          if (!mounted) return;
+          _fetchedOptions = fresh;
+        } catch (_) {
+          // Without them the page still works; only "Verify now" is hidden.
+        }
+      }
       if (widget.linkMode) {
         final token = await PendingEventClaim.peek();
         if (!mounted) return;
@@ -86,10 +106,14 @@ class _EventClaimPageState extends State<EventClaimPage> {
         _token = token;
         final res = await _api.previewEventClaim(token);
         if (!mounted) return;
+        final preview = ClaimPreview.fromJson(res);
         setState(() {
-          _preview = ClaimPreview.fromJson(res);
+          _preview = preview;
           _loading = false;
         });
+        if (_options.handover && preview.status == 'confirmed') {
+          await _loadLinkTicket(token);
+        }
       } else {
         // The card data came from `claimable`; reading the list again is
         // the one route that returns the masked row by id.
@@ -131,6 +155,25 @@ class _EventClaimPageState extends State<EventClaimPage> {
         _loading = false;
         _error = e;
       });
+    }
+  }
+
+  Future<void> _loadLinkTicket(String token) async {
+    try {
+      final res = await _api.eventClaimTicket(token);
+      final participant = res['participant'] is Map
+          ? Map<String, dynamic>.from(res['participant'] as Map)
+          : <String, dynamic>{};
+      // The link names the runner by first name and last initial only.
+      participant['lastName'] = participant['lastInitial'] ?? '';
+      final ticket = EventTicketPayload.fromJson({
+        ...res,
+        'participant': participant,
+      });
+      if (!mounted || ticket.drawn.isEmpty) return;
+      setState(() => _linkTicket = ticket);
+    } catch (_) {
+      // Without it the page works as before: claim to see the ticket.
     }
   }
 
@@ -257,6 +300,83 @@ class _EventClaimPageState extends State<EventClaimPage> {
     );
   }
 
+  /// The ticket a runner shows at kit collection, straight from the link.
+  List<Widget> _linkTicketCard(BuildContext context, EventTicketPayload t) {
+    final tt = Theme.of(context).textTheme;
+    final cs = Theme.of(context).colorScheme;
+    final label = context
+        .tr('events.ticket.qr.a11y')
+        .replaceFirst('{name}', t.participantName)
+        .replaceFirst('{category}', t.categoryName)
+        .replaceFirst('{code}', t.displayCode);
+    return [
+      Text(
+        context.tr('events.claim.linkTicket.title'),
+        key: const Key('claim-link-ticket-title'),
+        style: tt.titleMedium,
+      ),
+      const SizedBox(height: FFTokens.spacingSm),
+      FFCard(
+        padding: EdgeInsets.zero,
+        child: Container(
+          key: const Key('claim-link-ticket'),
+          color: FFTokens.qrBackground,
+          padding: const EdgeInsets.all(24),
+          child: LayoutBuilder(
+            builder: (context, c) {
+              final size = (c.maxWidth).clamp(200.0, 280.0);
+              return Center(
+                child: Semantics(
+                  container: true,
+                  label: label,
+                  image: true,
+                  child: ExcludeSemantics(
+                    child: SizedBox.square(
+                      dimension: size,
+                      child: FFQrCode(
+                        key: const Key('claim-link-ticket-qr'),
+                        data: t.drawn,
+                        size: size,
+                      ),
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+      ),
+      const SizedBox(height: FFTokens.spacingSm),
+      Text(
+        [
+          t.participantName,
+          t.categoryName,
+        ].where((s) => s.trim().isNotEmpty).join(' · '),
+        key: const Key('claim-link-ticket-name'),
+        style: tt.titleSmall,
+      ),
+      Text(
+        context
+            .tr('events.ticket.number')
+            .replaceFirst('{code}', t.displayCode),
+        key: const Key('claim-link-ticket-number'),
+        style: tt.bodyLarge?.copyWith(fontWeight: FontWeight.w600),
+      ),
+      const SizedBox(height: FFTokens.spacingXs),
+      Text(
+        context.tr('events.claim.linkTicket.once'),
+        key: const Key('claim-link-ticket-once'),
+        style: tt.bodySmall,
+      ),
+      Text(
+        context.tr('events.claim.linkTicket.optional'),
+        key: const Key('claim-link-ticket-optional'),
+        style: tt.bodySmall?.copyWith(color: cs.onSurfaceVariant),
+      ),
+      const SizedBox(height: FFTokens.spacingMd),
+    ];
+  }
+
   List<Widget> _content(BuildContext context) {
     final tt = Theme.of(context).textTheme;
     final cs = Theme.of(context).colorScheme;
@@ -342,6 +462,10 @@ class _EventClaimPageState extends State<EventClaimPage> {
         );
       }
       out.add(const SizedBox(height: FFTokens.spacingMd));
+      final t = _linkTicket;
+      if (t != null && !terminal) {
+        out.addAll(_linkTicketCard(context, t));
+      }
     }
 
     if (terminal) {
@@ -350,10 +474,16 @@ class _EventClaimPageState extends State<EventClaimPage> {
         'registration_not_found' => 'error.reason.registrationNotFound',
         _ => errorReasonKeyFor(_refusal!),
       };
-      // An expired link can be replaced: the purchaser sends it again.
-      final ask = _refusal == 'claim_token_expired'
+      // An expired or damaged link can be replaced: the purchaser sends it
+      // again. A damaged one is usually a text message that changed it.
+      final ask =
+          _refusal == 'claim_token_expired' || _refusal == 'claim_token_invalid'
           ? context
-                .tr('events.invite.expiredAsk')
+                .tr(
+                  _refusal == 'claim_token_invalid'
+                      ? 'events.claim.invalidAsk'
+                      : 'events.invite.expiredAsk',
+                )
                 .replaceFirst(
                   '{name}',
                   (p?.purchaserMasked ?? '').trim().isEmpty
@@ -400,7 +530,11 @@ class _EventClaimPageState extends State<EventClaimPage> {
         out.add(
           Text(
             context
-                .tr('events.claim.emailNotYet')
+                .tr(
+                  type == 'phone'
+                      ? 'events.claim.phoneNotYet'
+                      : 'events.claim.emailNotYet',
+                )
                 .replaceFirst(
                   '{name}',
                   (p?.purchaserMasked ?? '').split(' ').first,

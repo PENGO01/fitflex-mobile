@@ -196,7 +196,7 @@ class PassSummaryCard extends StatelessWidget {
           if (sub?.isDirect == true && (hasPass || pending == null)) ...[
             const SizedBox(height: 10),
             Text(
-              context.tr('member.plan_${sub!.plan ?? 'monthly'}'),
+              sub!.directLabel(FFLocaleScope.of(context)),
               style: Theme.of(
                 context,
               ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
@@ -242,21 +242,27 @@ class PassSummaryCard extends StatelessWidget {
             _stateBody(context, state),
           ],
           const SizedBox(height: FFTokens.spacingMd),
-          FFButton(
-            key: const Key('pass-primary-action'),
-            fullWidth: true,
-            label: switch (state) {
-              PassState.pending => context.tr('pass.state.viewPayment'),
-              PassState.ended => context.tr('pass.state.payAgain'),
-              _ when state.canShowQr => context.tr('member.showQr'),
-              _ => context.tr('pass.state.choose'),
-            },
-            icon: state.canShowQr ? Icons.qr_code_2 : null,
-            onPressed: () => _go(
-              context,
-              state.canShowQr ? AppRoutes.memberQr : AppRoutes.memberPasses,
+          if (state != PassState.pending ||
+              pendingPaymentRoute(pending) != null)
+            FFButton(
+              key: const Key('pass-primary-action'),
+              fullWidth: true,
+              label: switch (state) {
+                PassState.pending => context.tr('pass.state.viewPayment'),
+                PassState.ended => context.tr('pass.state.payAgain'),
+                _ when state.canShowQr => context.tr('member.showQr'),
+                _ => context.tr('pass.state.choose'),
+              },
+              icon: state.canShowQr ? Icons.qr_code_2 : null,
+              onPressed: () => _go(
+                context,
+                state.canShowQr
+                    ? AppRoutes.memberQr
+                    : state == PassState.pending
+                    ? pendingPaymentRoute(pending)!
+                    : AppRoutes.memberPasses,
+              ),
             ),
-          ),
           if (state.canShowQr) ...[
             const SizedBox(height: FFTokens.spacingXs),
             FFButton(
@@ -591,7 +597,12 @@ class PassSummaryCard extends StatelessWidget {
     await shellState?.refreshQr();
     await shellState?.refreshMe();
     if (!context.mounted) return;
-    context.go(route);
+    // My gym passes is a page over the tabs: pushed, so Back returns here.
+    if (route == AppRoutes.memberGymPasses) {
+      context.push(route);
+    } else {
+      context.go(route);
+    }
   }
 
   /// Loads the profile again (and the QR once it says there is a pass).

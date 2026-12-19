@@ -1,7 +1,7 @@
 /* iOS permission prompts (English). Keep in step with Info.plist. */
 
-"NSLocationWhenInUseUsageDescription" = "FitFlex uses your location to show gyms near you and directions to them, place your gym on the map and, if you choose, find your approximate area for the shop and the pickup gyms closest to you.";
-"NSLocationAlwaysAndWhenInUseUsageDescription" = "FitFlex uses your location only while you are using the app, to show gyms near you and directions to them, and to place your gym on the map. It does not track your location in the background.";
+"NSLocationWhenInUseUsageDescription" = "FitFlex uses your location to show gyms near you and directions to them, place your gym on the map, record the distance and pace of a run you start and, if you choose, find your approximate area for the shop and the pickup gyms closest to you.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "FitFlex uses your location while you are using the app, to show gyms near you and directions to them and to place your gym on the map. It uses it in the background only while recording a run you started, so the run keeps recording with your screen locked, and stops when you finish.";
 "NSMotionUsageDescription" = "FitFlex counts your steps to track your activity goals and challenges.";
 "NSContactsUsageDescription" = "FitFlex opens your contacts so you can pick a friend and find them on FitFlex. Only the number or email you choose is searched. Your address book is not uploaded.";
 "NSCameraUsageDescription" = "FitFlex uses your camera to scan QR codes for check-in, to scan product barcodes if you sell on FitFlex, and to take photos you choose to add, such as profile, gym and verification photos.";

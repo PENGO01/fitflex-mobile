@@ -8,6 +8,7 @@
 import 'package:flutter/foundation.dart';
 
 import 'kept_link_token.dart';
+import 'sms_link_token.dart';
 
 export 'invite_page_url.dart' show showFriendInviteWithoutToken;
 
@@ -34,7 +35,11 @@ FriendInviteLink? friendInviteLinkFrom(Uri uri) {
   while (path.length > 1 && path.endsWith('/')) {
     path = path.substring(0, path.length - 1);
   }
-  String? valid(String t) => friendInviteTokenShape.hasMatch(t) ? t : null;
+  String? valid(String raw) {
+    // A link sent by SMS may carry "§" where the token has "_".
+    final t = repairSmsLinkToken(raw);
+    return friendInviteTokenShape.hasMatch(t) ? t : null;
+  }
 
   if (path == _friendInvitePath) {
     if (!uri.hasFragment || uri.fragment.isEmpty) return null;

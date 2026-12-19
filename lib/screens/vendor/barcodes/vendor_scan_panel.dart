@@ -61,7 +61,7 @@ const vendorScanFormats = [
   BarcodeFormat.upcE,
   BarcodeFormat.code128,
   BarcodeFormat.code39,
-  BarcodeFormat.itf,
+  BarcodeFormat.itf14,
   BarcodeFormat.qrCode,
 ];
 
@@ -125,8 +125,8 @@ class MobileVendorScanCamera implements VendorScanCamera {
     controller: _ctl,
     fit: BoxFit.cover,
     // The panel shows its own error view (from [status]).
-    errorBuilder: (_, _, _) => const ColoredBox(color: Colors.black),
-    placeholderBuilder: (_, _) => const ColoredBox(color: Colors.black),
+    errorBuilder: (_, _) => const ColoredBox(color: Colors.black),
+    placeholderBuilder: (_) => const ColoredBox(color: Colors.black),
   );
 
   @override

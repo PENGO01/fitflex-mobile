@@ -40,7 +40,7 @@ class MembershipCard extends StatelessWidget {
     final daysLeft = sub.daysLeft;
     final expired = sub.isExpired;
     final planLabel = sub.isDirect
-        ? context.tr('member.plan_${sub.plan ?? 'monthly'}')
+        ? sub.directLabel(FFLocaleScope.of(context))
         : _titleCase(sub.tier ?? '-');
     final statusTone = expired
         ? FFBadgeTone.danger

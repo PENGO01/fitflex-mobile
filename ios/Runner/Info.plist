@@ -33,6 +33,30 @@
 	<true/>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
+	<!-- Scene lifecycle: required at launch by iOS 27 (apps built with the
+	     iOS 27 SDK stop at start-up without it). FlutterSceneDelegate is
+	     Flutter's own scene delegate. -->
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+		<key>UISceneConfigurations</key>
+		<dict>
+			<key>UIWindowSceneSessionRoleApplication</key>
+			<array>
+				<dict>
+					<key>UISceneClassName</key>
+					<string>UIWindowScene</string>
+					<key>UISceneConfigurationName</key>
+					<string>flutter</string>
+					<key>UISceneDelegateClassName</key>
+					<string>FlutterSceneDelegate</string>
+					<key>UISceneStoryboardFile</key>
+					<string>Main</string>
+				</dict>
+			</array>
+		</dict>
+	</dict>
 	<key>UIMainStoryboardFile</key>
 	<string>Main</string>
 	<key>UISupportedInterfaceOrientations</key>
@@ -54,10 +78,10 @@
 	<true/>
 	<!-- Location permissions -->
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>FitFlex uses your location to show gyms near you and directions to them, place your gym on the map and, if you choose, find your approximate area for the shop and the pickup gyms closest to you.</string>
-	<!-- Never requested: geolocator links the Always API, so App Store Connect requires this key (ITMS-90683). -->
+	<string>FitFlex uses your location to show gyms near you and directions to them, place your gym on the map, record the distance and pace of a run you start and, if you choose, find your approximate area for the shop and the pickup gyms closest to you.</string>
+	<!-- Never requested (runs need only While Using): geolocator links the Always API, so App Store Connect requires this key (ITMS-90683). -->
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>FitFlex uses your location only while you are using the app, to show gyms near you and directions to them, and to place your gym on the map. It does not track your location in the background.</string>
+	<string>FitFlex uses your location while you are using the app, to show gyms near you and directions to them and to place your gym on the map. It uses it in the background only while recording a run you started, so the run keeps recording with your screen locked, and stops when you finish.</string>
 	<!-- Camera permission -->
 	<key>NSMotionUsageDescription</key>
 	<string>FitFlex counts your steps to track your activity goals and challenges.</string>
@@ -68,6 +92,11 @@
 	<!-- Photo library permission -->
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>FitFlex opens your photo library so you can choose pictures to upload, such as profile, gym and product photos and verification documents.</string>
+	<!-- A run the member starts keeps recording with the screen locked (GeolocatorGpsSource). -->
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>location</string>
+	</array>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>FitFlex saves a picture to your photo library only when you choose to, such as your event result card.</string>
 </dict>

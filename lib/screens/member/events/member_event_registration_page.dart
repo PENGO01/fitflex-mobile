@@ -445,6 +445,26 @@ class _MemberEventRegistrationPageState
         key: const Key('reg-consent'),
         style: tt.bodySmall?.copyWith(color: cs.onSurfaceVariant),
       ),
+      if (r.viewerIsPurchaser && r.canChangeParticipant) ...[
+        const SizedBox(height: FFTokens.spacingSm),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: FFButton(
+            key: const Key('reg-change-runner'),
+            label: context.tr('events.handover.action'),
+            variant: FFButtonVariant.secondary,
+            size: FFButtonSize.sm,
+            onPressed: _busy
+                ? null
+                : () async {
+                    final changed = await context.push<bool>(
+                      AppRoutes.memberEventRegistrationChangePath(r.id),
+                    );
+                    if (changed == true && mounted) await _load();
+                  },
+          ),
+        ),
+      ],
       if (r.canResendInvite) ...[
         const SizedBox(height: FFTokens.spacingSm),
         Text(

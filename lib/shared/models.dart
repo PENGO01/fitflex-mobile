@@ -1,3 +1,5 @@
+import 'gym_passes/gym_pass.dart';
+import 'i18n.dart';
 import 'promotion.dart';
 // Typed data models matching the portal's TypeScript interfaces in api.ts.
 // Keeps the mobile app aligned with the backend/portal data contract.
@@ -567,6 +569,10 @@ class Subscription {
   final String? expiresAt;
   final String? homeGymId;
 
+  /// Set when the subscription belongs to a custom gym pass (the plan is
+  /// then null): such a row is labelled with the pass, not "Monthly".
+  final String? passPurchaseId;
+
   /// The subscribed gym for direct subscriptions (A3), hydrated by /me.
   final Gym? homeGym;
 
@@ -580,6 +586,7 @@ class Subscription {
     this.renewsAt,
     this.expiresAt,
     this.homeGymId,
+    this.passPurchaseId,
     this.homeGym,
   });
 
@@ -593,6 +600,7 @@ class Subscription {
     renewsAt: json['renewsAt'] as String?,
     expiresAt: json['expiresAt'] as String?,
     homeGymId: json['homeGymId'] as String?,
+    passPurchaseId: json['passPurchaseId'] as String?,
     homeGym: json['homeGym'] is Map<String, dynamic>
         ? Gym.fromJson(json['homeGym'] as Map<String, dynamic>)
         : null,
@@ -600,6 +608,17 @@ class Subscription {
 
   bool get isActive => status == 'active';
   bool get isDirect => type == 'direct_sub';
+
+  /// A direct subscription that came from a custom gym pass.
+  bool get isGymPass => isDirect && (passPurchaseId ?? '').isNotEmpty;
+
+  /// What a direct subscription is called: the old plan name for a legacy row
+  /// (daily/weekly/monthly, `monthly` when none), "Gym pass" for a custom pass.
+  String directLabel(FFLocale locale) => directSubscriptionLabel(
+    locale,
+    plan: plan,
+    passPurchaseId: passPurchaseId,
+  );
 
   DateTime? get expiryDate =>
       expiresAt == null ? null : DateTime.tryParse(expiresAt!);
@@ -633,6 +652,9 @@ class PaymentRequest {
   final String? gymId;
   final String? gymName;
 
+  /// Set when the request pays for a custom gym pass.
+  final String? passPurchaseId;
+
   /// An event-ticket request (EVENT_ORDER): the event's title and the
   /// order's reference, when the server sends them (events S4 §8 item 11).
   final String? eventTitle;
@@ -661,6 +683,7 @@ class PaymentRequest {
     this.plan,
     this.gymId,
     this.gymName,
+    this.passPurchaseId,
     this.eventTitle,
     this.eventOrderReference,
     required this.amountTzs,
@@ -685,6 +708,7 @@ class PaymentRequest {
     gymName: json['gym'] is Map
         ? (json['gym'] as Map)['name'] as String?
         : null,
+    passPurchaseId: json['passPurchaseId'] as String?,
     eventTitle: json['eventTitle'] as String?,
     eventOrderReference: json['eventOrderReference'] as String?,
     amountTzs: json['amountTzs'] as num? ?? 0,
@@ -716,6 +740,9 @@ class CheckIn {
   final Gym? gym;
   final String? gymId;
 
+  /// Set when the visit used a custom gym pass.
+  final String? passPurchaseId;
+
   CheckIn({
     required this.id,
     required this.memberId,
@@ -727,6 +754,7 @@ class CheckIn {
     required this.gymTier,
     this.gym,
     this.gymId,
+    this.passPurchaseId,
   });
 
   factory CheckIn.fromJson(Map<String, dynamic> json) => CheckIn(
@@ -742,6 +770,7 @@ class CheckIn {
         ? Gym.fromJson(json['gym'] as Map<String, dynamic>)
         : null,
     gymId: json['gymId'] as String?,
+    passPurchaseId: json['passPurchaseId'] as String?,
   );
 }
 
@@ -782,6 +811,43 @@ class TrainerBooking {
 }
 
 /// Response from /me endpoint — matches portal's MemberMeResponse.
+/// A plan paid early that waits for the current one to end
+/// (`GET /me.scheduledRenewals`, server flag SCHEDULED_RENEWALS).
+class ScheduledRenewal {
+  final String id;
+
+  /// 'platform_pass' (FitFlex Pass) or 'direct_sub' (a gym plan).
+  final String? type;
+  final String? tier;
+  final String? plan;
+  final String? homeGymId;
+  final String? startsAt;
+  final String? expiresAt;
+
+  ScheduledRenewal({
+    required this.id,
+    this.type,
+    this.tier,
+    this.plan,
+    this.homeGymId,
+    this.startsAt,
+    this.expiresAt,
+  });
+
+  factory ScheduledRenewal.fromJson(Map<String, dynamic> json) =>
+      ScheduledRenewal(
+        id: json['id']?.toString() ?? '',
+        type: json['type']?.toString(),
+        tier: json['tier']?.toString(),
+        plan: json['plan']?.toString(),
+        homeGymId: json['homeGymId']?.toString(),
+        startsAt: json['startsAt']?.toString(),
+        expiresAt: json['expiresAt']?.toString(),
+      );
+
+  bool get isGymPlan => type == 'direct_sub';
+}
+
 class MemberMeResponse {
   final MemberSummary user;
   final Subscription? subscription;
@@ -792,11 +858,25 @@ class MemberMeResponse {
   final int visitsUsed;
   final int? visitCap;
 
+  /// Ids of the member's active gym subscriptions (`entitlements`), and of
+  /// the current one. Lets the app tell whether a pass it was just attached
+  /// to is already loaded.
+  final Set<String> knownSubscriptionIds;
+
+  /// The server's own access picture (`entitlements`): an active FitFlex
+  /// Pass, or at least one active gym subscription. The check-in QR is issued
+  /// when any of them is active, not only the newest subscription.
+  final bool hasActiveEntitlement;
+
   /// The member's username, when they have one. [usernameEnabled] is true
   /// when the server sent the username fields at all (feature on).
   final String? username;
   final DateTime? usernameChangeableAt;
   final bool usernameEnabled;
+
+  /// Renewals already paid for, soonest first; empty when the server sends
+  /// none (or the field at all).
+  final List<ScheduledRenewal> scheduledRenewals;
 
   MemberMeResponse({
     required this.user,
@@ -805,9 +885,12 @@ class MemberMeResponse {
     this.pendingPayments = const [],
     required this.visitsUsed,
     this.visitCap,
+    this.knownSubscriptionIds = const {},
+    this.hasActiveEntitlement = false,
     this.username,
     this.usernameChangeableAt,
     this.usernameEnabled = false,
+    this.scheduledRenewals = const [],
   });
 
   factory MemberMeResponse.fromJson(
@@ -828,14 +911,40 @@ class MemberMeResponse {
     ],
     visitsUsed: (json['visitsUsed'] as num?)?.toInt() ?? 0,
     visitCap: (json['visitCap'] as num?)?.toInt(),
+    knownSubscriptionIds: {
+      if (json['subscription'] is Map && json['subscription']['id'] != null)
+        json['subscription']['id'].toString(),
+      if (json['entitlements'] is Map)
+        for (final s
+            in ((json['entitlements'] as Map)['gymSubscriptions'] as List? ??
+                const []))
+          if (s is Map && s['id'] != null) s['id'].toString(),
+    },
+    hasActiveEntitlement: _hasActiveEntitlement(json['entitlements']),
     username: json['username'] as String?,
     usernameChangeableAt: DateTime.tryParse(
       json['usernameChangeableAt']?.toString() ?? '',
     )?.toLocal(),
     usernameEnabled: json.containsKey('username'),
+    scheduledRenewals: [
+      for (final r
+          in (json['scheduledRenewals'] is List
+              ? json['scheduledRenewals'] as List
+              : const []))
+        if (r is Map<String, dynamic>) ScheduledRenewal.fromJson(r),
+    ],
   );
 
   bool get hasActivePass => subscription?.isActive == true;
+
+  static bool _hasActiveEntitlement(Object? raw) {
+    if (raw is! Map) return false;
+    final pass = raw['fitflexPass'];
+    if (pass is Map && pass['status'] == 'active') return true;
+    final subs = raw['gymSubscriptions'];
+    return subs is List && subs.any((s) => s is Map && s['status'] == 'active');
+  }
+
   bool get needsOnboarding => user.onboardingCompleted != true;
 }
 

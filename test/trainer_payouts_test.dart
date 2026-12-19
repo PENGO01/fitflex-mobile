@@ -44,6 +44,14 @@ class _FakeApi extends ApiClient {
         'basis': 'took_place',
         'payoutTzs': 17000,
       },
+      {
+        'bookingId': 'tbk_3',
+        'memberName': 'Neema P',
+        'date': '2026-10-09',
+        'slot': '18:00',
+        'basis': 'no_show',
+        'payoutTzs': 17000,
+      },
     ],
   };
 }
@@ -107,6 +115,20 @@ void main() {
     expect(find.textContaining('MPESA-TR1'), findsOneWidget);
     expect(find.text('Asha M'), findsOneWidget);
     expect(find.textContaining('Took place'), findsOneWidget);
+    // A session the trainer marked as a no-show says so (it used to read "Took place").
+    expect(find.textContaining("Didn't attend"), findsOneWidget);
+  });
+
+  testWidgets('a no-show session says so in Swahili too', (tester) async {
+    _tall(tester);
+    await tester.pumpWidget(
+      _app(_FakeApi(statements: [_statement()]), lang: 'sw'),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('payout-tst_1')));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Hakuhudhuria'), findsOneWidget);
+    expect(find.textContaining('Kilifanyika'), findsOneWidget);
   });
 
   testWidgets('a trainer who cannot be paid yet is told what to do', (

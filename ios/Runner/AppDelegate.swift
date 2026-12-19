@@ -3,7 +3,7 @@ import Network
 import UIKit
 
 @main
-@objc class AppDelegate: FlutterAppDelegate {
+@objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
   // App photos (HERO_IMAGES_REMOTE): Low Data Mode and free storage, asked
   // before downloading.
   private let pathMonitor = NWPathMonitor()
@@ -18,18 +18,21 @@ import UIKit
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
-    GeneratedPluginRegistrant.register(with: self)
-    registerDeviceDataChannel()
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 
-  private func registerDeviceDataChannel() {
+  func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
+    GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+    registerDeviceDataChannel(engineBridge.pluginRegistry)
+  }
+
+  private func registerDeviceDataChannel(_ registry: FlutterPluginRegistry) {
     pathMonitor.pathUpdateHandler = { [weak self] path in
       let constrained = path.isConstrained
       DispatchQueue.main.async { self?.lowDataMode = constrained }
     }
     pathMonitor.start(queue: DispatchQueue(label: "fitflex.device_data"))
-    guard let registrar = self.registrar(forPlugin: "FitFlexDeviceData") else { return }
+    guard let registrar = registry.registrar(forPlugin: "FitFlexDeviceData") else { return }
     let channel = FlutterMethodChannel(
       name: "fitflex/device_data", binaryMessenger: registrar.messenger())
     channel.setMethodCallHandler { [weak self] call, result in

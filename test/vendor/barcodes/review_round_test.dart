@@ -99,16 +99,16 @@ void main() {
     },
   );
 
-  test('L3: mobile_scanner pinned to 6.0.11 (pubspec and lock)', () {
+  test('L3: mobile_scanner pinned to 7.2.1 (pubspec and lock)', () {
     expect(
       File('pubspec.yaml').readAsStringSync(),
-      contains(RegExp(r'^  mobile_scanner: 6\.0\.11$', multiLine: true)),
+      contains(RegExp(r'^  mobile_scanner: 7\.2\.1$', multiLine: true)),
     );
     final lock = File('pubspec.lock').readAsStringSync();
     final i = lock.indexOf('  mobile_scanner:');
     expect(
       lock.substring(i, lock.indexOf('\n  ', i + 20) + 200),
-      contains('version: "6.0.11"'),
+      contains('version: "7.2.1"'),
     );
   });
 

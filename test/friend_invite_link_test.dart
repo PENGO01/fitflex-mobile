@@ -125,6 +125,17 @@ void main() {
       }
     });
 
+    test('a link damaged by SMS ("§" for "_") still carries its token', () {
+      const sent = 'UDRzgQnia0jDf-r_KO7gYDlLKNik4wal2kx0Pz2_ISE';
+      final received = sent.replaceAll('_', '\u00A7');
+      for (final url in [
+        'https://fitflex-af-app.web.app/friend-invite/#$received',
+        '/friend-invite/$received',
+      ]) {
+        expect(friendInviteTokenFromUri(Uri.parse(url)), sent, reason: url);
+      }
+    });
+
     test('legacy path link, with or without a trailing slash', () {
       for (final url in [
         'https://fitflex-af-app.web.app/friend-invite/$_tok',
