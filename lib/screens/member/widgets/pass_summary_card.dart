@@ -317,7 +317,7 @@ class PassSummaryCard extends StatelessWidget {
                     'assets/brand/africa-dots.png',
                     key: const Key('pass-africa-motif'),
                     // Stays above the row of cuts; they never overlap.
-                    width: 104,
+                    width: 88,
                   ),
                 ),
               ),

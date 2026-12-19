@@ -184,12 +184,14 @@ void main() {
     await tester.pumpWidget(
       _app(
         buildDarkTheme(),
-        Row(
+        Center(
+          child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
             for (final t in [0.35, 0.5, 0.75, 0.85, 1.0, 1.5])
               KineticLogo(t: t, size: 130),
           ],
+        ),
         ),
       ),
     );

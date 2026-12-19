@@ -201,6 +201,16 @@ class _CutPainter extends CustomPainter {
 
   static Path _poly(List<Offset> p) => Path()..addPolygon(p, true);
 
+  static final Path _block = _poly(const [
+    Offset(28.23, 0),
+    Offset(98.45, 0),
+    Offset(1.61, 92.84),
+  ]);
+  static final Path _lower = _poly(const [
+    Offset(20.71, 26.23),
+    Offset(0, 98.45),
+    Offset(72.21, 26.23),
+  ]);
   static final Path _bar = _poly(const [
     Offset(28.23, 0),
     Offset(22.32, 20.62),
@@ -231,6 +241,11 @@ class _CutPainter extends CustomPainter {
     final white = Colors.white.withValues(alpha: show);
 
     final p = Paint()..isAntiAlias = true;
+    // Solid until it is cut: no seams before the first cut lands.
+    if (first == 0) {
+      canvas.drawPath(_block, p..color = white);
+      return;
+    }
     canvas.drawPath(_bar, p..color = white);
 
     // Before the first cut the lower piece sits tight against the bar.
@@ -238,10 +253,10 @@ class _CutPainter extends CustomPainter {
     canvas.save();
     canvas.translate(_lean * closed, -_gap * closed);
     canvas.drawPath(
-      _bolt,
+      second == 0 ? _lower : _bolt,
       p..color = Color.lerp(white, FFTokens.volt, _seg(t, 0.85, 1.2))!,
     );
-    if (second < 1) {
+    if (second > 0 && second < 1) {
       canvas.save();
       canvas.translate(26 * second, 26 * second);
       canvas.drawPath(

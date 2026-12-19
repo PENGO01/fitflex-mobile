@@ -157,7 +157,7 @@ const _signInClear390 = 125.0;
 
 /// Continue on Sign in / Create account (an upper-case label).
 Finder _continue(String lang) => find.ancestor(
-  of: find.text(_tr(lang, 'lang.continue').toUpperCase()),
+  of: find.text(_tr(lang, 'lang.continue')),
   matching: find.byType(FilledButton),
 );
 

@@ -231,6 +231,7 @@ class _AuthScreenState extends State<AuthScreen>
                     // The button is lime in both themes: black label.
                     color: FFTokens.onVolt,
                     fontSize: 15,
+                    height: 20 / 15,
                     fontWeight: FontWeight.w600,
                   ),
                 ),

@@ -63,9 +63,10 @@ void main() {
           ),
         );
         final color = label.style?.color;
-        expect(color, theme.colorScheme.onPrimary);
+        // The button is lime in both themes, so the label is always black.
+        expect(color, FFTokens.onVolt);
         expect(
-          _contrast(color!, theme.colorScheme.primary),
+          _contrast(color!, FFTokens.volt),
           greaterThanOrEqualTo(4.5),
         );
       },
