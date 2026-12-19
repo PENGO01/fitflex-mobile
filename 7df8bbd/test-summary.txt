@@ -1,0 +1,19 @@
+00:15 +85 ~8 -1: /home/runner/work/fitflex-mobile/fitflex-mobile/test/v2_tokens_qa_test.dart: dark theme uses Volt, not emerald, as its brand colour brand tone follows Volt [E]
+[REST] error: TimeoutException: slow
+[REST] error: TimeoutException after 0:02:30.000000: Future not completed
+[REST] error: TimeoutException after 0:02:30.000000: Future not completed
+[REST] error: TimeoutException after 0:02:30.000000: Future not completed
+[REST] error: TimeoutException after 0:02:30.000000: Future not completed
+[REST] error: TimeoutException after 0:02:30.000000: Future not completed
+[REST] error: TimeoutException after 0:02:30.000000: Future not completed
+09:10 +4356 ~18 -2: /home/runner/work/fitflex-mobile/fitflex-mobile/test/kinetic_splash_test.dart: no tagline: only the name under the logo, no gap line [E]
+09:21 +4464 ~19 -3: loading /home/runner/work/fitflex-mobile/fitflex-mobile/test/design_kit_test.dart [E]
+10:02 +4935 ~19 -3: Some tests failed.
+10:02 +4934 ~19 -3: /home/runner/work/fitflex-mobile/fitflex-mobile/test/shop_flash_sales_test.dart: models ShopPriceChange.fromError reads lines, totals and old shapes
+10:02 +4935 ~19 -3: /home/runner/work/fitflex-mobile/fitflex-mobile/test/shop_flash_sales_test.dart: (tearDownAll)
+10:02 +4935 ~19 -3: Some tests failed.
+
+Failing tests:
+  /home/runner/work/fitflex-mobile/fitflex-mobile/test/design_kit_test.dart: loading /home/runner/work/fitflex-mobile/fitflex-mobile/test/design_kit_test.dart
+  /home/runner/work/fitflex-mobile/fitflex-mobile/test/kinetic_splash_test.dart: no tagline: only the name under the logo, no gap line
+  /home/runner/work/fitflex-mobile/fitflex-mobile/test/v2_tokens_qa_test.dart: dark theme uses Volt, not emerald, as its brand colour brand tone follows Volt
