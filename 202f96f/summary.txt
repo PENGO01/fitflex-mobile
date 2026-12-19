@@ -1,0 +1,4 @@
+commit=202f96fd2fc42a807a9465c982e55d42eb235bf7
+analyze=success
+test=success
+shots=success
