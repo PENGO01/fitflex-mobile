@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -65,7 +66,7 @@ class _MemberPaymentPageState extends State<MemberPaymentPage> {
         leading: IconButton(
           tooltip: context.tr('a11y.back'),
           onPressed: () => context.go(AppRoutes.memberPasses),
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(FFIcons.arrowLeft),
         ),
         title: Text(context.tr('member.payment')),
       ),
@@ -293,7 +294,7 @@ class _AvailableGymsSection extends StatelessWidget {
           Row(
             children: [
               Icon(
-                Icons.fitness_center,
+                FFIcons.dumbbell,
                 size: 18,
                 color: Theme.of(context).colorScheme.primary,
               ),

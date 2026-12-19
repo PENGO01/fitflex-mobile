@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -49,7 +50,7 @@ class MemberPrivacyPage extends StatelessWidget {
           ),
         FFActionTile(
           key: const Key('privacy-messages'),
-          icon: Icons.mark_email_unread_outlined,
+          icon: FFIcons.mailWarning,
           title: context.tr('msgPrefs.title'),
           subtitle: context.tr('msgPrefs.tile'),
           onTap: () => context.push(AppRoutes.memberMessageSettings),
@@ -58,7 +59,7 @@ class MemberPrivacyPage extends StatelessWidget {
         const ShopPrivacyTile(),
         FFActionTile(
           key: const Key('privacy-activity-sharing'),
-          icon: Icons.share_outlined,
+          icon: FFIcons.share2,
           title: context.tr('sharing.title'),
           subtitle: [
             connections.isEmpty
@@ -267,7 +268,7 @@ class _MemberActivitySharingPageState extends State<MemberActivitySharingPage> {
                   key: Key('sharing-$key-${c.id}'),
                   tooltip: context.tr('sharing.partial'),
                   onPressed: busy ? null : () => onChanged(true),
-                  icon: const Icon(Icons.remove_circle_outline),
+                  icon: const Icon(FFIcons.circleMinus),
                 )
               : Switch(
                   key: Key('sharing-$key-${c.id}'),
@@ -432,7 +433,7 @@ class _BackRow extends StatelessWidget {
       onPressed: () => context.canPop() ? context.pop() : context.go(to),
       variant: FFButtonVariant.ghost,
       size: FFButtonSize.sm,
-      icon: Icons.arrow_back,
+      icon: FFIcons.arrowLeft,
     ),
   );
 }
@@ -519,7 +520,7 @@ class _GymSharingSectionState extends State<GymSharingSection> {
                     key: Key('gym-always-${g.gym.id}'),
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Icon(Icons.lock_outline, size: 18),
+                      const Icon(FFIcons.lock, size: 18),
                       const SizedBox(width: FFTokens.spacingSm),
                       Expanded(
                         child: Text(

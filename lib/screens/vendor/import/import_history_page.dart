@@ -2,6 +2,7 @@
 // (file, kind, date, rows, status), with a way to start a new one and to
 // discard an import that has not started. Imports need the network: there is
 // no offline queue, and the page says so when it cannot reach the server.
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -128,7 +129,7 @@ class _ImportHistoryPageState extends State<ImportHistoryPage> {
       child: importButton(
         key: const Key('import-new'),
         label: t('vendor.import.new'),
-        icon: Icons.add,
+        icon: FFIcons.plus,
         onPressed: () => context.push(vendorImportNewRoute),
       ),
     );
@@ -157,7 +158,7 @@ class _ImportHistoryPageState extends State<ImportHistoryPage> {
       if (_batches.isEmpty)
         FFEmptyState(
           key: const Key('import-history-empty'),
-          icon: Icons.upload_file_outlined,
+          icon: FFIcons.fileUp,
           title: t('vendor.import.empty.title'),
           body: t('vendor.import.empty.body'),
         )
@@ -250,7 +251,7 @@ class _ImportHistoryPageState extends State<ImportHistoryPage> {
               key: Key('import-discard-${b.id}'),
               tooltip: t('vendor.import.discard'),
               constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-              icon: const Icon(Icons.delete_outline),
+              icon: const Icon(FFIcons.trash2),
               onPressed: () => _discard(b),
             ),
         ],

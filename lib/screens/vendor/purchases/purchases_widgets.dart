@@ -1,6 +1,7 @@
 // Vendor tools · S9: pieces the purchase screens share, built only from the
 // shared FF* components: a purchase row, the money notice, the payment
 // method pills + reference, a date field and the instalment editor.
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -251,7 +252,7 @@ class PurchaseDateField extends StatelessWidget {
           constraints: const BoxConstraints(minHeight: 48),
           child: Row(
             children: [
-              const Icon(Icons.event_outlined),
+              const Icon(FFIcons.calendar),
               const SizedBox(width: FFTokens.spacingSm),
               Expanded(
                 child: Column(
@@ -262,7 +263,7 @@ class PurchaseDateField extends StatelessWidget {
                   ],
                 ),
               ),
-              const Icon(Icons.chevron_right),
+              const Icon(FFIcons.chevronRight),
             ],
           ),
         ),

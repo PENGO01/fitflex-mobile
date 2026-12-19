@@ -83,7 +83,7 @@ class FFSegmented extends StatelessWidget {
       style: theme.textTheme.labelLarge?.copyWith(
         fontSize: compact ? _compactFontSize : null,
         color: selected
-            ? theme.colorScheme.onPrimary
+            ? theme.colorScheme.surface
             : theme.colorScheme.onSurfaceVariant,
         fontWeight: selected ? FontWeight.w700 : null,
       ),
@@ -112,11 +112,11 @@ class FFSegmented extends StatelessWidget {
                   horizontal: compact ? _compactPadding : _optionPadding,
                   vertical: FFTokens.spacingSm + 2,
                 ),
-                // Light system: a solid primary thumb (ink on light, Volt on
-                // dark) on a card-coloured pill track.
+                // A solid thumb, ink on light and white on dark, on a
+                // card-coloured pill track. Lime stays with the action.
                 decoration: BoxDecoration(
                   color: selected
-                      ? theme.colorScheme.primary
+                      ? theme.colorScheme.onSurface
                       : Colors.transparent,
                   borderRadius: BorderRadius.circular(FFTokens.radiusFull),
                 ),

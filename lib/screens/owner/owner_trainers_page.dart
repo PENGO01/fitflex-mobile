@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../app_scope.dart';
@@ -67,7 +68,7 @@ class OwnerTrainersPage extends StatelessWidget {
                     key: const Key('owner-add-trainer'),
                     label: context.tr('owner.addTrainer'),
                     onPressed: () => _createTrainer(context, data.ownerGyms),
-                    icon: Icons.person_add_alt_1,
+                    icon: FFIcons.userPlus,
                   ),
                 ),
               ),
@@ -349,13 +350,13 @@ class _OwnerTrainerGridCard extends StatelessWidget {
             children: [
               IconButton(
                 key: Key('owner-trainer-view-${trainer['id']}'),
-                icon: const Icon(Icons.visibility_outlined, size: 18),
+                icon: const Icon(FFIcons.eye, size: 18),
                 onPressed: onView,
                 tooltip: context.tr('owner.viewTrainer'),
                 visualDensity: VisualDensity.compact,
               ),
               IconButton(
-                icon: Icon(Icons.person_remove, size: 18, color: cs.error),
+                icon: Icon(FFIcons.userMinus, size: 18, color: cs.error),
                 onPressed: onRemove,
                 tooltip: context.tr('owner.removeTrainer'),
                 visualDensity: VisualDensity.compact,
@@ -424,7 +425,7 @@ class OwnerTrainerProfilePage extends StatelessWidget {
               key: const Key('owner-trainer-gallery'),
               images: profile.photos,
               keyPrefix: 'owner-trainer',
-              emptyIcon: Icons.person,
+              emptyIcon: FFIcons.user,
               height: 220,
             ),
           const SizedBox(height: FFTokens.spacingMd),
@@ -454,7 +455,7 @@ class OwnerTrainerProfilePage extends StatelessWidget {
             key: const Key('owner-trainer-readonly-note'),
             child: Row(
               children: [
-                const Icon(Icons.lock_outline, size: 18),
+                const Icon(FFIcons.lock, size: 18),
                 const SizedBox(width: FFTokens.spacingSm),
                 Expanded(
                   child: Text(
@@ -468,9 +469,9 @@ class OwnerTrainerProfilePage extends StatelessWidget {
           if (phone.isNotEmpty || email.isNotEmpty)
             section(context.tr('trainer.contact'), [
               if (phone.isNotEmpty)
-                _ProfileLine(icon: Icons.phone_outlined, text: phone),
+                _ProfileLine(icon: FFIcons.phone, text: phone),
               if (email.isNotEmpty)
-                _ProfileLine(icon: Icons.mail_outline, text: email),
+                _ProfileLine(icon: FFIcons.mail, text: email),
             ]),
           if (!profile.socialLinks.isEmpty)
             section(context.tr('owner.trainerSocial'), [
@@ -497,7 +498,7 @@ class OwnerTrainerProfilePage extends StatelessWidget {
             section(context.tr('trainer.availability'), [
               for (final a in availability)
                 _ProfileLine(
-                  icon: Icons.schedule,
+                  icon: FFIcons.clock,
                   text: [
                     a['day']?.toString() ?? '',
                     (a['slots'] as List? ?? []).join(', '),
@@ -658,7 +659,7 @@ class _PendingTrainerCardState extends State<_PendingTrainerCard> {
           else ...[
             IconButton(
               icon: Icon(
-                Icons.close,
+                FFIcons.x,
                 color: Theme.of(context).colorScheme.error,
               ),
               tooltip: context.tr('owner.reject'),
@@ -666,7 +667,7 @@ class _PendingTrainerCardState extends State<_PendingTrainerCard> {
             ),
             IconButton(
               icon: Icon(
-                Icons.check_circle,
+                FFIcons.circleCheck,
                 color: FFToneTheme.of(context).success.dot,
               ),
               tooltip: context.tr('owner.approve'),

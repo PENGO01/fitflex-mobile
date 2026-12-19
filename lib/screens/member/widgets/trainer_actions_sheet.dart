@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../../app_scope.dart';
@@ -401,7 +402,7 @@ class _TrainerBookingSheetState extends State<TrainerBookingSheet> {
           padding: const EdgeInsets.only(bottom: 4),
           child: Row(
             children: [
-              const Icon(Icons.event_available, size: 16),
+              const Icon(FFIcons.calendarCheck, size: 16),
               const SizedBox(width: 8),
               Text(s, key: Key('summary-slot-$s')),
             ],

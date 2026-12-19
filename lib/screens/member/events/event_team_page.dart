@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
@@ -97,7 +98,7 @@ class _EventTeamPageState extends State<EventTeamPage> {
         leading: IconButton(
           tooltip: context.tr('a11y.back'),
           onPressed: _back,
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(FFIcons.arrowLeft),
         ),
         title: Text(context.tr('events.review.team')),
       ),
@@ -105,7 +106,7 @@ class _EventTeamPageState extends State<EventTeamPage> {
           ? Center(
               child: FFEmptyState(
                 key: const Key('team-gone'),
-                icon: Icons.groups_outlined,
+                icon: FFIcons.usersRound,
                 title: context.tr('error.reason.teamNotFound'),
               ),
             )
@@ -174,7 +175,7 @@ class _EventTeamPageState extends State<EventTeamPage> {
                             IconButton(
                               key: const Key('team-code-copy'),
                               tooltip: context.tr('common.copy'),
-                              icon: const Icon(Icons.copy_outlined),
+                              icon: const Icon(FFIcons.copy),
                               onPressed: () async {
                                 final snack = FFSnack.of(context);
                                 final copied = context.tr('common.copied');

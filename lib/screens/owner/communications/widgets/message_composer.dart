@@ -1,3 +1,4 @@
+import '../../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../shared/components/components.dart';
@@ -123,7 +124,7 @@ class _MessageComposerState extends State<MessageComposer> {
           _c.templateId == null
               ? FFActionTile(
                   key: const Key('msg-pick-template'),
-                  icon: Icons.library_books_outlined,
+                  icon: FFIcons.library,
                   title: context.tr('comms.tpl.start'),
                   subtitle: context.tr('comms.tpl.startBody'),
                   onTap: widget.onPickTemplate!,
@@ -132,7 +133,7 @@ class _MessageComposerState extends State<MessageComposer> {
                   child: Row(
                     children: [
                       Icon(
-                        Icons.library_books_outlined,
+                        FFIcons.library,
                         color: theme.colorScheme.primary,
                       ),
                       const SizedBox(width: FFTokens.spacingSm),

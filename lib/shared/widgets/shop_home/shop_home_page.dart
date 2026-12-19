@@ -1,3 +1,4 @@
+import '../../ff_icons.dart';
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -914,7 +915,7 @@ class ShopHomeViewState extends State<ShopHomeView> {
             child: FFTextField(
               key: const Key('shop-home-search'),
               hint: context.tr('shop.searchHint'),
-              prefixIcon: const Icon(Icons.search, size: 20),
+              prefixIcon: const Icon(FFIcons.search, size: 20),
               textInputAction: TextInputAction.search,
               onFieldSubmitted: (value) {
                 if (value.trim().isEmpty) return;
@@ -942,7 +943,7 @@ class ShopHomeViewState extends State<ShopHomeView> {
               icon: Badge(
                 isLabelVisible: count > 0,
                 label: Text('$count'),
-                child: const Icon(Icons.shopping_cart_outlined),
+                child: const Icon(FFIcons.shoppingCart),
               ),
             ),
           ),
@@ -955,7 +956,7 @@ class ShopHomeViewState extends State<ShopHomeView> {
     final offline = _error != null && isNetworkError(_error!);
     return FFErrorState(
       key: Key(offline ? 'shop-home-offline' : 'shop-home-error'),
-      icon: offline ? Icons.wifi_off : Icons.error_outline,
+      icon: offline ? FFIcons.wifiOff : FFIcons.circleAlert,
       title: context.tr(
         offline ? 'shop.home.offlineTitle' : 'shop.home.errorTitle',
       ),
@@ -969,7 +970,7 @@ class ShopHomeViewState extends State<ShopHomeView> {
   Widget _gettingReady(BuildContext context) => _padded(
     FFEmptyState(
       key: const Key('shop-home-empty'),
-      icon: Icons.storefront_outlined,
+      icon: FFIcons.store,
       title: context.tr('shop.home.emptyTitle'),
       body: context.tr('shop.home.emptyBody'),
     ),

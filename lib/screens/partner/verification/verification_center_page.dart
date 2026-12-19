@@ -2,6 +2,7 @@
 // KYC / KYB: what's done and what's missing, forms for each item, and
 // submitting for review. Reachable while a partner is still pending approval.
 
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -463,7 +464,7 @@ class _StatusCard extends StatelessWidget {
             label: context.tr('member.contactSupport'),
             maxLines: 2,
             variant: FFButtonVariant.secondary,
-            icon: Icons.support_agent_outlined,
+            icon: FFIcons.headset,
             onPressed: onSupport,
           ),
         ),

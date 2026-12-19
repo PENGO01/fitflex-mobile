@@ -1,3 +1,4 @@
+import '../../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -237,7 +238,7 @@ class EventPaymentStatusCard extends StatelessWidget {
               child: IconButton(
                 key: const Key('pay-copy-reference'),
                 tooltip: context.tr('common.copy'),
-                icon: const Icon(Icons.copy_outlined, size: 20),
+                icon: const Icon(FFIcons.copy, size: 20),
                 onPressed: () => _copy(context, p!.reference!),
               ),
             ),

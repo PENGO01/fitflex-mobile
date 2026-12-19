@@ -6,6 +6,7 @@
 // path with {personalised, source}. A 404 (feature_disabled) or a non-JSON
 // answer means personalisation does not exist on this backend, and every
 // control here hides itself.
+import '../../ff_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -419,7 +420,7 @@ class _ShopPrivacyTileState extends State<ShopPrivacyTile> {
     };
     return FFActionTile(
       key: const Key('privacy-shop'),
-      icon: Icons.storefront_outlined,
+      icon: FFIcons.store,
       title: context.tr('privacy.shop.title'),
       subtitle: subtitle,
       // Loading: a skeleton line, announced as "Loading your setting".

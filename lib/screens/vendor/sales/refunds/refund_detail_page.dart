@@ -6,6 +6,7 @@
 // Readable whenever walk-in sales are on and the person has `sales`, even
 // with the refunds tool off (§0.2: refunds made stay visible): Share and
 // Undo then hide. Undo is online only and needs a reason.
+import '../../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -290,7 +291,7 @@ class _RefundDetailPageState extends State<RefundDetailPage> {
           children: [
             FFErrorState(
               key: const Key('refund-detail-offline'),
-              icon: Icons.wifi_off_outlined,
+              icon: FFIcons.wifiOff,
               message: t('error.network'),
               onRetry: _load,
             ),
@@ -316,7 +317,7 @@ class _RefundDetailPageState extends State<RefundDetailPage> {
                       FFButton(
                         key: const Key('refund-share'),
                         label: t('vendor.refunds.share'),
-                        icon: Icons.share,
+                        icon: FFIcons.share2,
                         visualDensity: VisualDensity.standard,
                         onPressed: () => _share(r),
                       ),
@@ -407,7 +408,7 @@ class _RefundDetailPageState extends State<RefundDetailPage> {
               child: FFButton(
                 key: const Key('refund-sale-link'),
                 label: saleLink,
-                icon: Icons.receipt_long_outlined,
+                icon: FFIcons.receiptText,
                 variant: FFButtonVariant.ghost,
                 visualDensity: VisualDensity.standard,
                 onPressed:
@@ -719,7 +720,7 @@ class _RevertDialogState extends State<_RevertDialog> {
                     child: FFButton(
                       key: const Key('refund-revert-customer'),
                       label: r.customerName ?? t('vendor.orders.buyerUnnamed'),
-                      icon: Icons.person_outline,
+                      icon: FFIcons.user,
                       variant: FFButtonVariant.ghost,
                       visualDensity: VisualDensity.standard,
                       onPressed: () => context.push(customerRoute(customerId)),

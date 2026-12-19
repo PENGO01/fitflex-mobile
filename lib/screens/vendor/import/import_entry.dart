@@ -1,5 +1,6 @@
 // Vendor smart import V3: the "Import business data" item on the Business
 // tab. The tab shows it only when `importEntryShown` says so.
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -16,7 +17,7 @@ class VendorImportEntryTile extends StatelessWidget {
     padding: const EdgeInsets.only(top: FFTokens.spacingMd),
     child: FFActionTile(
       key: const Key('vendor-import-entry'),
-      icon: Icons.upload_file_outlined,
+      icon: FFIcons.fileUp,
       title: context.tr('vendor.import.tile'),
       subtitle: context.tr('vendor.import.tileSubtitle'),
       onTap: () => context.push(vendorImportRoute),

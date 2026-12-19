@@ -1,3 +1,4 @@
+import '../shared/ff_icons.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
@@ -193,7 +194,7 @@ class _AuthScreenState extends State<AuthScreen>
     // Google sign-in
     if (googleSignInAvailable) ...[
       FFGoogleSignInButton(
-        label: context.tr('auth.continueWithGoogle').toUpperCase(),
+        label: context.tr('auth.continueWithGoogle'),
         onTap: loading ? null : _signInWithGoogle,
         loading: _busy,
       ),
@@ -210,7 +211,7 @@ class _AuthScreenState extends State<AuthScreen>
       autofillHints: const [AutofillHints.email],
       hint: context.tr('auth.emailOrPhone'),
       errorText: _inputError,
-      prefixIcon: const Icon(Icons.mail_outline_rounded),
+      prefixIcon: const Icon(FFIcons.mail),
       textInputAction: TextInputAction.done,
       onFieldSubmitted: loading ? null : (_) => _attemptContinue(),
     ),
@@ -220,23 +221,21 @@ class _AuthScreenState extends State<AuthScreen>
       key: const Key('login-continue'),
       onPressed: loading ? null : () => _attemptContinue(),
       child: loading
-          ? FFSpinner(size: 18, color: Theme.of(context).colorScheme.onPrimary)
+          ? FFSpinner(size: 18, color: FFTokens.onVolt)
           : Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  context.tr('lang.continue').toUpperCase(),
+                  context.tr('lang.continue'),
                   style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                    // The text style carries the body
-                    // colour; on the primary fill the
-                    // label must use on-primary.
-                    color: Theme.of(context).colorScheme.onPrimary,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 1.2,
+                    // The button is lime in both themes: black label.
+                    color: FFTokens.onVolt,
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
                 const SizedBox(width: FFTokens.spacingSm),
-                const Icon(Icons.chevron_right, size: FFTokens.iconMd),
+                const Icon(FFIcons.chevronRight, size: FFTokens.iconMd),
               ],
             ),
     ),
@@ -290,7 +289,7 @@ class _AuthScreenState extends State<AuthScreen>
       tallReserveGrowth: 155,
       leading: IconButton(
         tooltip: context.tr('a11y.back'),
-        icon: const Icon(Icons.arrow_back),
+        icon: const Icon(FFIcons.arrowLeft),
         onPressed: loading ? null : () => context.go(AppRoutes.language),
       ),
       logo: const FFWordmark(),
@@ -330,7 +329,7 @@ class _AuthScreenState extends State<AuthScreen>
       appBar: AppBar(
         leading: IconButton(
           tooltip: context.tr('a11y.back'),
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(FFIcons.arrowLeft),
           onPressed: loading ? null : () => context.go(AppRoutes.language),
         ),
         actions: const [AppPrefsButtons()],
@@ -479,10 +478,10 @@ class _PendingApprovalScreenState extends State<PendingApprovalScreen> {
             // On the filled button the spinner sits on the primary colour.
             color: _isPartner
                 ? Theme.of(context).colorScheme.primary
-                : Theme.of(context).colorScheme.onPrimary,
+                : FFTokens.onVolt,
           ),
         )
-      : const Icon(Icons.refresh);
+      : const Icon(FFIcons.refreshCw);
 
   PartnerProgress? get _progress => _isPartner ? _kyc?.progress : null;
 
@@ -531,7 +530,7 @@ class _PendingApprovalScreenState extends State<PendingApprovalScreen> {
                       const SizedBox(height: FFTokens.spacingMd),
                     ] else ...[
                       Icon(
-                        Icons.pending_actions,
+                        FFIcons.clipboardClock,
                         size: 72,
                         color: Theme.of(context).colorScheme.primary,
                       ),
@@ -557,7 +556,7 @@ class _PendingApprovalScreenState extends State<PendingApprovalScreen> {
                         key: const Key('pending-verification'),
                         label: context.tr('kyc.pending.cta'),
                         onPressed: () => context.push(AppRoutes.verification),
-                        icon: Icons.verified_user_outlined,
+                        icon: FFIcons.shieldCheck,
                       ),
                       const SizedBox(height: FFTokens.spacingSm),
                       Text(

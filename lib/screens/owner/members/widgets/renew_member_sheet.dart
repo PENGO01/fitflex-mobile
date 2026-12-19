@@ -1,6 +1,7 @@
 // Renew Membership bottom sheet — collects the new period + amount and returns
 // the renewal payload. UI only; the caller performs the API call.
 
+import '../../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../shared/components/components.dart';
@@ -86,7 +87,7 @@ class _RenewMemberSheetState extends State<_RenewMemberSheet> {
                   ),
                   IconButton(
                     tooltip: context.tr('common.close'),
-                    icon: const Icon(Icons.close),
+                    icon: const Icon(FFIcons.x),
                     onPressed: () => Navigator.pop(context),
                   ),
                 ],

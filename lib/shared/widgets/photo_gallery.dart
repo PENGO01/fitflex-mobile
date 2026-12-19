@@ -1,3 +1,4 @@
+import '../ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../components/components.dart';
@@ -11,7 +12,7 @@ class PhotoGallery extends StatelessWidget {
     super.key,
     required this.images,
     this.keyPrefix = 'gym',
-    this.emptyIcon = Icons.fitness_center,
+    this.emptyIcon = FFIcons.dumbbell,
     this.height = 180,
   });
 
@@ -52,7 +53,7 @@ class PhotoGallery extends StatelessWidget {
                     fit: BoxFit.contain,
                     fallback: const Center(
                       child: Icon(
-                        Icons.broken_image_outlined,
+                        FFIcons.imageOff,
                         color: Colors.white,
                       ),
                     ),
@@ -78,7 +79,7 @@ class PhotoGallery extends StatelessWidget {
                               duration: const Duration(milliseconds: 180),
                               curve: Curves.easeOut,
                             ),
-                      icon: const Icon(Icons.chevron_left),
+                      icon: const Icon(FFIcons.chevronLeft),
                     ),
                   ),
                 ),
@@ -96,7 +97,7 @@ class PhotoGallery extends StatelessWidget {
                               duration: const Duration(milliseconds: 180),
                               curve: Curves.easeOut,
                             ),
-                      icon: const Icon(Icons.chevron_right),
+                      icon: const Icon(FFIcons.chevronRight),
                     ),
                   ),
                 ),
@@ -108,7 +109,7 @@ class PhotoGallery extends StatelessWidget {
                   child: IconButton.filled(
                     key: Key('$keyPrefix-photo-close'),
                     onPressed: () => Navigator.pop(dialogContext),
-                    icon: const Icon(Icons.close),
+                    icon: const Icon(FFIcons.x),
                     tooltip: MaterialLocalizations.of(
                       dialogContext,
                     ).closeButtonTooltip,

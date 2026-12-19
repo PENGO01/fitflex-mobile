@@ -6,6 +6,7 @@
 // The rationale sheet always comes before the OS / browser prompt, and is
 // shown even when the OS already lets FitFlex read the location (for gyms):
 // the shop is a different use (O-7).
+import '../../ff_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -57,7 +58,7 @@ class ShopNearYouInviteCard extends StatelessWidget {
                 padding: const EdgeInsets.only(top: 12),
                 child: ExcludeSemantics(
                   child: Icon(
-                    Icons.near_me_outlined,
+                    FFIcons.navigation,
                     size: 24,
                     color: theme.colorScheme.onSurface,
                   ),
@@ -90,7 +91,7 @@ class ShopNearYouInviteCard extends StatelessWidget {
                       variant: FFButtonVariant.secondary,
                       // 48 tall at every width (QA #3).
                       visualDensity: VisualDensity.standard,
-                      icon: Icons.my_location_outlined,
+                      icon: FFIcons.locateFixed,
                       onPressed: offline ? null : onUse,
                     ),
                     if (offline)
@@ -112,7 +113,7 @@ class ShopNearYouInviteCard extends StatelessWidget {
                   visualDensity: VisualDensity.standard,
                 ),
                 tooltip: context.tr('shop.near.notNow'),
-                icon: const Icon(Icons.close),
+                icon: const Icon(FFIcons.x),
                 onPressed: onNotNow,
               ),
             ],
@@ -167,9 +168,9 @@ class _RationaleBody extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        point(Icons.location_city_outlined, 'shop.near.point1'),
-        point(Icons.phonelink_lock_outlined, 'shop.near.point2'),
-        point(Icons.toggle_off_outlined, 'shop.near.point3'),
+        point(FFIcons.building, 'shop.near.point1'),
+        point(FFIcons.smartphone, 'shop.near.point2'),
+        point(FFIcons.toggleLeft, 'shop.near.point3'),
         if (alreadyAllowed)
           Padding(
             padding: const EdgeInsets.only(bottom: FFTokens.spacingSm),
@@ -491,7 +492,7 @@ class _ShopNearYouLineState extends State<ShopNearYouLine> {
           children: [
             ExcludeSemantics(
               child: Icon(
-                Icons.place_outlined,
+                FFIcons.mapPin,
                 size: 20,
                 color: theme.colorScheme.onSurface,
               ),
@@ -548,7 +549,7 @@ class ShopDeliversBadge extends StatelessWidget {
     mainAxisSize: MainAxisSize.min,
     children: [
       const ExcludeSemantics(
-        child: Icon(Icons.local_shipping_outlined, size: 16),
+        child: Icon(FFIcons.truck, size: 16),
       ),
       const SizedBox(width: FFTokens.spacingXs),
       Flexible(

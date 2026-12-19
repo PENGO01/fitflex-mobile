@@ -1,3 +1,4 @@
+import '../ff_icons.dart';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -392,7 +393,7 @@ class _FooterSliverState extends State<_FooterSliver> {
                               FFButton(
                                 key: const Key('photo-footer-back-to-top'),
                                 label: context.tr('footer.backToTop'),
-                                icon: Icons.arrow_upward,
+                                icon: FFIcons.arrowUp,
                                 variant: FFButtonVariant.onPhoto,
                                 size: FFButtonSize.sm,
                                 onPressed: () => _toTop(context),

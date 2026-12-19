@@ -4,6 +4,7 @@
 // buyer's GET /me/shop-orders/:id/invoice?format=json); the app only lays
 // it out. Never a phone, email, address, commission or payout: the server
 // does not send them.
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -522,7 +523,7 @@ class _VendorOrderInvoicePageState extends State<VendorOrderInvoicePage> {
               key: const Key('order-invoice-share'),
               style: IconButton.styleFrom(minimumSize: const Size(48, 48)),
               tooltip: context.tr('vendor.documents.share'),
-              icon: const Icon(Icons.share),
+              icon: const Icon(FFIcons.share2),
               onPressed: () => _share(d),
             ),
           if (d != null && d.cancelled)
@@ -530,7 +531,7 @@ class _VendorOrderInvoicePageState extends State<VendorOrderInvoicePage> {
               key: const Key('order-invoice-links'),
               style: IconButton.styleFrom(minimumSize: const Size(48, 48)),
               tooltip: context.tr('vendor.documents.linksTitle'),
-              icon: const Icon(Icons.manage_history),
+              icon: const Icon(FFIcons.history),
               onPressed: () => showDocumentLinksSheet(context, _ref(d)),
             ),
         ],
@@ -796,7 +797,7 @@ class _BuyerInvoicePageState extends State<BuyerInvoicePage> {
               FFButton(
                 key: const Key('buyer-invoice-pdf'),
                 label: context.tr('shop.invoice.download'),
-                icon: Icons.picture_as_pdf_outlined,
+                icon: FFIcons.fileText,
                 variant: FFButtonVariant.secondary,
                 visualDensity: VisualDensity.standard,
                 loading: _pdfBusy,

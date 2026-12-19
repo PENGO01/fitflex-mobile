@@ -8,6 +8,7 @@
 // - Each new entry gets a new clientRef. A retry of the same entry after a
 //   network failure reuses it, so a request that did reach the server is
 //   not applied twice. Changing anything makes it a new entry.
+import '../../../shared/ff_icons.dart';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -686,7 +687,7 @@ class _AdjustStockSheetState extends State<AdjustStockSheet> {
                     FFButton(
                       key: const Key('adjust-receive-stock'),
                       label: context.tr('vendor.purchases.receive'),
-                      icon: Icons.local_shipping_outlined,
+                      icon: FFIcons.truck,
                       variant: FFButtonVariant.ghost,
                       visualDensity: VisualDensity.standard,
                       onPressed: _busy
@@ -778,7 +779,7 @@ class _AdjustStockSheetState extends State<AdjustStockSheet> {
                   FFButton(
                     key: const Key('adjust-count-scan'),
                     label: context.tr('vendor.scan.countByScan'),
-                    icon: Icons.qr_code_scanner,
+                    icon: FFIcons.scanQrCode,
                     variant: FFButtonVariant.ghost,
                     fullWidth: true,
                     visualDensity: VisualDensity.standard,

@@ -3,6 +3,7 @@
 // taken back to draft or cancelled. Any campaign can be used again: it is
 // copied into a new draft that opens in the composer.
 
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -284,7 +285,7 @@ class _CampaignDetailPageState extends State<CampaignDetailPage> {
               '/owner/communications/campaigns/${c.id}/recipients',
             ),
             variant: FFButtonVariant.secondary,
-            icon: Icons.people_outline,
+            icon: FFIcons.users,
           ),
           FFSectionTitle(context.tr('comms.results.title')),
           ResultsCard(
@@ -299,7 +300,7 @@ class _CampaignDetailPageState extends State<CampaignDetailPage> {
             key: const Key('detail-edit'),
             label: context.tr('comms.detail.edit'),
             onPressed: _busy ? null : () => _edit(c),
-            icon: Icons.edit_outlined,
+            icon: FFIcons.pencil,
           ),
           const SizedBox(height: FFTokens.spacingSm),
           FFButton(
@@ -331,7 +332,7 @@ class _CampaignDetailPageState extends State<CampaignDetailPage> {
           onPressed: _busy ? null : () => _duplicate(c),
           variant: FFButtonVariant.ghost,
           size: FFButtonSize.sm,
-          icon: Icons.copy_outlined,
+          icon: FFIcons.copy,
         ),
       ],
     );

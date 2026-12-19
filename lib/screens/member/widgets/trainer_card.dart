@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -101,7 +102,7 @@ class TrainerGridCard extends StatelessWidget {
                           const WidgetSpan(
                             alignment: PlaceholderAlignment.middle,
                             child: Icon(
-                              Icons.verified,
+                              FFIcons.badgeCheck,
                               size: 13,
                               color: FFTokens.success600,
                             ),
@@ -193,7 +194,7 @@ class TrainerGridCard extends StatelessWidget {
                         const WidgetSpan(
                           alignment: PlaceholderAlignment.middle,
                           child: Icon(
-                            Icons.verified,
+                            FFIcons.badgeCheck,
                             size: 13,
                             color: FFTokens.success600,
                           ),
@@ -247,14 +248,14 @@ class TrainerGridCard extends StatelessWidget {
           ExcludeSemantics(
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
-              decoration: const ShapeDecoration(
-                color: FFTokens.volt,
-                shape: StadiumBorder(),
+              decoration: ShapeDecoration(
+                color: Theme.of(context).colorScheme.surfaceContainerHighest,
+                shape: const StadiumBorder(),
               ),
               child: Text(
                 context.tr('trainer.bookPill'),
-                style: const TextStyle(
-                  color: FFTokens.ink,
+                style: TextStyle(
+                  color: Theme.of(context).colorScheme.onSurface,
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
                 ),
@@ -350,7 +351,7 @@ class TrainerCard extends StatelessWidget {
                           const WidgetSpan(
                             alignment: PlaceholderAlignment.middle,
                             child: Icon(
-                              Icons.verified,
+                              FFIcons.badgeCheck,
                               size: 14,
                               color: FFTokens.success600,
                             ),

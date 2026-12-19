@@ -1,3 +1,4 @@
+import '../../../../shared/ff_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -299,7 +300,7 @@ class _MemberEventPaymentPageState extends State<MemberEventPaymentPage> {
         leading: IconButton(
           tooltip: context.tr('a11y.back'),
           onPressed: () => _toOrder(),
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(FFIcons.arrowLeft),
         ),
         title: Text(context.tr('events.pay.title')),
       ),
@@ -311,7 +312,7 @@ class _MemberEventPaymentPageState extends State<MemberEventPaymentPage> {
         _Phase.gone => Center(
           child: FFEmptyState(
             key: const Key('pay-gone'),
-            icon: Icons.receipt_long_outlined,
+            icon: FFIcons.receiptText,
             title: context.tr('events.order.gone.title'),
             body: context.tr('events.detail.gone.body'),
           ),
@@ -329,7 +330,7 @@ class _MemberEventPaymentPageState extends State<MemberEventPaymentPage> {
         _Phase.expired => Center(
           child: FFEmptyState(
             key: const Key('pay-expired'),
-            icon: Icons.timer_off_outlined,
+            icon: FFIcons.timerOff,
             title: context.tr('events.pay.hold.ended'),
             body: context.tr('events.order.expired.body'),
             action: FFButton(
@@ -418,7 +419,7 @@ class _MemberEventPaymentPageState extends State<MemberEventPaymentPage> {
                 IconButton(
                   key: const Key('pay-copy-ref'),
                   tooltip: context.tr('common.copy'),
-                  icon: const Icon(Icons.copy_outlined, size: 20),
+                  icon: const Icon(FFIcons.copy, size: 20),
                   onPressed: () async {
                     final snack = FFSnack.of(context);
                     final copied = context.tr('common.copied');

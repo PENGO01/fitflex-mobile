@@ -2,6 +2,7 @@
 // channel (with "use", "copy", "edit" and "archive"), and the editor for a
 // gym's own templates. FitFlex's templates are read-only — owners copy them.
 
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -230,7 +231,7 @@ class _TemplateDetailPageState extends State<TemplateDetailPage> {
               : () => context.push(
                   '/owner/communications/new${_gymQuery({'templateId': t.id})}',
                 ),
-          icon: Icons.send_outlined,
+          icon: FFIcons.send,
         ),
         const SizedBox(height: FFTokens.spacingSm),
         if (t.system)

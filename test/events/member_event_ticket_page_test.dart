@@ -10,6 +10,7 @@ import 'package:fitflexmobile/shared/events/event_ticket.dart';
 import 'package:fitflexmobile/shared/events/events_analytics.dart';
 import 'package:fitflexmobile/shared/events/events_options.dart';
 import 'package:fitflexmobile/shared/events_flag.dart';
+import 'package:fitflexmobile/shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -76,7 +77,7 @@ void main() {
     expect(find.bySemanticsLabel(label), findsOneWidget);
     // Copy has a tooltip; there is no share action.
     expect(find.byTooltip('Copy ticket number'), findsOneWidget);
-    expect(find.byIcon(Icons.share), findsNothing);
+    expect(find.byIcon(FFIcons.share2), findsNothing);
     expect(find.textContaining('Share'), findsNothing);
     expect(EventsAnalytics.debugSink!.single.name, 'ticket_opened');
     // The registration id is only the page's; the server counts per event

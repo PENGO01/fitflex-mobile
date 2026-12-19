@@ -1,3 +1,4 @@
+import '../ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -32,7 +33,7 @@ class PartnerNotVerifiedNotice extends StatelessWidget {
                 Row(
                   children: [
                     Icon(
-                      Icons.gpp_maybe_outlined,
+                      FFIcons.shieldAlert,
                       size: 20,
                       color: theme.colorScheme.error,
                     ),

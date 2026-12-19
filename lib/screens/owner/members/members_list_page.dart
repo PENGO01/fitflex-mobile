@@ -2,6 +2,7 @@
 // "Members Management Flow" design. UI only — all data/logic lives in
 // [MemberListController] + [MemberRepository].
 
+import '../../../shared/ff_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -156,7 +157,7 @@ class _OwnerMembersPageState extends State<OwnerMembersPage> {
           FFButton(
             label: context.tr('members.addMember'),
             onPressed: _addMember,
-            icon: Icons.add,
+            icon: FFIcons.plus,
           ),
           const SizedBox(height: FFTokens.spacingMd),
         ],
@@ -180,7 +181,7 @@ class _OwnerMembersPageState extends State<OwnerMembersPage> {
               child: FFTextField(
                 controller: _searchCtrl,
                 hint: context.tr('members.searchHint'),
-                prefixIcon: const Icon(Icons.search, size: FFTokens.iconMd),
+                prefixIcon: const Icon(FFIcons.search, size: FFTokens.iconMd),
                 onChanged: _onSearchChanged,
               ),
             ),
@@ -243,7 +244,7 @@ class _StatsRow extends StatelessWidget {
               onTap: onTotal,
               borderRadius: BorderRadius.circular(FFTokens.radiusLg),
               child: FFStatTile(
-                icon: Icons.groups_outlined,
+                icon: FFIcons.usersRound,
                 value: '${stats.totalMembers}',
                 label: context.tr('members.totalMembers'),
               ),
@@ -256,7 +257,7 @@ class _StatsRow extends StatelessWidget {
               onTap: onActiveToday,
               borderRadius: BorderRadius.circular(FFTokens.radiusLg),
               child: FFStatTile(
-                icon: Icons.trending_up,
+                icon: FFIcons.trendingUp,
                 value: '${stats.activeToday}',
                 label: context.tr('members.activeToday'),
               ),
@@ -269,7 +270,7 @@ class _StatsRow extends StatelessWidget {
               onTap: onExpiringSoon,
               borderRadius: BorderRadius.circular(FFTokens.radiusLg),
               child: FFStatTile(
-                icon: Icons.schedule,
+                icon: FFIcons.clock,
                 value: '${stats.expiringSoon}',
                 label: context.tr('members.expiringSoon'),
                 accent: FFTokens.warning500,
@@ -299,7 +300,7 @@ class _FilterButton extends StatelessWidget {
         height: 52,
         decoration: BoxDecoration(
           color: active
-              ? theme.colorScheme.primary.withValues(alpha: 0.12)
+              ? FFTokens.selectedFill(context)
               : theme.colorScheme.surface,
           border: Border.all(
             color: active
@@ -309,7 +310,7 @@ class _FilterButton extends StatelessWidget {
           borderRadius: BorderRadius.circular(FFTokens.radiusMd),
         ),
         child: Icon(
-          Icons.tune,
+          FFIcons.slidersHorizontal,
           size: FFTokens.iconMd,
           color: active
               ? theme.colorScheme.primary
@@ -469,7 +470,7 @@ class _ScanQrButton extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(
-                Icons.qr_code_scanner,
+                FFIcons.scanQrCode,
                 color: theme.colorScheme.onPrimary,
                 size: FFTokens.iconLg,
               ),
@@ -520,7 +521,7 @@ class _EmptyMembers extends StatelessWidget {
                 label: context.tr('members.scanQr'),
                 onPressed: onScan,
                 variant: FFButtonVariant.secondary,
-                icon: Icons.qr_code_scanner,
+                icon: FFIcons.scanQrCode,
               ),
             ),
           ],

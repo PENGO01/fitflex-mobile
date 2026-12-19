@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
@@ -230,7 +231,7 @@ class _MemberLogActivityPageState extends State<MemberLogActivityPage> {
                 : context.go(AppRoutes.memberActivity),
             variant: FFButtonVariant.ghost,
             size: FFButtonSize.sm,
-            icon: Icons.arrow_back,
+            icon: FFIcons.arrowLeft,
           ),
         ),
         FFPageHeader(title: context.tr('logActivity.title')),
@@ -241,7 +242,7 @@ class _MemberLogActivityPageState extends State<MemberLogActivityPage> {
             key: const Key('log-gym'),
             children: [
               Icon(
-                Icons.storefront_outlined,
+                FFIcons.store,
                 size: FFTokens.iconSm,
                 color: theme.colorScheme.primary,
               ),
@@ -288,7 +289,7 @@ class _MemberLogActivityPageState extends State<MemberLogActivityPage> {
                 label: dateLabel,
                 onPressed: _pickDay,
                 variant: FFButtonVariant.secondary,
-                icon: Icons.event_outlined,
+                icon: FFIcons.calendar,
               ),
             ),
             const SizedBox(width: FFTokens.spacingSm),
@@ -298,7 +299,7 @@ class _MemberLogActivityPageState extends State<MemberLogActivityPage> {
                 label: timeLabel,
                 onPressed: _pickTime,
                 variant: FFButtonVariant.secondary,
-                icon: Icons.schedule,
+                icon: FFIcons.clock,
               ),
             ),
           ],
@@ -392,8 +393,8 @@ class _MemberLogActivityPageState extends State<MemberLogActivityPage> {
         FFActionTile(
           key: const Key('log-share'),
           icon: _shareChosen && _share == null
-              ? Icons.lock_outline
-              : Icons.people_outline,
+              ? FFIcons.lock
+              : FFIcons.users,
           title: context.tr('audience.whoCanSee'),
           subtitle: _shareChosen
               ? shareLabel(context, _share)
@@ -414,7 +415,7 @@ class _MemberLogActivityPageState extends State<MemberLogActivityPage> {
             key: const Key('log-submit-error'),
             child: Row(
               children: [
-                Icon(Icons.error_outline, color: theme.colorScheme.error),
+                Icon(FFIcons.circleAlert, color: theme.colorScheme.error),
                 const SizedBox(width: FFTokens.spacingSm),
                 Expanded(child: Text(e, style: theme.textTheme.bodyMedium)),
               ],

@@ -8,6 +8,7 @@
 //   deliveryAddress? }.
 // Every S2 field is optional here so the card keeps working against an older
 // backend (no shortRef, buyer or pickupGym; deliveryAddress always present).
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -128,7 +129,7 @@ class VendorOrderCard extends StatelessWidget {
               child: FFButton(
                 key: Key('vendor-order-customer-$_id'),
                 label: context.tr('vendor.orders.openCustomer'),
-                icon: Icons.person_outline,
+                icon: FFIcons.user,
                 variant: FFButtonVariant.ghost,
                 visualDensity: VisualDensity.standard,
                 onPressed: () => context.push(customerRoute(cid)),
@@ -154,7 +155,7 @@ class VendorOrderCard extends StatelessWidget {
               semanticLabel: context
                   .tr('vendor.orders.callBuyer')
                   .replaceAll('{phone}', phone),
-              icon: Icons.call_outlined,
+              icon: FFIcons.phone,
               variant: FFButtonVariant.secondary,
               // 48px, also on web (the compact default is 40).
               visualDensity: VisualDensity.standard,
@@ -200,7 +201,7 @@ class VendorOrderCard extends StatelessWidget {
               child: FFButton(
                 key: Key('vendor-order-invoice-$_id'),
                 label: context.tr('vendor.documents.invoice'),
-                icon: Icons.receipt_long_outlined,
+                icon: FFIcons.receiptText,
                 variant: FFButtonVariant.ghost,
                 visualDensity: VisualDensity.standard,
                 onPressed: () => context.push(vendorOrderInvoiceRoute(_id)),

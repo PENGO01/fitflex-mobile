@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
@@ -273,7 +274,7 @@ class _OwnerRegistrationPageState extends State<OwnerRegistrationPage> {
         title: Text(context.tr('ownerReg.title')),
         leading: IconButton(
           tooltip: context.tr('a11y.back'),
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(FFIcons.arrowLeft),
           onPressed: () {
             if (_step > 0) {
               _back();
@@ -442,7 +443,7 @@ class _OwnerRegistrationPageState extends State<OwnerRegistrationPage> {
           label: context.tr('ownerReg.addGym'),
           onPressed: _addGym,
           variant: FFButtonVariant.secondary,
-          icon: Icons.add,
+          icon: FFIcons.plus,
         ),
         const SizedBox(height: 16),
         TermsAgreementField(key: _termsKey),
@@ -520,7 +521,7 @@ class _GymCardWidgetState extends State<_GymCardWidget> {
                 if (widget.canRemove)
                   IconButton(
                     tooltip: context.tr('common.close'),
-                    icon: const Icon(Icons.close, size: FFTokens.iconMd),
+                    icon: const Icon(FFIcons.x, size: FFTokens.iconMd),
                     onPressed: widget.onRemove,
                   ),
               ],
@@ -646,7 +647,7 @@ class _GymCardWidgetState extends State<_GymCardWidget> {
                                 shape: BoxShape.circle,
                               ),
                               child: const Icon(
-                                Icons.close,
+                                FFIcons.x,
                                 size: 14,
                                 color: Colors.white,
                               ),
@@ -663,7 +664,7 @@ class _GymCardWidgetState extends State<_GymCardWidget> {
               label: context.tr('ownerReg.pickImage'),
               onPressed: _photoRoom > 0 ? _pickImage : null,
               variant: FFButtonVariant.secondary,
-              icon: Icons.add_a_photo,
+              icon: FFIcons.camera,
             ),
           ],
         ),

@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -210,7 +211,7 @@ class MemberScanCameraError extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(
-                Icons.no_photography_outlined,
+                FFIcons.cameraOff,
                 size: 40,
                 color: theme.colorScheme.onSurfaceVariant,
               ),
@@ -225,7 +226,7 @@ class MemberScanCameraError extends StatelessWidget {
                 FFButton(
                   key: const Key('member-scan-retry'),
                   label: context.tr('common.retry'),
-                  icon: Icons.refresh,
+                  icon: FFIcons.refreshCw,
                   onPressed: onRetry,
                 ),
               ],

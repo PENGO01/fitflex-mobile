@@ -1,6 +1,7 @@
 // Filter Members bottom sheet — member type + status multi-pill selector.
 // Returns the chosen filters; the controller performs the reload.
 
+import '../../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../shared/design_tokens.dart';
@@ -63,7 +64,7 @@ class _FilterMembersSheetState extends State<_FilterMembersSheet> {
                 ),
                 IconButton(
                   tooltip: context.tr('common.close'),
-                  icon: const Icon(Icons.close),
+                  icon: const Icon(FFIcons.x),
                   onPressed: () => Navigator.pop(context),
                 ),
               ],

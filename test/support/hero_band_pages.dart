@@ -16,6 +16,7 @@ import 'package:fitflexmobile/shared/api_client.dart';
 import 'package:fitflexmobile/shared/auth_state.dart';
 import 'package:fitflexmobile/shared/components/components.dart';
 import 'package:fitflexmobile/shared/design_tokens.dart';
+import 'package:fitflexmobile/shared/ff_icons.dart';
 import 'package:fitflexmobile/shared/i18n.dart';
 import 'package:fitflexmobile/shared/models.dart';
 import 'package:fitflexmobile/shared/theme_notifier.dart';
@@ -354,11 +355,11 @@ Widget _chrome(BuildContext context, BandScreen screen) {
   final page = screen.build();
   NavigationBar nav() => NavigationBar(
     destinations: const [
-      NavigationDestination(icon: Icon(Icons.home_outlined), label: 'Home'),
-      NavigationDestination(icon: Icon(Icons.directions_run), label: 'A'),
-      NavigationDestination(icon: Icon(Icons.fitness_center), label: 'G'),
-      NavigationDestination(icon: Icon(Icons.storefront), label: 'S'),
-      NavigationDestination(icon: Icon(Icons.person), label: 'P'),
+      NavigationDestination(icon: Icon(FFIcons.house), label: 'Home'),
+      NavigationDestination(icon: Icon(FFIcons.personRunning), label: 'A'),
+      NavigationDestination(icon: Icon(FFIcons.dumbbell), label: 'G'),
+      NavigationDestination(icon: Icon(FFIcons.store), label: 'S'),
+      NavigationDestination(icon: Icon(FFIcons.user), label: 'P'),
     ],
   );
   switch (screen.chrome) {

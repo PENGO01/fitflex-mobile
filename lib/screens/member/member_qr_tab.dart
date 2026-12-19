@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -61,7 +62,7 @@ class MemberQrTab extends StatelessWidget {
               label: context.tr('checkin.scanInstead'),
               onPressed: () => _scanGym(context, data),
               variant: FFButtonVariant.secondary,
-              icon: Icons.qr_code_scanner,
+              icon: FFIcons.scanQrCode,
             ),
           ],
           const SizedBox(height: FFTokens.spacingLg),
@@ -204,7 +205,7 @@ class _QrLockedCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(FFTokens.radiusXl),
                 ),
                 child: Icon(
-                  Icons.qr_code_2,
+                  FFIcons.qrCode,
                   color: Theme.of(context).colorScheme.primary,
                   size: 24,
                 ),
@@ -236,7 +237,7 @@ class _QrLockedCard extends StatelessWidget {
                     ? context.tr('pass.state.payAgain')
                     : context.tr('member.subscribe'),
                 onPressed: () => context.go(AppRoutes.memberPasses),
-                icon: Icons.card_membership,
+                icon: FFIcons.idCardLanyard,
               ),
             ),
           ],

@@ -1,3 +1,4 @@
+import '../ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../design_tokens.dart';
@@ -29,7 +30,7 @@ class FFGymUnapprovedCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Icon(
-            Icons.pending_actions,
+            FFIcons.clipboardClock,
             size: 64,
             color: theme.colorScheme.primary,
           ),
@@ -68,7 +69,7 @@ class FFGymUnapprovedCard extends StatelessWidget {
                     width: 20,
                     child: CircularProgressIndicator(
                       strokeWidth: 2,
-                      color: theme.colorScheme.onPrimary,
+                      color: FFTokens.onVolt,
                     ),
                   )
                 : Text(context.tr('owner.refreshStatus')),

@@ -110,7 +110,7 @@ void main() {
     expect(find.byKey(const Key('login-identifier')), findsOneWidget);
     expect(find.byKey(const Key('login-continue')), findsOneWidget);
     expect(find.text('OR'), findsOneWidget);
-    expect(find.text('CONTINUE WITH GOOGLE'), findsOneWidget);
+    expect(find.text('Continue with Google'), findsOneWidget);
     expect(find.text('Don\'t have an account?'), findsOneWidget);
     expect(find.text('Create account'), findsOneWidget);
   });

@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -147,7 +148,7 @@ class _Row extends StatelessWidget {
                       ],
                     ),
                   ),
-                  Icon(Icons.chevron_right, color: muted),
+                  Icon(FFIcons.chevronRight, color: muted),
                 ],
               ),
             ),

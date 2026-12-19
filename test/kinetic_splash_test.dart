@@ -68,12 +68,13 @@ void main() {
     expect(splashTagline(FFLocale()..set(const Locale('sw'))), isNull);
   });
 
-  testWidgets('no tagline: only the name under the logo, no gap line', (
+  testWidgets('no tagline: the symbol stands alone, no word beside it', (
     tester,
   ) async {
     await tester.pumpWidget(_host(enabled: true, tagline: null));
     await tester.pump(const Duration(milliseconds: 1900));
-    expect(find.text('FitFlex Africa'), findsOneWidget);
+    expect(find.byType(KineticLogo), findsOneWidget);
+    expect(find.text('FitFlex Africa'), findsNothing);
     expect(find.textContaining('Pamoja'), findsNothing);
     expect(find.text('Fitness without limits'), findsNothing);
     expect(tester.takeException(), isNull);

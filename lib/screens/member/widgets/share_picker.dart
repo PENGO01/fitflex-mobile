@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../../app_scope.dart';
@@ -143,8 +144,8 @@ class _SharePickerState extends State<_SharePicker> {
               contentPadding: EdgeInsets.zero,
               leading: Icon(
                 private
-                    ? Icons.radio_button_checked
-                    : Icons.radio_button_unchecked,
+                    ? FFIcons.circleDot
+                    : FFIcons.circle,
                 color: theme.colorScheme.primary,
               ),
               onTap: () => setState(() {
@@ -233,7 +234,7 @@ class _SharePickerState extends State<_SharePicker> {
             Row(
               children: [
                 Icon(
-                  Icons.lock_outline,
+                  FFIcons.lock,
                   size: 14,
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
@@ -275,7 +276,7 @@ class ShareRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) => FFActionTile(
     key: const Key('share-row'),
-    icon: share == null ? Icons.lock_outline : Icons.people_outline,
+    icon: share == null ? FFIcons.lock : FFIcons.users,
     title: context.tr('audience.whoCanSee'),
     subtitle: shareLabel(context, share, groupNames: groupNames),
     onTap: () async {
@@ -375,7 +376,7 @@ Future<void> showActivityActions(BuildContext context, Activity a) =>
           children: [
             ListTile(
               key: const Key('activity-action-share'),
-              leading: const Icon(Icons.people_outline),
+              leading: const Icon(FFIcons.users),
               title: Text(context.tr('audience.whoCanSee')),
               subtitle: Text(
                 shareLabel(context, ShareWith.fromJson(a.shareWith)),
@@ -388,7 +389,7 @@ Future<void> showActivityActions(BuildContext context, Activity a) =>
             if (canDeleteActivity(a))
               ListTile(
                 key: const Key('activity-action-delete'),
-                leading: const Icon(Icons.delete_outline),
+                leading: const Icon(FFIcons.trash2),
                 title: Text(context.tr('logActivity.delete')),
                 onTap: () {
                   Navigator.pop(sheet);
@@ -457,8 +458,8 @@ class _SocialPrivacySectionState extends State<SocialPrivacySection> {
         FFActionTile(
           key: const Key('privacy-default-share'),
           icon: s.defaultShare == null
-              ? Icons.lock_outline
-              : Icons.people_outline,
+              ? FFIcons.lock
+              : FFIcons.users,
           title: t('audience.defaultTitle'),
           subtitle: shareLabel(context, s.defaultShare),
           onTap: () async {
@@ -475,7 +476,7 @@ class _SocialPrivacySectionState extends State<SocialPrivacySection> {
         ),
         FFActionTile(
           key: const Key('privacy-blocked'),
-          icon: Icons.block,
+          icon: FFIcons.ban,
           title: t('audience.blockedTitle'),
           subtitle: s.blocked.isEmpty
               ? t('audience.noneBlocked')

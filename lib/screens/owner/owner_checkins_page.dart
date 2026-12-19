@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../app_scope.dart';
@@ -95,7 +96,7 @@ class _OwnerCheckinsPageState extends State<OwnerCheckinsPage> {
               Expanded(
                 child: OutlinedButton.icon(
                   onPressed: _pickStatsRange,
-                  icon: const Icon(Icons.date_range, size: 18),
+                  icon: const Icon(FFIcons.calendarRange, size: 18),
                   label: Text(rangeLabel, overflow: TextOverflow.ellipsis),
                 ),
               ),
@@ -103,7 +104,7 @@ class _OwnerCheckinsPageState extends State<OwnerCheckinsPage> {
                 const SizedBox(width: 8),
                 IconButton(
                   tooltip: context.tr('owner.clearFilter'),
-                  icon: const Icon(Icons.clear),
+                  icon: const Icon(FFIcons.x),
                   onPressed: () => setState(() {
                     _statsFrom = null;
                     _statsTo = null;
@@ -176,7 +177,7 @@ class _OwnerCheckinsPageState extends State<OwnerCheckinsPage> {
                             .isNotEmpty &&
                         publicId.isNotEmpty;
                     return FFActionTile(
-                      icon: Icons.check_circle_outline,
+                      icon: FFIcons.circleCheck,
                       title: name,
                       subtitle: [
                         if (hasName) publicId,

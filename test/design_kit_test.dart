@@ -55,7 +55,7 @@ Future<void> _loadFonts() async {
 }
 
 Widget _app(ThemeData theme, Widget body) => FFLocaleScope(
-  locale: FFLocale()..set(const Locale('en')),
+  notifier: FFLocale()..set(const Locale('en')),
   child: MaterialApp(
     debugShowCheckedModeBanner: false,
     theme: theme,

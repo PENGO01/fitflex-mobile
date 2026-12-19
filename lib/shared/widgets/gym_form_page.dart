@@ -1,3 +1,4 @@
+import '../ff_icons.dart';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
@@ -552,7 +553,7 @@ class _GymFormPageState extends State<GymFormPage> {
         ),
         leading: IconButton(
           tooltip: context.tr('common.close'),
-          icon: const Icon(Icons.close),
+          icon: const Icon(FFIcons.x),
           onPressed: () => Navigator.of(context).pop(),
         ),
         actions: [
@@ -627,7 +628,7 @@ class _GymFormPageState extends State<GymFormPage> {
                     ),
                     trailing: IconButton(
                       tooltip: context.tr('ownerReg.editClass'),
-                      icon: const Icon(Icons.edit_outlined),
+                      icon: const Icon(FFIcons.pencil),
                       onPressed: () => _showClassEditor(index: entry.key),
                     ),
                   ),
@@ -637,7 +638,7 @@ class _GymFormPageState extends State<GymFormPage> {
                 label: context.tr('ownerReg.addClass'),
                 onPressed: _showClassEditor,
                 variant: FFButtonVariant.secondary,
-                icon: Icons.add,
+                icon: FFIcons.plus,
               ),
               const SizedBox(height: FFTokens.spacingMd),
               FFFieldLabel(context.tr('ownerReg.trainerPassLabel')),
@@ -719,14 +720,14 @@ class _GymFormPageState extends State<GymFormPage> {
                               height: 80,
                               fit: BoxFit.cover,
                               errorBuilder: (_, error, stackTrace) =>
-                                  const Icon(Icons.broken_image),
+                                  const Icon(FFIcons.imageOff),
                             )
                           : FFRemoteImage(
                               src: src,
                               width: 80,
                               height: 80,
                               fit: BoxFit.cover,
-                              fallback: const Icon(Icons.broken_image),
+                              fallback: const Icon(FFIcons.imageOff),
                             );
                       return Stack(
                         children: [
@@ -756,7 +757,7 @@ class _GymFormPageState extends State<GymFormPage> {
                                   shape: BoxShape.circle,
                                 ),
                                 child: const Icon(
-                                  Icons.close,
+                                  FFIcons.x,
                                   size: 14,
                                   color: Colors.white,
                                 ),
@@ -773,7 +774,7 @@ class _GymFormPageState extends State<GymFormPage> {
                 label: context.tr('ownerReg.pickImage'),
                 onPressed: _photoRoom > 0 ? _pickImage : null,
                 variant: FFButtonVariant.secondary,
-                icon: Icons.add_a_photo,
+                icon: FFIcons.camera,
               ),
               const SizedBox(height: 24),
             ],

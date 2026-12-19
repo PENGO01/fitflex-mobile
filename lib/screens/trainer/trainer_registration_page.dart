@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -192,7 +193,7 @@ class _TrainerRegistrationPageState extends State<TrainerRegistrationPage> {
         title: Text(context.tr('trainerReg.title')),
         leading: IconButton(
           tooltip: context.tr('a11y.back'),
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(FFIcons.arrowLeft),
           onPressed: () {
             if (_step > 0) {
               _back();

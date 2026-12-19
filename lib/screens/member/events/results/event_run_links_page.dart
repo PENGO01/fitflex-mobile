@@ -1,3 +1,4 @@
+import '../../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -188,7 +189,7 @@ class _EventRunLinksPageState extends State<EventRunLinksPage> {
         leading: IconButton(
           tooltip: context.tr('a11y.back'),
           onPressed: _back,
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(FFIcons.arrowLeft),
         ),
         title: Text(context.tr('events.run.section')),
       ),
@@ -306,7 +307,7 @@ class _EventRunLinksPageState extends State<EventRunLinksPage> {
           FFButton(
             key: const Key('runs-start'),
             label: context.tr('events.run.start'),
-            icon: Icons.play_arrow,
+            icon: FFIcons.play,
             fullWidth: true,
             onPressed: () => context.push(
               '${AppRoutes.memberRecordRun}'

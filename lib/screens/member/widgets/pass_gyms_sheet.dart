@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -105,7 +106,7 @@ class _PassGymsListState extends State<PassGymsList> {
         else ...[
           TextField(
             decoration: InputDecoration(
-              prefixIcon: const Icon(Icons.search),
+              prefixIcon: const Icon(FFIcons.search),
               hintText: context.tr('member.searchGyms'),
             ),
             onChanged: (v) => setState(() => _query = v),
@@ -154,7 +155,7 @@ class _PassGymsListState extends State<PassGymsList> {
                         label: context.tr('passGyms.new'),
                         tone: FFBadgeTone.success,
                       )
-                    : const Icon(Icons.chevron_right, size: 18),
+                    : const Icon(FFIcons.chevronRight, size: 18),
                 onTap: widget.onOpenGym == null
                     ? null
                     : () {

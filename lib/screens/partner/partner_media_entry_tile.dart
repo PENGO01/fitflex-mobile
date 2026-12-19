@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -87,7 +88,7 @@ class _PartnerMediaEntryTileState extends State<PartnerMediaEntryTile> {
         : context.tr('partnerMedia.entryHint');
     return FFActionTile(
       key: Key(key),
-      icon: Icons.add_photo_alternate_outlined,
+      icon: FFIcons.imagePlus,
       title: context.tr('partnerMedia.title'),
       subtitle: subtitle,
       onTap: () =>

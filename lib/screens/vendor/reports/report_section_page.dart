@@ -11,6 +11,7 @@
 // Online only: the answer lives in this page's memory and nowhere else.
 // Changing the period cancels what was asked before: only the latest
 // answer is shown (§11, stale request).
+import '../../../shared/ff_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -348,7 +349,7 @@ class _ReportSectionPageState extends State<ReportSectionPage> {
     if (_failure == ReportFailure.offline) {
       return FFErrorState(
         key: const Key('reports-offline'),
-        icon: Icons.wifi_off_outlined,
+        icon: FFIcons.wifiOff,
         message: t('error.network'),
         onRetry: _load,
       );
@@ -377,7 +378,7 @@ class _ReportSectionPageState extends State<ReportSectionPage> {
       final lang = reportLang(context);
       return FFEmptyState(
         key: const Key('reports-empty'),
-        icon: Icons.bar_chart_outlined,
+        icon: FFIcons.chartColumn,
         title: _section == ReportSection.stock
             ? t('vendor.reports.stock.empty')
             : _section == ReportSection.refunds
@@ -503,7 +504,7 @@ class _ReportSectionPageState extends State<ReportSectionPage> {
         FFTextField(
           key: const Key('reports-products-search'),
           label: t('vendor.reports.searchProducts'),
-          prefixIcon: const Icon(Icons.search),
+          prefixIcon: const Icon(FFIcons.search),
           textInputAction: TextInputAction.search,
           onChanged: (v) => setState(() => _search = v),
           // More rows on the server than loaded: ask it to search too.
@@ -577,7 +578,7 @@ class _ReportSectionPageState extends State<ReportSectionPage> {
               key: const Key('reports-section-export'),
               tooltip: t('vendor.reports.export'),
               onPressed: _export,
-              icon: const Icon(Icons.download_outlined),
+              icon: const Icon(FFIcons.download),
             ),
         ],
       ),

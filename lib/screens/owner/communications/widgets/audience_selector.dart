@@ -1,3 +1,4 @@
+import '../../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../shared/api_error_message.dart';
@@ -176,7 +177,7 @@ class AudienceCountBanner extends StatelessWidget {
     return FFCard(
       child: Row(
         children: [
-          Icon(Icons.groups_outlined, color: theme.colorScheme.primary),
+          Icon(FFIcons.usersRound, color: theme.colorScheme.primary),
           const SizedBox(width: FFTokens.spacingSm),
           Expanded(child: child),
           if (c.countLoading && count != null) FFSpinner(size: 16),

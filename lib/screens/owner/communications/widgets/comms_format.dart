@@ -1,3 +1,4 @@
+import '../../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -44,8 +45,8 @@ String channelLabel(BuildContext context, CommChannel c) =>
     context.tr('comms.channel.${c.wire}');
 
 IconData channelIcon(CommChannel c) => switch (c) {
-  CommChannel.inApp => Icons.inbox_outlined,
-  CommChannel.push => Icons.notifications_active_outlined,
-  CommChannel.whatsapp => Icons.chat_outlined,
-  CommChannel.sms => Icons.sms_outlined,
+  CommChannel.inApp => FFIcons.inbox,
+  CommChannel.push => FFIcons.bellRing,
+  CommChannel.whatsapp => FFIcons.messageSquareText,
+  CommChannel.sms => FFIcons.messageSquareMore,
 };

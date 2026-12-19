@@ -6,6 +6,7 @@
 // the server's), and a refund is never queued. A network failure at
 // Confirm keeps the dialog with Try again, which reuses the same clientRef
 // (a refund that did reach the server answers 200 with the same refund).
+import '../../../../shared/ff_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -357,7 +358,7 @@ class _RefundPageState extends State<RefundPage> {
             key: const Key('refund-close'),
             tooltip: t('vendor.refunds.close'),
             style: IconButton.styleFrom(minimumSize: const Size(48, 48)),
-            icon: const Icon(Icons.close),
+            icon: const Icon(FFIcons.x),
             onPressed: _close,
           ),
           title: Text(
@@ -395,7 +396,7 @@ class _RefundPageState extends State<RefundPage> {
       ),
       _Stop.offline => FFErrorState(
         key: const Key('refund-offline'),
-        icon: Icons.wifi_off_outlined,
+        icon: FFIcons.wifiOff,
         message: t('error.network'),
         onRetry: _load,
       ),
@@ -869,7 +870,7 @@ class _LineCard extends StatelessWidget {
                         tooltip: fillIn(t('vendor.refunds.decrease'), {
                           'name': name,
                         }),
-                        icon: const Icon(Icons.remove),
+                        icon: const Icon(FFIcons.minus),
                         onPressed: qty > 0 ? onDecrement : null,
                       ),
                     ),
@@ -911,7 +912,7 @@ class _LineCard extends StatelessWidget {
                         tooltip: fillIn(t('vendor.refunds.increase'), {
                           'name': name,
                         }),
-                        icon: const Icon(Icons.add),
+                        icon: const Icon(FFIcons.plus),
                         onPressed: qty < line.refundableQty
                             ? onIncrement
                             : null,

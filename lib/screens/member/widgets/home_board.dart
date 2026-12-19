@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -154,7 +155,7 @@ class HomeWeekCard extends StatelessWidget {
                         ),
                       ),
                       Icon(
-                        Icons.chevron_right,
+                        FFIcons.chevronRight,
                         size: 18,
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
@@ -204,12 +205,12 @@ class _DayDot extends StatelessWidget {
     final Color fill;
     final Color fg;
     if (today) {
-      // Forest in light, near-white in dark: never the same as a done day.
-      fill = cs.onSurface;
-      fg = cs.surface;
-    } else if (done) {
+      // Brand rule: today is lime, done is solid, the rest is still yours.
       fill = FFTokens.volt;
       fg = FFTokens.onVolt;
+    } else if (done) {
+      fill = cs.onSurface;
+      fg = cs.surface;
     } else {
       fill = Colors.transparent;
       fg = cs.onSurface;
@@ -233,7 +234,7 @@ class _DayDot extends StatelessWidget {
               alignment: Alignment.center,
               decoration: BoxDecoration(color: fill, shape: BoxShape.circle),
               child: done && !today
-                  ? Icon(Icons.check, size: 18, color: fg)
+                  ? Icon(FFIcons.check, size: 18, color: fg)
                   : Text(
                       '$number',
                       style: theme.textTheme.labelLarge?.copyWith(
@@ -301,7 +302,7 @@ class HomeStatsRow extends StatelessWidget {
               value: '$streak',
               unit: context.tr('home.stat.days'),
               dark: true,
-              icon: Icons.local_fire_department,
+              icon: FFIcons.flame,
               bars: activeWeeks,
             ),
           ),
@@ -347,7 +348,12 @@ class _StatTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final bg = dark ? FFTokens.ink : theme.colorScheme.surface;
+    // On the near-black page the tile steps up, or it would disappear.
+    final bg = !dark
+        ? theme.colorScheme.surface
+        : theme.brightness == Brightness.dark
+        ? FFTokens.darkRaised
+        : FFTokens.ink;
     final fg = dark ? Colors.white : theme.colorScheme.onSurface;
     final muted = dark
         ? const Color(0xFFD5DAD6) // 14:1 on black
@@ -460,7 +466,7 @@ class HomeNearestGym extends StatelessWidget {
       width: 64,
       height: 64,
       color: cs.surfaceContainerHighest,
-      child: Icon(Icons.fitness_center, color: cs.onSurfaceVariant),
+      child: Icon(FFIcons.dumbbell, color: cs.onSurfaceVariant),
     );
     return Material(
       key: const Key('home-nearest-gym'),
@@ -512,7 +518,7 @@ class HomeNearestGym extends StatelessWidget {
                   Row(
                     children: [
                       Icon(
-                        Icons.place_outlined,
+                        FFIcons.mapPin,
                         size: 14,
                         color: cs.onSurfaceVariant,
                       ),
@@ -536,8 +542,9 @@ class HomeNearestGym extends StatelessWidget {
           FilledButton(
             key: const Key('home-nearest-open'),
             style: FilledButton.styleFrom(
-              backgroundColor: FFTokens.volt,
-              foregroundColor: FFTokens.onVolt,
+              // Quiet on purpose: the pass is this screen's one lime thing.
+              backgroundColor: cs.surfaceContainerHighest,
+              foregroundColor: cs.onSurface,
               minimumSize: const Size(64, 40),
               padding: const EdgeInsets.symmetric(horizontal: 18),
             ),
@@ -584,7 +591,9 @@ class _MiniBars extends StatelessWidget {
                       ? empty
                       : i == values.length - 1
                       ? FFTokens.volt
-                      : FFTokens.volt.withValues(alpha: dark ? 0.45 : 0.55),
+                      : (dark
+                            ? Colors.white.withValues(alpha: 0.4)
+                            : FFTokens.ink),
                   borderRadius: BorderRadius.circular(3),
                 ),
               ),

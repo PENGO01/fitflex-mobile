@@ -3,6 +3,7 @@
 // into the success state (green check, check-in time, who checked them in).
 // Replaces the previous "check in directly, then show a sheet" behaviour.
 
+import '../../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../shared/components/components.dart';
@@ -147,7 +148,7 @@ class _CheckInMemberSheetState extends State<_CheckInMemberSheet> {
                   onPressed: _busy ? null : _confirm,
                   icon: _busy
                       ? FFSpinner(size: 16)
-                      : const Icon(Icons.qr_code, size: FFTokens.iconSm),
+                      : const Icon(FFIcons.qrCode, size: FFTokens.iconSm),
                   label: Text(context.tr('members.checkInConfirm')),
                 ),
               ),
@@ -196,7 +197,7 @@ class _Header extends StatelessWidget {
             shape: BoxShape.circle,
           ),
           child: Icon(
-            success ? Icons.check_circle : Icons.qr_code_scanner,
+            success ? FFIcons.circleCheck : FFIcons.scanQrCode,
             size: 40,
             color: theme.colorScheme.primary,
           ),

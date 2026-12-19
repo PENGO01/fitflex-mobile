@@ -1,6 +1,7 @@
 // Vendor tools · S1: one product's stock history — every change, why, by
 // whom, and the stock before and after (GET
 // /vendor/products/:id/stock-movements). Route: /vendor/products/:id/stock.
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -404,7 +405,7 @@ class _StockHistoryPageState extends State<StockHistoryPage> {
             Expanded(
               child: FFStatTile(
                 key: const Key('stock-opening'),
-                icon: Icons.first_page,
+                icon: FFIcons.chevronFirst,
                 value: formatStock(_opening ?? 0),
                 label: context.tr('vendor.stock.opening'),
               ),
@@ -413,7 +414,7 @@ class _StockHistoryPageState extends State<StockHistoryPage> {
             Expanded(
               child: FFStatTile(
                 key: const Key('stock-closing'),
-                icon: Icons.last_page,
+                icon: FFIcons.chevronLast,
                 value: formatStock(_closing ?? 0),
                 label: context.tr('vendor.stock.closing'),
               ),
@@ -424,7 +425,7 @@ class _StockHistoryPageState extends State<StockHistoryPage> {
         if (_rows.isEmpty)
           FFEmptyState(
             key: const Key('stock-history-empty'),
-            icon: Icons.history,
+            icon: FFIcons.history,
             title: context.tr('vendor.stock.historyEmpty'),
             action: FFButton(
               label: context.tr('vendor.stock.adjust'),
@@ -523,7 +524,7 @@ class _StockHistoryPageState extends State<StockHistoryPage> {
               key: const Key('stock-adjust'),
               visualDensity: VisualDensity.standard,
               label: context.tr('vendor.stock.adjust'),
-              icon: Icons.tune,
+              icon: FFIcons.slidersHorizontal,
               fullWidth: !wide,
               onPressed: _adjust,
             ),
@@ -652,7 +653,7 @@ class _StockHistoryPageState extends State<StockHistoryPage> {
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 2),
                 child: Icon(
-                  Icons.arrow_forward,
+                  FFIcons.arrowRight,
                   size: (small?.fontSize ?? 12) + 1,
                   color: small?.color,
                 ),

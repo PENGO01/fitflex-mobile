@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../../app_scope.dart';
@@ -191,7 +192,7 @@ class _TrainerSessionsSheetState extends State<TrainerSessionsSheet> {
                   onPressed: _pickDate,
                   variant: FFButtonVariant.ghost,
                   size: FFButtonSize.sm,
-                  icon: Icons.calendar_today_outlined,
+                  icon: FFIcons.calendar,
                 ),
               ],
             ),
@@ -228,8 +229,8 @@ class _TrainerSessionsSheetState extends State<TrainerSessionsSheet> {
                           : null,
                       leading: Icon(
                         s['source'] == 'booking'
-                            ? Icons.event_available
-                            : Icons.person_add_alt,
+                            ? FFIcons.calendarCheck
+                            : FFIcons.userPlus,
                         color: Theme.of(context).colorScheme.primary,
                       ),
                       // The badge drops under the name when the row is narrow.
@@ -268,7 +269,7 @@ class _TrainerSessionsSheetState extends State<TrainerSessionsSheet> {
                             IconButton(
                               key: Key('trainer-cancel-${s['id']}'),
                               tooltip: context.tr('trainer.cancelSession'),
-                              icon: const Icon(Icons.event_busy_outlined),
+                              icon: const Icon(FFIcons.calendarX),
                               onPressed: () => _cancelBooking(s),
                             ),
                         ],
@@ -292,7 +293,7 @@ class _TrainerSessionsSheetState extends State<TrainerSessionsSheet> {
                                     : () => _recordOutcome(s, noShow: false),
                                 variant: FFButtonVariant.secondary,
                                 size: FFButtonSize.sm,
-                                icon: Icons.check_circle_outline,
+                                icon: FFIcons.circleCheck,
                               ),
                             if (canNoShow)
                               FFButton(
@@ -303,7 +304,7 @@ class _TrainerSessionsSheetState extends State<TrainerSessionsSheet> {
                                     : () => _recordOutcome(s, noShow: true),
                                 variant: FFButtonVariant.ghost,
                                 size: FFButtonSize.sm,
-                                icon: Icons.person_off_outlined,
+                                icon: FFIcons.userX,
                               ),
                           ],
                         ),
@@ -321,7 +322,7 @@ class _TrainerSessionsSheetState extends State<TrainerSessionsSheet> {
                 label: context.tr('trainer.addSession'),
                 onPressed: _addManualSession,
                 variant: FFButtonVariant.secondary,
-                icon: Icons.add,
+                icon: FFIcons.plus,
               ),
             ),
           ],

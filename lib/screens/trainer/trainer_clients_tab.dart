@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../app_scope.dart';
@@ -194,7 +195,7 @@ class _TrainerClientsTabState extends State<TrainerClientsTab> {
               c.summary == null
                   ? FFActionTile(
                       key: Key('client-${c.id}'),
-                      icon: Icons.person_outline,
+                      icon: FFIcons.user,
                       title: c.member?.label ?? '',
                       subtitle:
                           '${context.tr('share.canSee')}: ${sharedSummary(context, c.permissions)}',
@@ -210,14 +211,14 @@ class _TrainerClientsTabState extends State<TrainerClientsTab> {
           FFSectionTitle(context.tr('challenge.manageTitle')),
           FFActionTile(
             key: const Key('trainer-challenges'),
-            icon: Icons.emoji_events_outlined,
+            icon: FFIcons.trophy,
             title: context.tr('challenge.manageTitle'),
             subtitle: context.tr('challenge.manageBody.trainer'),
             onTap: () => openChallengeManager(context, scope: 'trainer'),
           ),
           FFActionTile(
             key: const Key('trainer-groups'),
-            icon: Icons.groups_outlined,
+            icon: FFIcons.usersRound,
             title: context.tr('community.yourGroups'),
             subtitle: context.tr('community.ownerTile.trainer'),
             onTap: () => openGroupManager(context, scope: 'trainer'),
@@ -231,7 +232,7 @@ class _TrainerClientsTabState extends State<TrainerClientsTab> {
                 onPressed: () => _editPlan(),
                 variant: FFButtonVariant.ghost,
                 size: FFButtonSize.sm,
-                icon: Icons.add,
+                icon: FFIcons.plus,
               ),
             ],
           ),
@@ -244,7 +245,7 @@ class _TrainerClientsTabState extends State<TrainerClientsTab> {
             for (final p in _plans)
               FFActionTile(
                 key: Key('plan-${p.id}'),
-                icon: Icons.assignment_outlined,
+                icon: FFIcons.clipboardList,
                 title: p.name,
                 subtitle: [
                   context

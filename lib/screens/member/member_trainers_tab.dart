@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../app_scope.dart';
@@ -217,12 +218,12 @@ class _MemberTrainersTabState extends State<MemberTrainersTab> {
                         controller: _searchCtrl,
                         decoration: InputDecoration(
                           hintText: context.tr('member.searchTrainers'),
-                          prefixIcon: const Icon(Icons.search, size: 20),
+                          prefixIcon: const Icon(FFIcons.search, size: 20),
                           suffixIcon: _search.isEmpty
                               ? null
                               : IconButton(
                                   tooltip: context.tr('common.close'),
-                                  icon: const Icon(Icons.close, size: 18),
+                                  icon: const Icon(FFIcons.x, size: 18),
                                   onPressed: () {
                                     _searchCtrl.clear();
                                     setState(() => _search = '');

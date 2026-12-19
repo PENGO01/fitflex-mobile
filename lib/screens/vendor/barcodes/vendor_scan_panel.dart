@@ -12,6 +12,7 @@
 //   touched.
 // - Once the camera failed on this device, the panel opens on Type code with
 //   "Try the camera".
+import '../../../shared/ff_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -700,7 +701,7 @@ class VendorScanPanelState extends State<VendorScanPanel>
               tooltip: t(
                 torch ? 'vendor.scan.torchOff' : 'vendor.scan.torchOn',
               ),
-              icon: Icon(torch ? Icons.flash_off : Icons.flash_on),
+              icon: Icon(torch ? FFIcons.zapOff : FFIcons.zap),
               onPressed: () => _camera?.toggleTorch(),
             ),
           ),
@@ -708,7 +709,7 @@ class VendorScanPanelState extends State<VendorScanPanel>
           FFButton(
             key: const Key('scan-try-camera'),
             label: t('vendor.scan.tryCamera'),
-            icon: Icons.photo_camera_outlined,
+            icon: FFIcons.camera,
             variant: FFButtonVariant.ghost,
             visualDensity: VisualDensity.standard,
             onPressed: _tryCamera,
@@ -717,7 +718,7 @@ class VendorScanPanelState extends State<VendorScanPanel>
           FFButton(
             key: const Key('scan-type'),
             label: t('vendor.scan.type'),
-            icon: Icons.keyboard,
+            icon: FFIcons.keyboard,
             variant: FFButtonVariant.ghost,
             visualDensity: VisualDensity.standard,
             onPressed: _showTyping,
@@ -728,13 +729,13 @@ class VendorScanPanelState extends State<VendorScanPanel>
                   key: const Key('scan-pause'),
                   style: iconStyle,
                   tooltip: pauseLabel,
-                  icon: Icon(_userPaused ? Icons.play_arrow : Icons.pause),
+                  icon: Icon(_userPaused ? FFIcons.play : FFIcons.pause),
                   onPressed: _togglePause,
                 )
               : FFButton(
                   key: const Key('scan-pause'),
                   label: pauseLabel,
-                  icon: _userPaused ? Icons.play_arrow : Icons.pause,
+                  icon: _userPaused ? FFIcons.play : FFIcons.pause,
                   variant: FFButtonVariant.ghost,
                   visualDensity: VisualDensity.standard,
                   onPressed: _togglePause,
@@ -743,7 +744,7 @@ class VendorScanPanelState extends State<VendorScanPanel>
           key: const Key('scan-close'),
           style: iconStyle,
           tooltip: t('vendor.scan.close'),
-          icon: const Icon(Icons.close),
+          icon: const Icon(FFIcons.x),
           onPressed: () {
             unawaited(_camera?.stop());
             widget.onClose();
@@ -795,7 +796,7 @@ class VendorScanCameraError extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(
-                  Icons.no_photography_outlined,
+                  FFIcons.cameraOff,
                   size: 32,
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
@@ -816,14 +817,14 @@ class VendorScanCameraError extends StatelessWidget {
                       FFButton(
                         key: const Key('scan-retry'),
                         label: context.tr('common.retry'),
-                        icon: Icons.refresh,
+                        icon: FFIcons.refreshCw,
                         visualDensity: VisualDensity.standard,
                         onPressed: onRetry,
                       ),
                     FFButton(
                       key: const Key('scan-camera-type'),
                       label: context.tr('vendor.scan.type'),
-                      icon: Icons.keyboard,
+                      icon: FFIcons.keyboard,
                       variant: FFButtonVariant.secondary,
                       visualDensity: VisualDensity.standard,
                       onPressed: onType,

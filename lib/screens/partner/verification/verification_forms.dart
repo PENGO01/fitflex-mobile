@@ -2,6 +2,7 @@
 // details and file), and payout accounts. Each form saves to the API and
 // returns the refreshed overview to the verification centre.
 
+import '../../../shared/ff_icons.dart';
 import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
@@ -192,7 +193,7 @@ class _DateField extends StatelessWidget {
                     : ''),
             border: const OutlineInputBorder(),
             errorText: state.errorText,
-            suffixIcon: const Icon(Icons.calendar_today_outlined),
+            suffixIcon: const Icon(FFIcons.calendar),
           ),
           child: Text(state.value ?? ''),
         ),
@@ -977,7 +978,7 @@ class _DocumentPageState extends State<DocumentPage> {
                   if (hasFile)
                     _filePreview(current)
                   else
-                    const Icon(Icons.upload_file_outlined),
+                    const Icon(FFIcons.fileUp),
                   const SizedBox(width: FFTokens.spacingSm),
                   Expanded(
                     child: Text(
@@ -1009,7 +1010,7 @@ class _DocumentPageState extends State<DocumentPage> {
                         ? null
                         : () => _upload(DocumentSource.camera),
                     variant: FFButtonVariant.secondary,
-                    icon: Icons.photo_camera_outlined,
+                    icon: FFIcons.camera,
                   ),
                   FFButton(
                     key: const Key('kyc-doc-gallery'),
@@ -1018,7 +1019,7 @@ class _DocumentPageState extends State<DocumentPage> {
                         ? null
                         : () => _upload(DocumentSource.gallery),
                     variant: FFButtonVariant.secondary,
-                    icon: Icons.photo_library_outlined,
+                    icon: FFIcons.images,
                   ),
                   FFButton(
                     key: const Key('kyc-doc-pdf'),
@@ -1027,7 +1028,7 @@ class _DocumentPageState extends State<DocumentPage> {
                         ? null
                         : () => _upload(DocumentSource.file),
                     variant: FFButtonVariant.secondary,
-                    icon: Icons.picture_as_pdf_outlined,
+                    icon: FFIcons.fileText,
                   ),
                 ],
               ),
@@ -1063,13 +1064,13 @@ class _DocumentPageState extends State<DocumentPage> {
       Image.memory(
         bytes,
         fit: BoxFit.cover,
-        errorBuilder: (_, _, _) => icon(Icons.broken_image_outlined),
+        errorBuilder: (_, _, _) => icon(FFIcons.imageOff),
       ),
     );
 
     final fresh = _uploadedBytes;
     if (fresh != null) return picture(fresh);
-    if (!doc.isImage) return icon(Icons.picture_as_pdf_outlined);
+    if (!doc.isImage) return icon(FFIcons.fileText);
     final future = _previews.putIfAbsent(
       doc.id,
       () => widget.repository.documentFile(doc.id),
@@ -1077,7 +1078,7 @@ class _DocumentPageState extends State<DocumentPage> {
     return FutureBuilder<Uint8List>(
       future: future,
       builder: (context, snap) {
-        if (snap.hasError) return icon(Icons.image_outlined);
+        if (snap.hasError) return icon(FFIcons.image);
         if (!snap.hasData) {
           return frame(const Center(child: FFSpinner(size: 20)));
         }
@@ -1178,8 +1179,8 @@ class _PayoutAccountsPageState extends State<PayoutAccountsPage> {
                 children: [
                   Icon(
                     a.method == 'bank'
-                        ? Icons.account_balance_outlined
-                        : Icons.phone_android_outlined,
+                        ? FFIcons.landmark
+                        : FFIcons.smartphone,
                   ),
                   const SizedBox(width: FFTokens.spacingMd),
                   Expanded(
@@ -1217,7 +1218,7 @@ class _PayoutAccountsPageState extends State<PayoutAccountsPage> {
                     IconButton(
                       tooltip: context.tr('kyc.remove'),
                       onPressed: _busy ? null : () => _remove(a),
-                      icon: const Icon(Icons.delete_outline),
+                      icon: const Icon(FFIcons.trash2),
                     ),
                 ],
               ),
@@ -1230,7 +1231,7 @@ class _PayoutAccountsPageState extends State<PayoutAccountsPage> {
         key: const Key('kyc-account-add'),
         label: context.tr('kyc.accounts.add'),
         onPressed: _busy ? null : _add,
-        icon: Icons.add,
+        icon: FFIcons.plus,
       ),
     ),
   );

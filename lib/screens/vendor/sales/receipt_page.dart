@@ -1,6 +1,7 @@
 // Vendor tools · S3: the receipt after a sale (spec §4), for a recorded sale
 // or one still waiting on this device. Shared as plain text; not a TRA
 // fiscal receipt. Done and system back never return to the completed cart.
+import '../../../shared/ff_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -298,7 +299,7 @@ class _SaleReceiptPageState extends State<SaleReceiptPage> {
                       FFButton(
                         key: const Key('sales-receipt-new'),
                         label: context.tr('vendor.pos.newSale'),
-                        icon: Icons.add_shopping_cart,
+                        icon: FFIcons.shoppingCart,
                         fullWidth: true,
                         visualDensity: VisualDensity.standard,
                         onPressed: _newSale,
@@ -313,7 +314,7 @@ class _SaleReceiptPageState extends State<SaleReceiptPage> {
                             FFButton(
                               key: const Key('sales-receipt-share'),
                               label: context.tr('vendor.pos.share'),
-                              icon: Icons.share,
+                              icon: FFIcons.share2,
                               variant: FFButtonVariant.secondary,
                               visualDensity: VisualDensity.standard,
                               onPressed: () => _share(data, lang),

@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -70,7 +71,7 @@ class TrainerGoalsSection extends StatelessWidget {
               onPressed: () => _set(context),
               variant: FFButtonVariant.ghost,
               size: FFButtonSize.sm,
-              icon: Icons.flag_outlined,
+              icon: FFIcons.flag,
             ),
           ],
         ),
@@ -87,7 +88,7 @@ class TrainerGoalsSection extends StatelessWidget {
               padding: const EdgeInsets.only(bottom: FFTokens.spacingSm),
               child: Row(
                 children: [
-                  const Icon(Icons.lock_outline, size: 16),
+                  const Icon(FFIcons.lock, size: 16),
                   const SizedBox(width: FFTokens.spacingXs),
                   Expanded(
                     child: Text(
@@ -221,7 +222,7 @@ class _AssignedGoalCard extends StatelessWidget {
                 FFPill(label: context.tr('challenge.completed'), filled: true),
               PopupMenuButton<String>(
                 key: Key('trainer-goal-menu-${g.id}'),
-                icon: const Icon(Icons.more_vert, size: 20),
+                icon: const Icon(FFIcons.ellipsisVertical, size: 20),
                 onSelected: (v) => v == 'target'
                     ? _retarget(context)
                     : _update(context, {'status': 'archived'}),
@@ -595,7 +596,7 @@ class _AssignGoalSheetState extends State<AssignGoalSheet> {
                     onPressed: _pickRange,
                     variant: FFButtonVariant.ghost,
                     size: FFButtonSize.sm,
-                    icon: Icons.date_range,
+                    icon: FFIcons.calendarRange,
                   ),
               ],
               if (_error case final e?)

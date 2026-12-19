@@ -1,3 +1,4 @@
+import '../../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -76,7 +77,7 @@ class EventResultEntry extends StatelessWidget {
         if (showResult)
           FFActionTile(
             key: const Key('entry-result'),
-            icon: Icons.emoji_events_outlined,
+            icon: FFIcons.trophy,
             title: context.tr('events.result.title'),
             onTap: () =>
                 context.push(AppRoutes.memberEventResultPath(registrationId)),
@@ -86,7 +87,7 @@ class EventResultEntry extends StatelessWidget {
             FFButton(
               key: const Key('entry-start-run'),
               label: context.tr('events.run.start'),
-              icon: Icons.play_arrow,
+              icon: FFIcons.play,
               onPressed: () => context.push(
                 '${AppRoutes.memberRecordRun}'
                 '?registration=${Uri.encodeQueryComponent(registrationId)}',
@@ -105,7 +106,7 @@ class EventResultEntry extends StatelessWidget {
             key: const Key('entry-add-run'),
             label: context.tr('events.run.add'),
             variant: FFButtonVariant.secondary,
-            icon: Icons.add,
+            icon: FFIcons.plus,
             onPressed: () =>
                 context.push(AppRoutes.memberEventRunsPath(registrationId)),
           ),

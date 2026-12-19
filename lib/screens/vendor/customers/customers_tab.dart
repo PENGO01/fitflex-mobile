@@ -4,6 +4,7 @@
 // segment is the old enquiries list, built by the home page.
 //
 // Online only: nothing here is kept on the device (spec §8).
+import '../../../shared/ff_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -199,7 +200,7 @@ class CustomersListViewState extends State<CustomersListView> {
                 key: Key('customers-sort-$s'),
                 minTileHeight: 48,
                 title: Text(context.tr('vendor.customers.sort.$s')),
-                trailing: s == _sort ? const Icon(Icons.check) : null,
+                trailing: s == _sort ? const Icon(FFIcons.check) : null,
                 onTap: () => Navigator.of(context).pop(s),
               ),
             ),
@@ -230,7 +231,7 @@ class CustomersListViewState extends State<CustomersListView> {
               controller: _search,
               label: context.tr('vendor.customers.search'),
               hint: context.tr('vendor.customers.searchHint'),
-              prefixIcon: const Icon(Icons.search),
+              prefixIcon: const Icon(FFIcons.search),
               onChanged: _onSearch,
             ),
             const SizedBox(height: FFTokens.spacingSm),
@@ -294,7 +295,7 @@ class CustomersListViewState extends State<CustomersListView> {
       return [
         FFEmptyState(
           key: Key(_neverAny ? 'customers-empty-first' : 'customers-empty'),
-          icon: Icons.people_outline,
+          icon: FFIcons.users,
           title: _neverAny
               ? context.tr('vendor.customers.emptyFirst')
               : q.isNotEmpty
@@ -303,7 +304,7 @@ class CustomersListViewState extends State<CustomersListView> {
           action: _neverAny
               ? FFButton(
                   label: context.tr('vendor.customers.add'),
-                  icon: Icons.person_add_alt,
+                  icon: FFIcons.userPlus,
                   onPressed: () => context.push(newCustomerRoute),
                 )
               : null,
@@ -565,7 +566,7 @@ class OwedViewState extends State<OwedView> {
       children.add(
         FFEmptyState(
           key: const Key('owed-empty'),
-          icon: Icons.check_circle_outline,
+          icon: FFIcons.circleCheck,
           title: context.tr('vendor.owed.empty'),
         ),
       );
@@ -663,21 +664,21 @@ class OwedViewState extends State<OwedView> {
               final tiles = [
                 FFStatTile(
                   key: const Key('owed-total'),
-                  icon: Icons.account_balance_wallet_outlined,
+                  icon: FFIcons.wallet,
                   value: formatCurrency(intOf(t['owedTzs'])),
                   label: context.tr('vendor.owed.total'),
                   fitValue: true,
                 ),
                 FFStatTile(
                   key: const Key('owed-overdue'),
-                  icon: Icons.warning_amber_outlined,
+                  icon: FFIcons.triangleAlert,
                   value: formatCurrency(intOf(t['overdueTzs'])),
                   label: context.tr('vendor.owed.overdue'),
                   fitValue: true,
                 ),
                 FFStatTile(
                   key: const Key('owed-customers'),
-                  icon: Icons.people_outline,
+                  icon: FFIcons.users,
                   value: '${intOf(t['customerCount'])}',
                   label: context.tr('vendor.owed.customers'),
                 ),

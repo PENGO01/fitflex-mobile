@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../app_scope.dart';
@@ -331,7 +332,7 @@ class _TrainerTrainingPlanPageState extends State<TrainerTrainingPlanPage> {
                 OutlinedButton.icon(
                   key: const Key('trainer-plan-suggest'),
                   onPressed: _busy || _loadingSuggestion ? null : _suggest,
-                  icon: const Icon(Icons.auto_awesome_outlined, size: 18),
+                  icon: const Icon(FFIcons.sparkles, size: 18),
                   label: Text(context.tr('trainerPlan.suggest')),
                 ),
                 if (_usedClientPreferences != null)

@@ -2,6 +2,7 @@
 // account could not be loaded at start-up (H6), or the address matches no
 // page (D7).
 
+import '../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -50,7 +51,7 @@ class _StartupOfflinePageState extends State<StartupOfflinePage> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 FFErrorState(
-                  icon: Icons.cloud_off_outlined,
+                  icon: FFIcons.cloudOff,
                   title: context.tr('startup.offline.title'),
                   message: context.tr(
                     _failedAgain
@@ -62,7 +63,7 @@ class _StartupOfflinePageState extends State<StartupOfflinePage> {
                 FFButton(
                   key: const Key('startup-offline-retry'),
                   label: context.tr('common.retry'),
-                  icon: Icons.refresh,
+                  icon: FFIcons.refreshCw,
                   loading: _busy,
                   onPressed: _retry,
                 ),
@@ -101,7 +102,7 @@ class NotFoundPage extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 FFErrorState(
-                  icon: Icons.explore_off_outlined,
+                  icon: FFIcons.compass,
                   title: context.tr('notFound.title'),
                   message: context.tr('notFound.body'),
                 ),
@@ -109,7 +110,7 @@ class NotFoundPage extends StatelessWidget {
                 FFButton(
                   key: const Key('not-found-home'),
                   label: context.tr('notFound.home'),
-                  icon: Icons.home_outlined,
+                  icon: FFIcons.house,
                   onPressed: () => context.go(
                     auth.isSignedIn
                         ? routeForSignedInUser(auth)

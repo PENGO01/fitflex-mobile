@@ -15,6 +15,7 @@
 // Phone rule (§2.1): WhatsApp and SMS are addressed only to a WALK-IN
 // customer's phone (vendor-owned data); an app buyer's never.
 
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -508,7 +509,7 @@ class _DocumentShareSheetState extends State<DocumentShareSheet> {
     final rows = <Widget>[
       _row(
         key: 'doc-share-whatsapp',
-        icon: Icons.chat_outlined,
+        icon: FFIcons.messageSquareText,
         label: _t('vendor.documents.whatsapp'),
         semantics: _a11y('vendor.documents.a11y.whatsapp'),
         row: _Row.whatsapp,
@@ -516,7 +517,7 @@ class _DocumentShareSheetState extends State<DocumentShareSheet> {
       ),
       _row(
         key: 'doc-share-sms',
-        icon: Icons.sms_outlined,
+        icon: FFIcons.messageSquareMore,
         label: _t('vendor.documents.sms'),
         semantics: _a11y('vendor.documents.a11y.sms'),
         row: _Row.sms,
@@ -524,7 +525,7 @@ class _DocumentShareSheetState extends State<DocumentShareSheet> {
       ),
       _row(
         key: 'doc-share-copy',
-        icon: Icons.link,
+        icon: FFIcons.link,
         label: _t('vendor.documents.copyLink'),
         semantics: _a11y('vendor.documents.a11y.copy'),
         row: _Row.copy,
@@ -532,7 +533,7 @@ class _DocumentShareSheetState extends State<DocumentShareSheet> {
       ),
       _row(
         key: 'doc-share-pdf',
-        icon: Icons.picture_as_pdf_outlined,
+        icon: FFIcons.fileText,
         label: _t(
           web ? 'vendor.documents.openPdf' : 'vendor.documents.sendPdf',
         ),
@@ -550,7 +551,7 @@ class _DocumentShareSheetState extends State<DocumentShareSheet> {
       if (files != null)
         _row(
           key: 'doc-share-image',
-          icon: Icons.image_outlined,
+          icon: FFIcons.image,
           label: _t(
             web ? 'vendor.receipt.downloadImage' : 'vendor.receipt.asImage',
           ),
@@ -567,7 +568,7 @@ class _DocumentShareSheetState extends State<DocumentShareSheet> {
         ),
       _row(
         key: 'doc-share-text',
-        icon: Icons.notes,
+        icon: FFIcons.text,
         label: _t('vendor.documents.shareText'),
         semantics: _a11y('vendor.documents.a11y.text'),
         row: _Row.text,
@@ -576,7 +577,7 @@ class _DocumentShareSheetState extends State<DocumentShareSheet> {
       if (_more)
         _row(
           key: 'doc-share-pdf80',
-          icon: Icons.receipt_long_outlined,
+          icon: FFIcons.receiptText,
           label: _t('vendor.documents.pdfThermal'),
           semantics: _t('vendor.documents.pdfThermal'),
           row: _Row.pdf80,
@@ -585,7 +586,7 @@ class _DocumentShareSheetState extends State<DocumentShareSheet> {
       if (!widget.queued)
         _row(
           key: 'doc-share-links',
-          icon: Icons.manage_history,
+          icon: FFIcons.history,
           label: _activeCount == null
               ? _t('vendor.documents.linksTitle')
               : fillIn(_t('vendor.documents.linksCount'), {'n': _activeCount}),
@@ -620,7 +621,7 @@ class _DocumentShareSheetState extends State<DocumentShareSheet> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Icon(
-                Icons.info_outline,
+                FFIcons.info,
                 size: 18,
                 color: theme.colorScheme.onSurfaceVariant,
               ),
@@ -751,7 +752,7 @@ class _DocumentShareSheetState extends State<DocumentShareSheet> {
               child: FFButton(
                 key: const Key('doc-share-more'),
                 label: _t('vendor.documents.more'),
-                icon: Icons.expand_more,
+                icon: FFIcons.chevronDown,
                 variant: FFButtonVariant.ghost,
                 visualDensity: VisualDensity.standard,
                 onPressed: () => setState(() => _more = true),
@@ -968,7 +969,7 @@ class _DocumentLinksListState extends State<DocumentLinksList> {
           FFButton(
             key: const Key('doc-links-revoke-all'),
             label: context.tr('vendor.documents.revokeAll'),
-            icon: Icons.link_off,
+            icon: FFIcons.unlink,
             variant: FFButtonVariant.destructive,
             fullWidth: true,
             visualDensity: VisualDensity.standard,
@@ -1062,7 +1063,7 @@ class _LinkCard extends StatelessWidget {
                   context.tr('vendor.documents.a11y.revokeN'),
                   {'n': row.n},
                 ),
-                icon: Icons.link_off,
+                icon: FFIcons.unlink,
                 variant: FFButtonVariant.ghost,
                 visualDensity: VisualDensity.standard,
                 onPressed: busy ? null : onRevoke,

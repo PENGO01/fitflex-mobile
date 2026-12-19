@@ -1,3 +1,4 @@
+import '../../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../shared/activity/run_metrics.dart';
@@ -42,7 +43,7 @@ class EventRunCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Icon(Icons.directions_run, size: FFTokens.iconMd),
+              const Icon(FFIcons.personRunning, size: FFTokens.iconMd),
               const SizedBox(width: FFTokens.spacingSm),
               Expanded(
                 child: Text(

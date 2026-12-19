@@ -1,3 +1,4 @@
+import '../../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
@@ -142,7 +143,7 @@ class _MemberRewardWalletPageState extends State<MemberRewardWalletPage> {
         leading: IconButton(
           tooltip: context.tr('a11y.back'),
           onPressed: _back,
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(FFIcons.arrowLeft),
         ),
         title: Text(context.tr('events.rewards.title')),
       ),
@@ -202,7 +203,7 @@ class _MemberRewardWalletPageState extends State<MemberRewardWalletPage> {
                   FFEmptyState(
                     key: const Key('wallet-empty'),
                     title: context.tr('events.rewards.empty'),
-                    icon: Icons.card_giftcard,
+                    icon: FFIcons.gift,
                   ),
                 if (w.available.isNotEmpty) ...[
                   FFSectionTitle(context.tr('events.rewards.available')),
@@ -538,7 +539,7 @@ class _RedemptionCardState extends State<RedemptionCard> {
               FFButton(
                 key: const Key('certificate-share'),
                 label: context.tr('common.share'),
-                icon: Icons.ios_share,
+                icon: FFIcons.share,
                 variant: FFButtonVariant.secondary,
                 loading: _sharing,
                 onPressed: _share,
@@ -568,7 +569,7 @@ class _RedemptionCardState extends State<RedemptionCard> {
                 child: FFButton(
                   key: const Key('reward-code-copy'),
                   label: context.tr('events.rewards.code.copy'),
-                  icon: Icons.copy_outlined,
+                  icon: FFIcons.copy,
                   variant: FFButtonVariant.ghost,
                   onPressed: () async {
                     final snack = FFSnack.of(context);

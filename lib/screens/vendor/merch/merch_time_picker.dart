@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../../shared/components/components.dart';
@@ -85,7 +86,7 @@ class _SwahiliTimeDialogState extends State<_SwahiliTimeDialog> {
               key: Key('merch-sw-time-${t.hour}-${t.minute}'),
               selected: selected,
               title: Text(_label(t)),
-              trailing: selected ? const Icon(Icons.check) : null,
+              trailing: selected ? const Icon(FFIcons.check) : null,
               onTap: () => Navigator.of(context).pop(t),
             );
           },

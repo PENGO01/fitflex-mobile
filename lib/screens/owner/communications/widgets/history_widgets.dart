@@ -3,6 +3,7 @@
 // campaign recipient, a message in full (bottom sheet), and the Messages
 // card on the owner's member detail page.
 
+import '../../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
@@ -516,7 +517,7 @@ class _Row extends StatelessWidget {
             IconButton(
               tooltip: context.tr('comms.history.copy'),
               visualDensity: VisualDensity.compact,
-              icon: const Icon(Icons.copy, size: FFTokens.iconSm),
+              icon: const Icon(FFIcons.copy, size: FFTokens.iconSm),
               onPressed: () => Clipboard.setData(ClipboardData(text: value)),
             ),
         ],
@@ -587,7 +588,7 @@ class _MemberMessagesCardState extends State<MemberMessagesCard> {
             Row(
               children: [
                 Icon(
-                  Icons.forum_outlined,
+                  FFIcons.messagesSquare,
                   size: FFTokens.iconSm,
                   color: theme.colorScheme.onSurfaceVariant,
                 ),

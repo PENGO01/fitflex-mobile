@@ -2,6 +2,7 @@
 // renewals, and messages from their gym and FitFlex — plus one message's
 // page with its button. Used by members and gym owners alike.
 
+import '../ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -36,7 +37,7 @@ class InboxBellButton extends StatelessWidget {
         icon: Badge(
           isLabelVisible: inbox.unread > 0,
           label: Text(inbox.unread > 99 ? '99+' : '${inbox.unread}'),
-          child: const Icon(Icons.notifications_none),
+          child: const Icon(FFIcons.bell),
         ),
       ),
     );
@@ -178,7 +179,7 @@ class _InboxPageState extends State<InboxPage> {
               key: const Key('inbox-settings'),
               tooltip: context.tr('msgPrefs.title'),
               onPressed: () => context.push('/member/message-settings'),
-              icon: const Icon(Icons.tune),
+              icon: const Icon(FFIcons.slidersHorizontal),
             ),
         ],
       ),

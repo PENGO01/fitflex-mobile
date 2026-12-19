@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -146,31 +147,31 @@ class _OwnerTabDef {
 const _kOwnerTabs = [
   _OwnerTabDef(
     route: '/owner/home',
-    icon: Icons.home_outlined,
-    selectedIcon: Icons.home,
+    icon: FFIcons.house,
+    selectedIcon: FFIcons.house,
     labelKey: 'owner.home',
     titleKey: 'owner.dashboard',
   ),
   _OwnerTabDef(
     route: '/owner/gyms',
-    icon: Icons.fitness_center_outlined,
-    selectedIcon: Icons.fitness_center,
+    icon: FFIcons.dumbbell,
+    selectedIcon: FFIcons.dumbbell,
     labelKey: 'owner.manageGyms',
     titleKey: 'owner.manageGyms',
     scope: 'gyms',
   ),
   _OwnerTabDef(
     route: '/owner/members',
-    icon: Icons.people_outlined,
-    selectedIcon: Icons.people,
+    icon: FFIcons.users,
+    selectedIcon: FFIcons.users,
     labelKey: 'owner.members',
     titleKey: 'owner.members',
     scope: 'members',
   ),
   _OwnerTabDef(
     route: '/owner/shop',
-    icon: Icons.storefront_outlined,
-    selectedIcon: Icons.storefront,
+    icon: FFIcons.store,
+    selectedIcon: FFIcons.store,
     labelKey: 'owner.shop',
     titleKey: 'owner.shop',
   ),

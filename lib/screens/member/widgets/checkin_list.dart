@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../../shared/components/components.dart';
@@ -38,7 +39,7 @@ class CheckinList extends StatelessWidget {
           enabled: gymCustomPassesEnabled,
         );
         return FFActionTile(
-          icon: Icons.check_circle_outline,
+          icon: FFIcons.circleCheck,
           title: gymName,
           subtitle: pass == null ? when : '$when · $pass',
           onTap: () {},

@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 
@@ -329,7 +330,7 @@ class TrainerGymsTabState extends State<TrainerGymsTab> {
                         onPressed: _openPasses,
                         variant: FFButtonVariant.ghost,
                         size: FFButtonSize.sm,
-                        icon: Icons.confirmation_number_outlined,
+                        icon: FFIcons.ticket,
                       ),
                     ),
                   ),
@@ -338,12 +339,12 @@ class TrainerGymsTabState extends State<TrainerGymsTab> {
                     controller: _searchCtrl,
                     decoration: InputDecoration(
                       hintText: context.tr('member.searchGyms'),
-                      prefixIcon: const Icon(Icons.search, size: 20),
+                      prefixIcon: const Icon(FFIcons.search, size: 20),
                       suffixIcon: _search.isEmpty
                           ? null
                           : IconButton(
                               tooltip: context.tr('common.close'),
-                              icon: const Icon(Icons.close, size: 18),
+                              icon: const Icon(FFIcons.x, size: 18),
                               onPressed: () {
                                 _searchCtrl.clear();
                                 setState(() => _search = '');
@@ -370,7 +371,7 @@ class TrainerGymsTabState extends State<TrainerGymsTab> {
                             context.tr('member.otherFilters'),
                             _showFilters,
                             () => setState(() => _showFilters = !_showFilters),
-                            icon: Icons.tune,
+                            icon: FFIcons.slidersHorizontal,
                           );
                         }
                         final f = _filters[i];
@@ -685,7 +686,7 @@ class _TrainerGymDetailPageState extends State<TrainerGymDetailPage> {
                 children: [
                   _openingDirections
                       ? FFSpinner(size: 18)
-                      : Icon(Icons.map_outlined, size: 18, color: primary),
+                      : Icon(FFIcons.map, size: 18, color: primary),
                   const SizedBox(width: 6),
                   Text(
                     context.tr('gym.getDirections'),
@@ -892,7 +893,7 @@ class _TrainerGymSheetState extends State<TrainerGymSheet> {
               label: context.tr('trainer.apply'),
               onPressed: _busy ? null : _applyToJoin,
               variant: FFButtonVariant.secondary,
-              icon: Icons.handshake_outlined,
+              icon: FFIcons.handshake,
             ),
         ],
       ],
@@ -941,7 +942,7 @@ class _TrainerGymSheetState extends State<TrainerGymSheet> {
               onPressed: () => Navigator.of(context).push(
                 MaterialPageRoute<void>(builder: (_) => const TrainerQrPage()),
               ),
-              icon: Icons.qr_code_2,
+              icon: FFIcons.qrCode,
             )
           else
             FFButton(
@@ -984,8 +985,8 @@ class _TrainerGymSheetState extends State<TrainerGymSheet> {
                 children: [
                   Icon(
                     selected
-                        ? Icons.radio_button_checked
-                        : Icons.radio_button_off,
+                        ? FFIcons.circleDot
+                        : FFIcons.circle,
                     color: selected
                         ? Theme.of(context).colorScheme.primary
                         : null,

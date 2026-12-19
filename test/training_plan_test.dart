@@ -17,6 +17,7 @@ import 'package:fitflexmobile/shared/activity/workout_repository.dart';
 import 'package:fitflexmobile/shared/api_client.dart';
 import 'package:fitflexmobile/shared/auth_state.dart';
 import 'package:fitflexmobile/shared/design_tokens.dart';
+import 'package:fitflexmobile/shared/ff_icons.dart';
 import 'package:fitflexmobile/shared/i18n.dart';
 import 'package:fitflexmobile/shared/inbox/inbox_controller.dart';
 import 'package:fitflexmobile/shared/inbox/inbox_pages.dart';
@@ -454,7 +455,7 @@ void main() {
       expect(find.textContaining('7 exercises · 45 min'), findsNWidgets(6));
       expect(find.byKey(const Key('training-day-2026-10-12')), findsOneWidget);
       // Every session opens, however far ahead it is.
-      expect(find.byIcon(Icons.chevron_right), findsNWidgets(6));
+      expect(find.byIcon(FFIcons.chevronRight), findsNWidgets(6));
     });
 
     testWidgets('stopping the plan asks first', (tester) async {

@@ -22,10 +22,13 @@ class ActivityPeriodCard extends StatefulWidget {
 }
 
 class _Bucket {
-  _Bucket(this.label, this.minutes, this.active);
+  _Bucket(this.label, this.minutes, this.active, {this.now = false});
   final String label;
   final int minutes;
   final bool active;
+
+  /// Today, or this month in the year view: the one lime bar.
+  final bool now;
 }
 
 class _ActivityPeriodCardState extends State<ActivityPeriodCard> {
@@ -93,6 +96,7 @@ class _ActivityPeriodCardState extends State<ActivityPeriodCard> {
                 '$m',
                 inMonth.where(isActive).length,
                 inMonth.any(isActive),
+                now: m == today.month,
               );
             }(),
         ];
@@ -107,6 +111,7 @@ class _ActivityPeriodCardState extends State<ActivityPeriodCard> {
                 i == 1 || i % 7 == 0 ? '$i' : '',
                 s == null ? 0 : s.activeMinutes,
                 s != null && isActive(d),
+                now: d == today,
               );
             }(),
         ];
@@ -120,6 +125,7 @@ class _ActivityPeriodCardState extends State<ActivityPeriodCard> {
                 dayLetter(d.weekday),
                 s == null ? 0 : s.activeMinutes,
                 s != null && isActive(d),
+                now: d == today,
               );
             }(),
         ];
@@ -206,7 +212,11 @@ class _Tile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final bg = dark ? FFTokens.ink : theme.colorScheme.surface;
+    final bg = !dark
+        ? theme.colorScheme.surface
+        : theme.brightness == Brightness.dark
+        ? FFTokens.darkRaised
+        : FFTokens.ink;
     final number = dark ? FFTokens.volt : theme.colorScheme.onSurface;
     final muted = dark
         ? const Color(0xFFD5DAD6)
@@ -292,7 +302,11 @@ class _Bars extends StatelessWidget {
                         ? (chart * (b.minutes / peak)).clamp(14.0, chart)
                         : 6,
                     decoration: BoxDecoration(
-                      color: b.active ? FFTokens.volt : inactive,
+                      color: !b.active
+                          ? inactive
+                          : b.now
+                          ? FFTokens.volt
+                          : Theme.of(context).colorScheme.onSurface,
                       borderRadius: BorderRadius.circular(dense ? 3 : 8),
                     ),
                   ),

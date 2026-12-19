@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -22,7 +23,7 @@ class MembershipCard extends StatelessWidget {
         child: Row(
           children: [
             Icon(
-              Icons.card_membership_outlined,
+              FFIcons.idCardLanyard,
               color: Theme.of(context).colorScheme.outline,
             ),
             const SizedBox(width: 10),
@@ -97,7 +98,7 @@ class MembershipCard extends StatelessWidget {
               child: Row(
                 children: [
                   Icon(
-                    Icons.fitness_center,
+                    FFIcons.dumbbell,
                     size: 18,
                     color: Theme.of(context).colorScheme.primary,
                   ),
@@ -120,7 +121,7 @@ class MembershipCard extends StatelessWidget {
                     ),
                   ),
                   Icon(
-                    Icons.chevron_right,
+                    FFIcons.chevronRight,
                     size: 18,
                     color: Theme.of(context).colorScheme.outline,
                   ),

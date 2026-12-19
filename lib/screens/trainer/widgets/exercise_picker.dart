@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../../app_scope.dart';
@@ -125,7 +126,7 @@ class _ExercisePickerSheetState extends State<_ExercisePickerSheet> {
               TextField(
                 key: const Key('exercise-picker-search'),
                 decoration: InputDecoration(
-                  prefixIcon: const Icon(Icons.search),
+                  prefixIcon: const Icon(FFIcons.search),
                   hintText: context.tr('exercisePicker.search'),
                   isDense: true,
                   border: const OutlineInputBorder(),

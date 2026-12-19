@@ -3,6 +3,7 @@
 // hidden; a 200 shows it; a network error shows it too, so the page itself
 // can explain and offer a retry.
 
+import '../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -49,7 +50,7 @@ class _SecurityActivityTileState extends State<SecurityActivityTile> {
   Widget build(BuildContext context) {
     if (!_visible) return const SizedBox.shrink();
     return FFActionTile(
-      icon: Icons.shield_outlined,
+      icon: FFIcons.shield,
       title: context.tr('secAct.title'),
       subtitle: context.tr('secAct.tile.subtitle'),
       onTap: () => context.push(securityActivityRoute),

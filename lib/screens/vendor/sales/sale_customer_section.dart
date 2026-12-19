@@ -7,6 +7,7 @@
 // customer id (match, or POST /vendor/customers) BEFORE the sale is sent;
 // the sale body, the draft cart and the offline queue never hold them. With
 // no connection they are hidden and nothing typed is kept.
+import '../../../shared/ff_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -475,7 +476,7 @@ class SaleCustomerSection extends StatelessWidget {
                 constraints: const BoxConstraints(minHeight: 56),
                 child: Row(
                   children: [
-                    const Icon(Icons.person_outline),
+                    const Icon(FFIcons.user),
                     const SizedBox(width: FFTokens.spacingSm),
                     Expanded(
                       child: Column(
@@ -494,7 +495,7 @@ class SaleCustomerSection extends StatelessWidget {
                         ],
                       ),
                     ),
-                    Icon(c.expanded ? Icons.expand_less : Icons.expand_more),
+                    Icon(c.expanded ? FFIcons.chevronUp : FFIcons.chevronDown),
                   ],
                 ),
               ),
@@ -591,7 +592,7 @@ class SaleCustomerSection extends StatelessWidget {
               tooltip: fillIn(context.tr('vendor.pos.customer.remove'), {
                 'name': name,
               }),
-              icon: const Icon(Icons.close),
+              icon: const Icon(FFIcons.x),
               onPressed: saving ? null : c.remove,
             ),
           ],
@@ -684,7 +685,7 @@ class SaleCustomerSection extends StatelessWidget {
         child: FFButton(
           key: const Key('pos-cust-search'),
           label: context.tr('vendor.pos.cust.search'),
-          icon: Icons.search,
+          icon: FFIcons.search,
           variant: FFButtonVariant.ghost,
           visualDensity: VisualDensity.standard,
           onPressed: saving ? null : () => unawaited(c.search()),

@@ -1,3 +1,4 @@
+import '../ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../app_scope.dart';
@@ -92,7 +93,7 @@ class _ProfileFormPageState extends State<ProfileFormPage> {
         title: Text(widget.title),
         leading: IconButton(
           tooltip: context.tr('common.close'),
-          icon: const Icon(Icons.close),
+          icon: const Icon(FFIcons.x),
           onPressed: () => Navigator.of(context).pop(),
         ),
         actions: [
@@ -148,7 +149,7 @@ class _ProfileFormPageState extends State<ProfileFormPage> {
                     Navigator.of(context).pop(false);
                     widget.onSignOut!();
                   },
-                  icon: const Icon(Icons.logout),
+                  icon: const Icon(FFIcons.logOut),
                   label: Text(context.tr('home.signout')),
                 ),
             ],

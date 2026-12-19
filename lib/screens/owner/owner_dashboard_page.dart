@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import '../../shared/api_error_message.dart';
 
@@ -59,7 +60,7 @@ class _OwnerDashboardPageState extends State<OwnerDashboardPage> {
         actions: [
           IconButton(
             tooltip: context.tr('a11y.refresh'),
-            icon: const Icon(Icons.refresh),
+            icon: const Icon(FFIcons.refreshCw),
             onPressed: _loadDashboard,
           ),
         ],
@@ -191,7 +192,7 @@ class _OwnerDashboardPageState extends State<OwnerDashboardPage> {
                 child: _MetricCard(
                   label: context.tr('owner.todayVisits'),
                   value: (data['todayCount'] as num?)?.toInt() ?? 0,
-                  icon: Icons.today,
+                  icon: FFIcons.calendar1,
                   color: Theme.of(context).colorScheme.primary,
                 ),
               ),
@@ -200,7 +201,7 @@ class _OwnerDashboardPageState extends State<OwnerDashboardPage> {
                 child: _MetricCard(
                   label: context.tr('owner.monthVisits'),
                   value: (data['monthVisits'] as num?)?.toInt() ?? 0,
-                  icon: Icons.calendar_month,
+                  icon: FFIcons.calendarDays,
                   color: FFTokens.success600,
                 ),
               ),
@@ -213,7 +214,7 @@ class _OwnerDashboardPageState extends State<OwnerDashboardPage> {
                 child: _MetricCard(
                   label: context.tr('owner.periodVisits'),
                   value: (data['periodVisits'] as num?)?.toInt() ?? 0,
-                  icon: Icons.date_range,
+                  icon: FFIcons.calendarRange,
                   color: FFTokens.warning500,
                 ),
               ),
@@ -222,7 +223,7 @@ class _OwnerDashboardPageState extends State<OwnerDashboardPage> {
                 child: _MetricCard(
                   label: context.tr('owner.periodMembers'),
                   value: (data['periodMembers'] as num?)?.toInt() ?? 0,
-                  icon: Icons.people,
+                  icon: FFIcons.users,
                   color: Theme.of(context).colorScheme.primary,
                 ),
               ),
@@ -239,31 +240,31 @@ class _OwnerDashboardPageState extends State<OwnerDashboardPage> {
                 _OverallStat(
                   label: context.tr('owner.totalGyms'),
                   value: (overall['gymCount'] as num?)?.toInt() ?? 0,
-                  icon: Icons.business,
+                  icon: FFIcons.building2,
                 ),
                 const Divider(height: 1),
                 _OverallStat(
                   label: context.tr('owner.totalVisits'),
                   value: (overall['totalVisits'] as num?)?.toInt() ?? 0,
-                  icon: Icons.bar_chart,
+                  icon: FFIcons.chartColumn,
                 ),
                 const Divider(height: 1),
                 _OverallStat(
                   label: context.tr('owner.uniqueMembers'),
                   value: (overall['uniqueMembers'] as num?)?.toInt() ?? 0,
-                  icon: Icons.person,
+                  icon: FFIcons.user,
                 ),
                 const Divider(height: 1),
                 _OverallStat(
                   label: context.tr('owner.directVisits'),
                   value: (overall['directVisits'] as num?)?.toInt() ?? 0,
-                  icon: Icons.person_pin,
+                  icon: FFIcons.locate,
                 ),
                 const Divider(height: 1),
                 _OverallStat(
                   label: context.tr('owner.fitflexVisits'),
                   value: (overall['fitflexVisits'] as num?)?.toInt() ?? 0,
-                  icon: Icons.card_membership,
+                  icon: FFIcons.idCardLanyard,
                 ),
               ],
             ),
@@ -273,22 +274,22 @@ class _OwnerDashboardPageState extends State<OwnerDashboardPage> {
           // Owner tools
           FFSectionTitle(context.tr('owner.actions')),
           FFActionTile(
-            icon: Icons.qr_code_scanner,
+            icon: FFIcons.scanQrCode,
             title: context.tr('owner.scan'),
             onTap: () => Navigator.pushNamed(context, '/owner/scan'),
           ),
           FFActionTile(
-            icon: Icons.location_on_outlined,
+            icon: FFIcons.mapPin,
             title: context.tr('owner.editLocation'),
             onTap: () => _openEditGymLocation(),
           ),
           FFActionTile(
-            icon: Icons.trending_up,
+            icon: FFIcons.trendingUp,
             title: context.tr('owner.earnings'),
             onTap: () => Navigator.pushNamed(context, '/owner/earnings'),
           ),
           FFActionTile(
-            icon: Icons.account_balance_outlined,
+            icon: FFIcons.landmark,
             title: context.tr('owner.bankDetails'),
             onTap: () => _openBankDetails(),
           ),

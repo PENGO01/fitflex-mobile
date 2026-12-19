@@ -1,3 +1,4 @@
+import '../ff_icons.dart';
 import 'package:flutter/material.dart';
 import '../design_tokens.dart';
 import '../i18n.dart';
@@ -103,7 +104,7 @@ class FFSheet extends StatelessWidget {
                           minimumSize: const Size(48, 48),
                           visualDensity: VisualDensity.standard,
                         ),
-                        icon: const Icon(Icons.close),
+                        icon: const Icon(FFIcons.x),
                         tooltip: context.tr('common.close'),
                         onPressed: () => Navigator.of(context).maybePop(),
                       ),

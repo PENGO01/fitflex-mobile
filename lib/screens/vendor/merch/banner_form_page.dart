@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'dart:async';
 import 'dart:ui' as ui;
 
@@ -879,7 +880,7 @@ class _VendorBannerFormPageState extends State<VendorBannerFormPage> {
     } else {
       preview = Center(
         child: Icon(
-          Icons.image_outlined,
+          FFIcons.image,
           size: 40,
           color: theme.colorScheme.onSurfaceVariant,
         ),
@@ -921,7 +922,7 @@ class _VendorBannerFormPageState extends State<VendorBannerFormPage> {
                     ? 'merch.banner.changeImage'
                     : 'merch.banner.chooseImage',
               ),
-              icon: Icons.photo_library_outlined,
+              icon: FFIcons.images,
               variant: FFButtonVariant.secondary,
               visualDensity: VisualDensity.standard,
               maxLines: 2,
@@ -1220,7 +1221,7 @@ class _VendorBannerFormPageState extends State<VendorBannerFormPage> {
             child: FFButton(
               key: Key('merch-$key'),
               label: text,
-              icon: Icons.event_outlined,
+              icon: FFIcons.calendar,
               variant: FFButtonVariant.secondary,
               fullWidth: true,
               visualDensity: VisualDensity.standard,

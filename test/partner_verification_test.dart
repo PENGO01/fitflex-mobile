@@ -7,6 +7,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:fitflexmobile/shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -1702,7 +1703,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('kyc-doc-preview')), findsOneWidget);
-      expect(find.byIcon(Icons.image_outlined), findsOneWidget);
+      expect(find.byIcon(FFIcons.image), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 
@@ -1720,7 +1721,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.byIcon(Icons.picture_as_pdf_outlined), findsWidgets);
+      expect(find.byIcon(FFIcons.fileText), findsWidgets);
       expect(find.text('licence.pdf'), findsOneWidget);
       expect(repo.fileLoads, isEmpty);
     });

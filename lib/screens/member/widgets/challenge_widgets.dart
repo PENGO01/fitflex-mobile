@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -175,7 +176,7 @@ class ChallengeCard extends StatelessWidget {
           Row(
             children: [
               Icon(
-                Icons.schedule,
+                FFIcons.clock,
                 size: FFTokens.iconSm,
                 color: theme.colorScheme.onSurfaceVariant,
               ),

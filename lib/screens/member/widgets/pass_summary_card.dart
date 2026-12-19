@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -43,7 +44,7 @@ class PassSummaryCard extends StatelessWidget {
     if (data.me == null && data.offline) {
       return FFErrorState(
         key: const Key('pass-summary-error'),
-        icon: Icons.cloud_off_outlined,
+        icon: FFIcons.cloudOff,
         title: context.tr('home.passError.title'),
         retryLabel: context.tr('home.retry'),
         onRetry: () => _retry(context),
@@ -253,7 +254,7 @@ class PassSummaryCard extends StatelessWidget {
                 _ when state.canShowQr => context.tr('member.showQr'),
                 _ => context.tr('pass.state.choose'),
               },
-              icon: state.canShowQr ? Icons.qr_code_2 : null,
+              icon: state.canShowQr ? FFIcons.qrCode : null,
               onPressed: () => _go(
                 context,
                 state.canShowQr
@@ -315,7 +316,8 @@ class PassSummaryCard extends StatelessWidget {
                   child: Image.asset(
                     'assets/brand/africa-dots.png',
                     key: const Key('pass-africa-motif'),
-                    width: 150,
+                    // Stays above the row of cuts; they never overlap.
+                    width: 104,
                   ),
                 ),
               ),
@@ -337,7 +339,7 @@ class PassSummaryCard extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       const Icon(
-                        Icons.event_available,
+                        FFIcons.calendarCheck,
                         size: 14,
                         color: Colors.white,
                       ),
@@ -427,7 +429,7 @@ class PassSummaryCard extends StatelessWidget {
                           label: left == null ? ofLeft : '$left $ofLeft',
                           child: ExcludeSemantics(
                             child: left == null
-                                ? const Icon(Icons.all_inclusive, size: 44)
+                                ? const Icon(FFIcons.infinity, size: 44)
                                 : Text('$left', style: numStyle),
                           ),
                         ),
@@ -457,13 +459,13 @@ class PassSummaryCard extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(horizontal: 12),
                       ),
                       onPressed: () => _go(context, AppRoutes.memberQr),
-                      icon: const Icon(Icons.qr_code_2, size: 18),
+                      icon: const Icon(FFIcons.qrCode, size: 18),
                       label: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Text(context.tr('member.checkInNav')),
                           const SizedBox(width: 4),
-                          const Icon(Icons.arrow_forward, size: 16),
+                          const Icon(FFIcons.arrowRight, size: 16),
                         ],
                       ),
                     );
@@ -559,7 +561,7 @@ class PassSummaryCard extends StatelessWidget {
             leftLabel: context.tr('pass.state.left'),
           )
         else
-          Icon(Icons.all_inclusive, size: 40, color: ringColor),
+          Icon(FFIcons.infinity, size: 40, color: ringColor),
         const SizedBox(width: FFTokens.spacingMd),
         Expanded(
           child: Column(

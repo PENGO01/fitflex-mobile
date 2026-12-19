@@ -3,6 +3,7 @@ import 'package:fitflexmobile/screens/member/member_gyms_tab.dart';
 import 'package:fitflexmobile/screens/member/member_home_tab.dart';
 import 'package:fitflexmobile/screens/member/widgets/gym_card.dart';
 import 'package:fitflexmobile/screens/member/widgets/trainer_card.dart';
+import 'package:fitflexmobile/shared/ff_icons.dart';
 import 'package:fitflexmobile/shared/i18n.dart';
 import 'package:fitflexmobile/shared/models.dart';
 import 'package:flutter/material.dart';
@@ -136,7 +137,7 @@ void main() {
     expect(find.text('Standard'), findsOneWidget);
 
     expect(find.byType(GymVerifiedIcon), findsOneWidget);
-    expect(find.byIcon(Icons.verified), findsOneWidget);
+    expect(find.byIcon(FFIcons.badgeCheck), findsOneWidget);
   });
 
   testWidgets('verified gym grid card fits the Pixel 7 grid constraints', (
@@ -203,7 +204,7 @@ void main() {
     );
 
     expect(tester.takeException(), isNull);
-    expect(find.byIcon(Icons.verified), findsOneWidget);
+    expect(find.byIcon(FFIcons.badgeCheck), findsOneWidget);
     expect(find.text('TSh 50,000'), findsOneWidget);
   });
 

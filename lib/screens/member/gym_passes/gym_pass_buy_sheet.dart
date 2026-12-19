@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../../app_scope.dart';
@@ -272,7 +273,7 @@ class _GymPassBuySheetState extends State<GymPassBuySheet> {
                       key: const Key('gym-pass-close'),
                       tooltip: context.tr('gymPass.closeSheet'),
                       onPressed: _busy ? null : () => Navigator.pop(context),
-                      icon: const Icon(Icons.close),
+                      icon: const Icon(FFIcons.x),
                     ),
                   ],
                 ),
@@ -377,7 +378,7 @@ class _GymPassBuySheetState extends State<GymPassBuySheet> {
                                   : () => setState(() {
                                       _others.removeAt(i).dispose();
                                     }),
-                              icon: const Icon(Icons.close),
+                              icon: const Icon(FFIcons.x),
                             ),
                         ],
                       ),

@@ -4,6 +4,7 @@
 //
 // A-02: an app customer shows a name only — never phone, email or address,
 // even while one of their orders is inside its contact window.
+import '../../../shared/ff_icons.dart';
 import '../../../shared/network/browser_online.dart';
 import 'dart:async';
 
@@ -569,7 +570,7 @@ class _CustomerProfilePageState extends State<CustomerProfilePage> {
               semanticLabel: fillIn(context.tr('vendor.customers.call'), {
                 'name': _name,
               }),
-              icon: Icons.call_outlined,
+              icon: FFIcons.phone,
               variant: FFButtonVariant.secondary,
               visualDensity: VisualDensity.standard,
               onPressed: () => _call(phone),
@@ -677,7 +678,7 @@ class _CustomerProfilePageState extends State<CustomerProfilePage> {
           FFButton(
             key: const Key('customer-record-payment'),
             label: context.tr('vendor.pay.record'),
-            icon: Icons.payments_outlined,
+            icon: FFIcons.banknote,
             fullWidth: true,
             visualDensity: VisualDensity.standard,
             onPressed: c['archived'] != true && !_offline
@@ -704,7 +705,7 @@ class _CustomerProfilePageState extends State<CustomerProfilePage> {
     final last = t['lastPurchaseAt'] ?? c['lastPurchaseAt'];
     final tiles = [
       FFStatTile(
-        icon: Icons.point_of_sale_outlined,
+        icon: FFIcons.calculator,
         value: formatCurrency(intOf(t['shopSalesTzs'])),
         label:
             '${context.tr('vendor.customers.shopSales')} (${intOf(t['shopSalesCount'])})',
@@ -712,7 +713,7 @@ class _CustomerProfilePageState extends State<CustomerProfilePage> {
       ),
       if (c['source'] == 'marketplace')
         FFStatTile(
-          icon: Icons.shopping_bag_outlined,
+          icon: FFIcons.shoppingBag,
           value: formatCurrency(intOf(t['appOrdersTzs'])),
           label:
               '${context.tr('vendor.customers.appOrders')} (${intOf(t['appOrdersCount'])})',
@@ -720,7 +721,7 @@ class _CustomerProfilePageState extends State<CustomerProfilePage> {
         ),
       if (last != null)
         FFStatTile(
-          icon: Icons.event_outlined,
+          icon: FFIcons.calendar,
           value: formatDate(last, locale: lang),
           label: context.tr('vendor.customers.lastBoughtLabel'),
           fitValue: true,

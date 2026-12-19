@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -333,7 +334,7 @@ class _TrainerHomePageState extends State<TrainerHomePage> {
               key: const Key('trainer-appbar-qr'),
               tooltip: context.tr('checkin.showQr'),
               onPressed: _showMyQr,
-              icon: const Icon(Icons.qr_code_2),
+              icon: const Icon(FFIcons.qrCode),
             ),
             const InboxBellButton(),
             const SizedBox(width: 8),
@@ -365,32 +366,32 @@ class _TrainerHomePageState extends State<TrainerHomePage> {
           destinations: [
             NavigationDestination(
               key: const Key('trainer-nav-home'),
-              icon: const Icon(Icons.home_outlined),
-              selectedIcon: const Icon(Icons.home),
+              icon: const Icon(FFIcons.house),
+              selectedIcon: const Icon(FFIcons.house),
               label: context.tr('member.home'),
             ),
             NavigationDestination(
               key: const Key('trainer-nav-clients'),
-              icon: const Icon(Icons.groups_outlined),
-              selectedIcon: const Icon(Icons.groups),
+              icon: const Icon(FFIcons.usersRound),
+              selectedIcon: const Icon(FFIcons.usersRound),
               label: context.tr('clients.title'),
             ),
             NavigationDestination(
               key: const Key('trainer-nav-shop'),
-              icon: const Icon(Icons.storefront_outlined),
-              selectedIcon: const Icon(Icons.storefront),
+              icon: const Icon(FFIcons.store),
+              selectedIcon: const Icon(FFIcons.store),
               label: context.tr('member.shop'),
             ),
             NavigationDestination(
               key: const Key('trainer-nav-gyms'),
-              icon: const Icon(Icons.fitness_center_outlined),
-              selectedIcon: const Icon(Icons.fitness_center),
+              icon: const Icon(FFIcons.dumbbell),
+              selectedIcon: const Icon(FFIcons.dumbbell),
               label: context.tr('trainer.gyms'),
             ),
             NavigationDestination(
               key: const Key('trainer-nav-profile'),
-              icon: const Icon(Icons.person_outline),
-              selectedIcon: const Icon(Icons.person),
+              icon: const Icon(FFIcons.user),
+              selectedIcon: const Icon(FFIcons.user),
               label: context.tr('trainer.profile'),
             ),
           ],
@@ -459,13 +460,13 @@ class _TrainerHomePageState extends State<TrainerHomePage> {
                 FFButton(
                   key: const Key('trainer-checkin-scan'),
                   label: context.tr('checkin.scan'),
-                  icon: Icons.qr_code_scanner,
+                  icon: FFIcons.scanQrCode,
                   onPressed: _scanGymQr,
                 ),
                 FFButton(
                   key: const Key('trainer-checkin-qr'),
                   label: context.tr('checkin.showQr'),
-                  icon: Icons.qr_code_2,
+                  icon: FFIcons.qrCode,
                   variant: FFButtonVariant.onPhoto,
                   onPressed: _showMyQr,
                 ),
@@ -482,7 +483,7 @@ class _TrainerHomePageState extends State<TrainerHomePage> {
         if (!photoHeroUi)
           FFTodayCard(
             key: const Key('trainer-checkin-card'),
-            chipIcon: Icons.door_front_door_outlined,
+            chipIcon: FFIcons.doorOpen,
             chipLabel: formatDayMonth(
               DateTime.now(),
               locale: FFLocaleScope.of(context).locale.languageCode,
@@ -495,7 +496,7 @@ class _TrainerHomePageState extends State<TrainerHomePage> {
                   child: FilledButton.icon(
                     key: const Key('trainer-checkin-qr'),
                     onPressed: _showMyQr,
-                    icon: const Icon(Icons.qr_code_2, size: 18),
+                    icon: const Icon(FFIcons.qrCode, size: 18),
                     label: FittedBox(
                       fit: BoxFit.scaleDown,
                       child: Text(context.tr('checkin.showQr')),
@@ -507,7 +508,7 @@ class _TrainerHomePageState extends State<TrainerHomePage> {
                   child: OutlinedButton.icon(
                     key: const Key('trainer-checkin-scan'),
                     onPressed: _scanGymQr,
-                    icon: const Icon(Icons.qr_code_scanner, size: 18),
+                    icon: const Icon(FFIcons.scanQrCode, size: 18),
                     label: FittedBox(
                       fit: BoxFit.scaleDown,
                       child: Text(context.tr('checkin.scan')),
@@ -571,7 +572,7 @@ class _TrainerHomePageState extends State<TrainerHomePage> {
                   onPressed: _editProfessionalProfile,
                   variant: FFButtonVariant.ghost,
                   size: FFButtonSize.sm,
-                  icon: Icons.add_link,
+                  icon: FFIcons.link2,
                 ),
             ],
           ),
@@ -585,19 +586,19 @@ class _TrainerHomePageState extends State<TrainerHomePage> {
         _section(context.tr('trainer.sessions')),
         FFActionTile(
           key: const Key('trainer-tile-sessions'),
-          icon: Icons.event_available,
+          icon: FFIcons.calendarCheck,
           title: context.tr('trainer.todaySessions'),
           onTap: () => showTrainerSessionsSheet(context),
         ),
         FFActionTile(
           key: const Key('trainer-tile-earnings'),
-          icon: Icons.payments_outlined,
+          icon: FFIcons.banknote,
           title: context.tr('trainer.earnings'),
           onTap: () => showTrainerEarningsSheet(context),
         ),
         FFActionTile(
           key: const Key('trainer-tile-payouts'),
-          icon: Icons.account_balance_wallet_outlined,
+          icon: FFIcons.wallet,
           title: context.tr('payouts.title'),
           subtitle: context.tr('payouts.tile'),
           onTap: () => Navigator.of(context).push(
@@ -606,7 +607,7 @@ class _TrainerHomePageState extends State<TrainerHomePage> {
         ),
         FFActionTile(
           key: const Key('trainer-engagement-inbox'),
-          icon: Icons.mark_email_unread_outlined,
+          icon: FFIcons.mailWarning,
           title: context.tr('trainer.enquiries'),
           subtitle: _unreadEnquiries > 0
               ? context
@@ -623,7 +624,7 @@ class _TrainerHomePageState extends State<TrainerHomePage> {
         ),
         FFActionTile(
           key: const Key('trainer-tile-schedule'),
-          icon: Icons.calendar_month_outlined,
+          icon: FFIcons.calendarDays,
           title: context.tr('cal.mySchedule'),
           subtitle: context.tr('trainer.scheduleTileHint'),
           onTap: () => Navigator.of(context).push(
@@ -658,7 +659,7 @@ class _TrainerHomePageState extends State<TrainerHomePage> {
     ),
     FFActionTile(
       key: const Key('trainer-tile-professional'),
-      icon: Icons.edit_outlined,
+      icon: FFIcons.pencil,
       title: context.tr('trainer.editProfile'),
       subtitle: context.tr('trainer.editProfessionalHint'),
       onTap: _editProfessionalProfile,
@@ -676,7 +677,7 @@ class _TrainerHomePageState extends State<TrainerHomePage> {
       ),
     FFActionTile(
       key: const Key('trainer-reviews'),
-      icon: Icons.star_outline,
+      icon: FFIcons.star,
       title: context.tr('reviews.myReviews'),
       subtitle: context.tr('reviews.myReviewsHint'),
       onTap: () => Navigator.of(context).push(
@@ -685,14 +686,14 @@ class _TrainerHomePageState extends State<TrainerHomePage> {
     ),
     FFActionTile(
       key: const Key('trainer-verification'),
-      icon: Icons.verified_user_outlined,
+      icon: FFIcons.shieldCheck,
       title: context.tr('kyc.entry.title'),
       subtitle: context.tr('kyc.entry.subtitle'),
       onTap: () => context.push('/verification'),
     ),
     FFActionTile(
       key: const Key('trainer-message-settings'),
-      icon: Icons.notifications_outlined,
+      icon: FFIcons.bell,
       title: context.tr('msgPrefs.title'),
       onTap: () => Navigator.of(context).push(
         MaterialPageRoute<void>(
@@ -702,7 +703,7 @@ class _TrainerHomePageState extends State<TrainerHomePage> {
     ),
     FFActionTile(
       key: const Key('trainer-help'),
-      icon: Icons.help_outline,
+      icon: FFIcons.circleQuestionMark,
       title: context.tr('member.help'),
       onTap: _openWhatsAppSupport,
     ),
@@ -718,7 +719,7 @@ class _TrainerHomePageState extends State<TrainerHomePage> {
       label: context.tr('home.signout'),
       onPressed: _signOut,
       variant: FFButtonVariant.secondary,
-      icon: Icons.logout,
+      icon: FFIcons.logOut,
     ),
     const SizedBox(height: FFTokens.spacingXs),
     const DeleteAccountButton(),

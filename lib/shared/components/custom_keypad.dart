@@ -1,3 +1,4 @@
+import '../ff_icons.dart';
 import 'package:flutter/material.dart';
 import '../design_tokens.dart';
 import '../i18n.dart';
@@ -114,7 +115,7 @@ class CustomKeypad extends StatelessWidget {
               _buildKey(
                 context,
                 Icon(
-                  Icons.backspace_outlined,
+                  FFIcons.delete,
                   color: Theme.of(context).colorScheme.onSurface,
                   size: FFTokens.iconLg,
                 ),

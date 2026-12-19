@@ -5,6 +5,7 @@
 // Contract: fitflex-functions docs/shop-flash-sales-api.md (feat/shop-
 // flash-sales, flag SHOP_FLASH_SALES). Every time here is the server's
 // ([ShopClock]), never the device's.
+import '../../ff_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -582,13 +583,13 @@ class _ShopPriceChangedBodyState extends State<ShopPriceChangedBody> {
                   height: 48,
                   color: Colors.white,
                   child: image == null
-                      ? const Icon(Icons.shopping_bag_outlined)
+                      ? const Icon(FFIcons.shoppingBag)
                       : FFRemoteImage(
                           src: image,
                           width: 48,
                           height: 48,
                           fit: BoxFit.contain,
-                          fallback: const Icon(Icons.shopping_bag_outlined),
+                          fallback: const Icon(FFIcons.shoppingBag),
                         ),
                 ),
               ),

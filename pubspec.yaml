@@ -160,6 +160,10 @@ flutter:
   # Mono (uppercase data labels). Bundled so they work offline. SIL OFL,
   # licences in assets/fonts/.
   fonts:
+    # Icons (Lucide, ISC licence in assets/fonts/ISC-Lucide.txt).
+    - family: Lucide
+      fonts:
+        - asset: assets/fonts/Lucide.ttf
     # FitFlex DS v1.0 typeface (SIL OFL 1.1, assets/fonts/OFL-PlusJakartaSans.txt).
     - family: Plus Jakarta Sans
       fonts:

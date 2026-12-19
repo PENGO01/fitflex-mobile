@@ -3,6 +3,7 @@
 // deliveries; and the full list with filters ("See all"). No new tab: the
 // Products tab gains a Products | Purchases switch; staff with only
 // `purchases` see this view alone.
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -186,7 +187,7 @@ class PurchasesHubViewState extends State<PurchasesHubView> {
       FFButton(
         key: const Key('purchases-receive'),
         label: t('vendor.purchases.receive'),
-        icon: Icons.local_shipping,
+        icon: FFIcons.truck,
         fullWidth: true,
         onPressed: widget.disabled ? null : () => _go(receiveStockRoute),
       ),
@@ -196,13 +197,13 @@ class PurchasesHubViewState extends State<PurchasesHubView> {
           final tiles = [
             FFActionTile(
               key: const Key('purchases-suppliers'),
-              icon: Icons.storefront_outlined,
+              icon: FFIcons.store,
               title: t('vendor.suppliers.title'),
               onTap: () => _go(suppliersRoute),
             ),
             FFActionTile(
               key: const Key('purchases-payables'),
-              icon: Icons.account_balance_wallet_outlined,
+              icon: FFIcons.wallet,
               title: t('vendor.payables.title'),
               onTap: () => _go(payablesRoute),
             ),
@@ -260,7 +261,7 @@ class PurchasesHubViewState extends State<PurchasesHubView> {
         FFEmptyState(
           key: const Key('purchases-empty'),
           title: t('vendor.purchases.empty'),
-          icon: Icons.local_shipping_outlined,
+          icon: FFIcons.truck,
         )
       else
         FFCard(

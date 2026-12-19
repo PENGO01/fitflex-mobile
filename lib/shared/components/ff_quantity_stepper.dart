@@ -1,3 +1,4 @@
+import '../ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../design_tokens.dart';
@@ -75,7 +76,7 @@ class FFQuantityStepper extends StatelessWidget {
           children: [
             _StepButton(
               buttonKey: const Key('ff-stepper-remove'),
-              icon: Icons.remove,
+              icon: FFIcons.minus,
               tooltip: removeLabel,
               onPressed: _canRemove ? () => onChanged!(_previous) : null,
             ),
@@ -95,7 +96,7 @@ class FFQuantityStepper extends StatelessWidget {
             ),
             _StepButton(
               buttonKey: const Key('ff-stepper-add'),
-              icon: Icons.add,
+              icon: FFIcons.plus,
               tooltip: addLabel,
               onPressed: _canAdd ? () => onChanged!(_next) : null,
             ),

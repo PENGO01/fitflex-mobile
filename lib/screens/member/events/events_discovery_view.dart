@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -365,14 +366,14 @@ class _EventsDiscoveryViewState extends State<EventsDiscoveryView> {
           controller: _searchCtrl,
           hint: context.tr('events.search.hint'),
           semanticsLabel: context.tr('a11y.search'),
-          prefixIcon: const Icon(Icons.search, size: 20),
+          prefixIcon: const Icon(FFIcons.search, size: 20),
           textInputAction: TextInputAction.search,
           suffixIcon: _filter.q.isEmpty
               ? null
               : IconButton(
                   key: const Key('events-search-clear'),
                   tooltip: context.tr('a11y.clear'),
-                  icon: const Icon(Icons.close, size: 18),
+                  icon: const Icon(FFIcons.x, size: 18),
                   onPressed: () {
                     _searchCtrl.clear();
                     _apply(_filter.copyWith(q: ''));
@@ -426,7 +427,7 @@ class _EventsDiscoveryViewState extends State<EventsDiscoveryView> {
               FFFilterChip(
                 key: const Key('events-chip-filters'),
                 label: filtersLabel,
-                icon: Icons.tune,
+                icon: FFIcons.slidersHorizontal,
                 selected: count > 0,
                 onSelected: _openSheet,
               ),
@@ -435,7 +436,7 @@ class _EventsDiscoveryViewState extends State<EventsDiscoveryView> {
                 FFFilterChip(
                   key: const Key('events-chip-results'),
                   label: context.tr('events.result.entry.myResults'),
-                  icon: Icons.emoji_events_outlined,
+                  icon: FFIcons.trophy,
                   selected: false,
                   onSelected: () =>
                       context.push(AppRoutes.memberEventMyResults),
@@ -446,7 +447,7 @@ class _EventsDiscoveryViewState extends State<EventsDiscoveryView> {
                 FFFilterChip(
                   key: const Key('events-chip-medals'),
                   label: context.tr('events.rewards.entry'),
-                  icon: Icons.military_tech_outlined,
+                  icon: FFIcons.medal,
                   selected: false,
                   onSelected: () => context.push(AppRoutes.memberEventMedals),
                 ),
@@ -456,7 +457,7 @@ class _EventsDiscoveryViewState extends State<EventsDiscoveryView> {
                 FFFilterChip(
                   key: const Key('events-chip-mine'),
                   label: context.tr('events.mine.title'),
-                  icon: Icons.confirmation_number_outlined,
+                  icon: FFIcons.ticket,
                   selected: false,
                   onSelected: () => context.push(AppRoutes.memberEventOrders),
                 ),
@@ -512,7 +513,7 @@ class _EventsDiscoveryViewState extends State<EventsDiscoveryView> {
       return [
         FFEmptyState(
           key: const Key('events-unavailable'),
-          icon: Icons.flag_outlined,
+          icon: FFIcons.flag,
           title: context.tr('events.unavailable.title'),
           body: context.tr('events.unavailable.body'),
         ),
@@ -533,7 +534,7 @@ class _EventsDiscoveryViewState extends State<EventsDiscoveryView> {
       return [
         FFErrorState(
           key: const Key('events-error'),
-          icon: offline ? Icons.wifi_off : Icons.error_outline,
+          icon: offline ? FFIcons.wifiOff : FFIcons.circleAlert,
           title: offline ? context.tr('error.offlineTitle') : null,
           message: offline
               ? context.tr('events.offline.body')
@@ -548,7 +549,7 @@ class _EventsDiscoveryViewState extends State<EventsDiscoveryView> {
         return [
           FFEmptyState(
             key: const Key('events-empty-filtered'),
-            icon: Icons.event_busy_outlined,
+            icon: FFIcons.calendarX,
             title: context.tr('events.empty.filtered.title'),
             body: context.tr('events.empty.filtered.body'),
             action: FFButton(
@@ -563,7 +564,7 @@ class _EventsDiscoveryViewState extends State<EventsDiscoveryView> {
       return [
         FFEmptyState(
           key: const Key('events-empty'),
-          icon: Icons.event_outlined,
+          icon: FFIcons.calendar,
           title: context.tr('events.empty.title'),
           body: context.tr('events.empty.body'),
         ),

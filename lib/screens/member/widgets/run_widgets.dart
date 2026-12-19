@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:go_router/go_router.dart';
@@ -306,7 +307,7 @@ class RecordRunButton extends StatelessWidget {
               minimumSize: const Size.fromHeight(48),
             ),
             onPressed: () => context.go(AppRoutes.memberRecordRun),
-            icon: Icon(live ? Icons.fiber_manual_record : Icons.directions_run),
+            icon: Icon(live ? Icons.fiber_manual_record : FFIcons.personRunning),
             label: Text(
               live
                   ? context

@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../../shared/components/components.dart';
@@ -59,7 +60,7 @@ class ScheduledRenewalsCards extends StatelessWidget {
             child: Row(
               children: [
                 Icon(
-                  Icons.event_repeat_rounded,
+                  FFIcons.calendarSync,
                   color: theme.colorScheme.primary,
                 ),
                 const SizedBox(width: FFTokens.spacingSm),

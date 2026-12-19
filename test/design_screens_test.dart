@@ -108,6 +108,7 @@ Future<void> _shot(WidgetTester tester, String name) async {
 
 void main() {
   setUpAll(_loadFonts);
+  WidgetsApp.debugAllowBannerOverride = false;
   // Shop home v2 is going live (15 Nov): review it, not the old catalogue.
   debugShopHomeV2Override = true;
 

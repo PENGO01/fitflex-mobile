@@ -1,3 +1,4 @@
+import '../../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -230,7 +231,7 @@ class _MemberEventResultPageState extends State<MemberEventResultPage> {
         leading: IconButton(
           tooltip: context.tr('a11y.back'),
           onPressed: _back,
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(FFIcons.arrowLeft),
         ),
         title: Text(context.tr('events.result.title')),
       ),
@@ -379,7 +380,7 @@ class _MemberEventResultPageState extends State<MemberEventResultPage> {
             key: const Key('result-open-board'),
             label: context.tr('events.board.title'),
             variant: FFButtonVariant.secondary,
-            icon: Icons.format_list_numbered,
+            icon: FFIcons.listOrdered,
             onPressed: () =>
                 context.push(AppRoutes.memberEventResultsPath(d.eventId)),
           ),
@@ -650,7 +651,7 @@ class _MemberEventResultPageState extends State<MemberEventResultPage> {
       if (dp.canRaise)
         FFActionTile(
           key: const Key('result-dispute-ask'),
-          icon: Icons.help_outline,
+          icon: FFIcons.circleQuestionMark,
           title: context.tr('events.result.dispute.ask'),
           subtitle: dp.windowEndsAt == null
               ? null
@@ -702,7 +703,7 @@ class _MemberEventResultPageState extends State<MemberEventResultPage> {
             key: const Key('result-open-runs'),
             label: context.tr('events.run.add'),
             variant: FFButtonVariant.secondary,
-            icon: Icons.add,
+            icon: FFIcons.plus,
             onPressed: () => context.push(
               AppRoutes.memberEventRunsPath(widget.registrationId),
             ),
@@ -769,7 +770,7 @@ class _MemberEventResultPageState extends State<MemberEventResultPage> {
       for (final r in d.rewardsEarned)
         FFActionTile(
           key: Key('result-reward-${r.definitionId}'),
-          icon: Icons.card_giftcard,
+          icon: FFIcons.gift,
           title: r.title.of(lang),
           onTap: () => context.push(AppRoutes.memberEventRewards),
         ),
@@ -781,7 +782,7 @@ class _MemberEventResultPageState extends State<MemberEventResultPage> {
     return [
       FFActionTile(
         key: const Key('result-visibility'),
-        icon: Icons.visibility_outlined,
+        icon: FFIcons.eye,
         title: context.tr('events.result.visibility.title'),
         subtitle: v.isMinor
             ? context.tr('events.result.visibility.minor')

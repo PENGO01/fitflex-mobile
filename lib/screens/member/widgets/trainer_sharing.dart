@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -203,7 +204,7 @@ class _TrainerConnectCardState extends State<TrainerConnectCard> {
       action = FilledButton.tonalIcon(
         key: const Key('trainer-connect'),
         onPressed: _busy || !widget.canConnect ? null : _connect,
-        icon: const Icon(Icons.link, size: 18),
+        icon: const Icon(FFIcons.link, size: 18),
         label: Text(context.tr('connect.action')),
       );
     } else {

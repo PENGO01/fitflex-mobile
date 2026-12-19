@@ -1,3 +1,4 @@
+import '../ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../media/media_src.dart';
@@ -81,7 +82,7 @@ class _FFRemoteImageState extends State<FFRemoteImage> {
 
   @override
   Widget build(BuildContext context) {
-    final fallbackWidget = widget.fallback ?? const Icon(Icons.broken_image);
+    final fallbackWidget = widget.fallback ?? const Icon(FFIcons.imageOff);
     if (_invalid || _provider == null) return fallbackWidget;
 
     final pixelRatio = MediaQuery.devicePixelRatioOf(context);

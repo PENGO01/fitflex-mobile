@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -170,7 +171,7 @@ class _MemberTrainingSetupPageState extends State<MemberTrainingSetupPage> {
         onPressed: () => context.go(AppRoutes.memberActivity),
         variant: FFButtonVariant.ghost,
         size: FFButtonSize.sm,
-        icon: Icons.arrow_back,
+        icon: FFIcons.arrowLeft,
       ),
     );
     if (p == null) {

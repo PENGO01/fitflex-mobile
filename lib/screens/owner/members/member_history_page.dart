@@ -3,6 +3,7 @@
 // by the paginated /owner/members/:id/checkins and /payments endpoints.
 // UI only; pagination/search/date-range logic lives in [PagedListController].
 
+import '../../../shared/ff_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -262,7 +263,7 @@ class _FilterBar extends StatelessWidget {
           FFTextField(
             controller: searchCtrl,
             hint: searchHint,
-            prefixIcon: const Icon(Icons.search, size: FFTokens.iconMd),
+            prefixIcon: const Icon(FFIcons.search, size: FFTokens.iconMd),
             onChanged: onSearchChanged,
           ),
           const SizedBox(height: FFTokens.spacingSm),
@@ -272,7 +273,7 @@ class _FilterBar extends StatelessWidget {
                 child: OutlinedButton.icon(
                   onPressed: onPickRange,
                   icon: const Icon(
-                    Icons.calendar_today_outlined,
+                    FFIcons.calendar,
                     size: FFTokens.iconSm,
                   ),
                   label: Text(
@@ -287,7 +288,7 @@ class _FilterBar extends StatelessWidget {
                 IconButton(
                   tooltip: context.tr('members.clear'),
                   onPressed: onClearRange,
-                  icon: const Icon(Icons.close, size: FFTokens.iconSm),
+                  icon: const Icon(FFIcons.x, size: FFTokens.iconSm),
                 ),
               ],
             ],
@@ -318,7 +319,7 @@ class _CheckinRow extends StatelessWidget {
     final theme = Theme.of(context);
     return ListTile(
       contentPadding: EdgeInsets.zero,
-      leading: Icon(Icons.check_circle, color: theme.colorScheme.primary),
+      leading: Icon(FFIcons.circleCheck, color: theme.colorScheme.primary),
       title: Text(
         checkin.timestamp != null
             ? formatDateTime(context, checkin.timestamp!)

@@ -3,6 +3,7 @@ import 'package:fitflexmobile/screens/owner/owner_shell.dart';
 import 'package:fitflexmobile/shared/api_client.dart';
 import 'package:fitflexmobile/shared/auth_state.dart';
 import 'package:fitflexmobile/shared/design_tokens.dart';
+import 'package:fitflexmobile/shared/ff_icons.dart';
 import 'package:fitflexmobile/shared/i18n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -84,7 +85,7 @@ void main() {
     expect(find.text('Trainers'), findsOneWidget);
     expect(find.text('Shop'), findsNothing);
     // The grow-your-gym promo (a dead end) is gone.
-    expect(find.byIcon(Icons.trending_up), findsNothing);
+    expect(find.byIcon(FFIcons.trendingUp), findsNothing);
   });
 
   testWidgets('trend chips show one arrow, not two', (tester) async {

@@ -2,6 +2,7 @@
 // One tappable card row: avatar, name + type·tier subtitle, status badge,
 // chevron, and a footer line with the last activity time.
 
+import '../../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../shared/components/components.dart';
@@ -86,7 +87,7 @@ class MemberListTile extends StatelessWidget {
                   MemberStatusBadge(status: member.status),
                   const SizedBox(width: FFTokens.spacingXs),
                   Icon(
-                    Icons.chevron_right,
+                    FFIcons.chevronRight,
                     size: FFTokens.iconMd,
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
@@ -97,7 +98,7 @@ class MemberListTile extends StatelessWidget {
                 Row(
                   children: [
                     Icon(
-                      Icons.calendar_today_outlined,
+                      FFIcons.calendar,
                       size: FFTokens.iconXs,
                       color: theme.colorScheme.onSurfaceVariant,
                     ),

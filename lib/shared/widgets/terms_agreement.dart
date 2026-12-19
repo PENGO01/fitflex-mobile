@@ -1,3 +1,4 @@
+import '../ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../app_scope.dart';
@@ -318,7 +319,7 @@ class TermsAgreementFieldState extends State<TermsAgreementField> {
       return Row(
         key: const Key('terms-field-accepted'),
         children: [
-          const Icon(Icons.check_circle, color: FFTokens.success600, size: 20),
+          const Icon(FFIcons.circleCheck, color: FFTokens.success600, size: 20),
           const SizedBox(width: 8),
           Expanded(
             child: Text(

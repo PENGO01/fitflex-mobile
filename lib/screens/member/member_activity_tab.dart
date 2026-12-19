@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -118,7 +119,7 @@ class _MemberActivityTabState extends State<MemberActivityTab> {
       onPressed: () => openLogActivity(context),
       variant: FFButtonVariant.onPhoto,
       size: FFButtonSize.sm,
-      icon: Icons.add,
+      icon: FFIcons.plus,
     );
     final topInset = memberHeroTopInset(context, data);
     return FFPhotoHero(
@@ -317,7 +318,7 @@ class _MemberActivityTabState extends State<MemberActivityTab> {
                     onPressed: () => openLogActivity(context),
                     variant: FFButtonVariant.secondary,
                     size: FFButtonSize.sm,
-                    icon: Icons.add,
+                    icon: FFIcons.plus,
                     maxLines: 2,
                   ),
                 )
@@ -383,7 +384,7 @@ class _MemberActivityTabState extends State<MemberActivityTab> {
           stepGoal: stepGoal,
           cells: [
             (
-              Icons.straighten,
+              FFIcons.ruler,
               formatKm(s.distanceKm),
               context.tr(
                 activities.any(
@@ -397,22 +398,22 @@ class _MemberActivityTabState extends State<MemberActivityTab> {
               ),
             ),
             (
-              Icons.timer_outlined,
+              FFIcons.timer,
               '${s.activeMinutes}',
               context.tr('activity.activeMinutes'),
             ),
             (
-              Icons.local_fire_department_outlined,
+              FFIcons.flame,
               s.calories == null ? '—' : formatSteps(s.calories!),
               context.tr('activity.calories'),
             ),
             (
-              Icons.timeline,
+              FFIcons.activity,
               '${s.activityCount}',
               context.tr('activity.activities'),
             ),
             (
-              Icons.fitness_center,
+              FFIcons.dumbbell,
               '${s.workoutCount}',
               context.tr('activity.workoutCount'),
             ),
@@ -434,7 +435,7 @@ class _MemberActivityTabState extends State<MemberActivityTab> {
               onPressed: () => showDataOriginsSheet(context),
               variant: FFButtonVariant.ghost,
               size: FFButtonSize.sm,
-              icon: Icons.info_outline,
+              icon: FFIcons.info,
               maxLines: 2,
             ),
           ),
@@ -453,7 +454,7 @@ class _MemberActivityTabState extends State<MemberActivityTab> {
             onPressed: () => context.push(AppRoutes.memberActivityHistory),
             variant: FFButtonVariant.ghost,
             size: FFButtonSize.sm,
-            icon: Icons.history,
+            icon: FFIcons.history,
           ),
         ),
       ],
@@ -514,7 +515,7 @@ class _MemberActivityTabState extends State<MemberActivityTab> {
             onPressed: () => showPlanWorkoutSheet(context),
             variant: FFButtonVariant.ghost,
             size: FFButtonSize.sm,
-            icon: Icons.add,
+            icon: FFIcons.plus,
           ),
         ),
       if (upcoming.isNotEmpty) ...[
@@ -568,7 +569,7 @@ class _TodaySummary extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Icon(
-                Icons.directions_walk,
+                FFIcons.footprints,
                 size: 20,
                 color: theme.colorScheme.primary,
               ),

@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -120,7 +121,7 @@ class _TrainerPassesPageState extends State<TrainerPassesPage> {
                       builder: (_) => const TrainerQrPage(),
                     ),
                   ),
-                  icon: Icons.qr_code_2,
+                  icon: FFIcons.qrCode,
                 ),
                 FFSectionTitle(context.tr('trainerPass.active')),
                 ...active.map((p) => _PassTile(pass: p)),
@@ -343,7 +344,7 @@ class _TrainerQrPageState extends State<TrainerQrPage> {
               }
             },
             variant: FFButtonVariant.secondary,
-            icon: Icons.qr_code_scanner,
+            icon: FFIcons.scanQrCode,
           ),
         ],
       ),

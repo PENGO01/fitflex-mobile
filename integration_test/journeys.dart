@@ -8,6 +8,7 @@
 
 import 'dart:convert';
 
+import 'package:fitflexmobile/shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -303,7 +304,7 @@ Future<void> ownerProfileDashboardScanAndEarningsJourney(
   await $('Earnings').tap();
   // Should navigate to earnings view
   await $('Earnings').waitUntilVisible(); // title in AppBar
-  await $(Icons.arrow_back).tap();
+  await $(FFIcons.arrowLeft).tap();
   await $('Gym Owner Dashboard').waitUntilVisible();
 }
 
@@ -349,7 +350,7 @@ Future<void> ownerQrFailureAndTrainerCreationJourney(
   await $('Scan Member QR').waitUntilVisible();
 
   // Go back to dashboard
-  await $(Icons.arrow_back).tap();
+  await $(FFIcons.arrowLeft).tap();
   await $('Gym Owner Dashboard').waitUntilVisible();
 }
 
@@ -495,7 +496,7 @@ Future<void> memberIssueMatrixJourney(PatrolIntegrationTester $) async {
   expect($(const Key('trainer-action-book')), findsOneWidget);
   expect($(const Key('trainer-action-enquire')), findsOneWidget);
   expect($(const Key('trainer-action-interest')), findsOneWidget);
-  expect($(Icons.favorite_border), findsOneWidget);
+  expect($(FFIcons.heart), findsOneWidget);
   expect($('About'), findsOneWidget);
   await $('Available gyms').scrollTo();
   expect($('Available gyms'), findsOneWidget);
@@ -724,7 +725,7 @@ Future<void> ownerIssueMatrixJourney(PatrolIntegrationTester $) async {
   // Owner gym editing exposes the operational gym record (#24, #28–29).
   await $('Manage Gyms').tap();
   await $('Dev Owner Gym').waitUntilVisible();
-  await $(Icons.edit).tap();
+  await $(FFIcons.pencil).tap();
   await $('Edit gym').waitUntilVisible();
   await $(const Key('gym-add-class')).scrollTo();
   await $(const Key('gym-add-class')).tap();
@@ -825,7 +826,7 @@ Future<void> trainerIssueMatrixJourney(PatrolIntegrationTester $) async {
   await $(const Key('trainer-sign-out')).waitUntilVisible();
   await $(const Key('trainer-edit-account')).tap();
   await $('Edit personal details').waitUntilVisible();
-  await $(Icons.close).tap();
+  await $(FFIcons.x).tap();
   // Allow dialog dismiss to settle before tapping the next tile.
   await $.pumpAndSettle();
   await $(const Key('trainer-tile-professional')).waitUntilVisible();
@@ -883,7 +884,7 @@ Future<void> memberJourney(PatrolIntegrationTester $) async {
 /// GYM OWNER: dashboard loaded, no stray back arrow.
 Future<void> ownerJourney(PatrolIntegrationTester $) async {
   await devLoginOwner($);
-  expect($(Icons.arrow_back), findsNothing);
+  expect($(FFIcons.arrowLeft), findsNothing);
   // Verify the Members tab is accessible
   await $('Members').tap();
   await $('Add Member').waitUntilVisible();
@@ -949,7 +950,7 @@ Future<void> trainerJourney(PatrolIntegrationTester $) async {
   expect($('Dev Trainer'), findsOneWidget);
   await $(const Key('trainer-nav-gyms')).tap();
   await $('Iron Paradise (Dev)').waitUntilVisible();
-  expect($(Icons.arrow_back), findsNothing);
+  expect($(FFIcons.arrowLeft), findsNothing);
   await $.native.pressBack();
 }
 
@@ -1140,7 +1141,7 @@ Future<void> signInExistingMemberJourney(PatrolIntegrationTester $) async {
   expect($('Gym Staff'), findsWidgets);
 
   // Back to sign-in
-  await $(Icons.arrow_back).tap();
+  await $(FFIcons.arrowLeft).tap();
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════

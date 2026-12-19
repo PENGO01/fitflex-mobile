@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../../app_scope.dart';
@@ -92,7 +93,7 @@ class _ClientsDigestState extends State<ClientsDigest> {
               child: Row(
                 children: [
                   const Icon(
-                    Icons.info_outline,
+                    FFIcons.info,
                     size: FFTokens.iconSm,
                     color: FFTokens.warning500,
                   ),

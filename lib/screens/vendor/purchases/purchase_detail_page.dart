@@ -3,6 +3,7 @@
 // text, Void payment and Void purchase. Every write is online only and
 // never queued. Opened from Receive stock (`extra` = the 201 answer), a
 // list, a supplier profile, stock history or a push.
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
@@ -359,7 +360,7 @@ class _PurchaseDetailPageState extends State<PurchaseDetailPage> {
           child: FFButton(
             key: const Key('purchase-supplier'),
             label: supplier['name']?.toString() ?? '',
-            icon: Icons.local_shipping_outlined,
+            icon: FFIcons.truck,
             variant: FFButtonVariant.ghost,
             visualDensity: VisualDensity.standard,
             onPressed: purchaseIdPattern.hasMatch('${supplier['id']}')
@@ -713,14 +714,14 @@ class _PurchaseDetailPageState extends State<PurchaseDetailPage> {
               FFButton(
                 key: const Key('purchase-record-payment'),
                 label: t('vendor.purchases.recordPayment'),
-                icon: Icons.payments_outlined,
+                icon: FFIcons.banknote,
                 visualDensity: VisualDensity.standard,
                 onPressed: online ? _recordPayment : null,
               ),
             FFButton(
               key: const Key('purchase-share'),
               label: t('vendor.purchases.shareText'),
-              icon: Icons.share,
+              icon: FFIcons.share2,
               variant: FFButtonVariant.secondary,
               visualDensity: VisualDensity.standard,
               onPressed: _share,
@@ -732,7 +733,7 @@ class _PurchaseDetailPageState extends State<PurchaseDetailPage> {
                 semanticLabel: fillIn(t('vendor.purchases.voidA11y'), {
                   'number': p['number'],
                 }),
-                icon: Icons.block,
+                icon: FFIcons.ban,
                 variant: FFButtonVariant.destructive,
                 visualDensity: VisualDensity.standard,
                 onPressed: online ? _voidPurchase : null,

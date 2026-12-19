@@ -3,6 +3,7 @@
 // to (from the campaign detail page). Both filter by channel and status,
 // page with "Load more", and open any message in full.
 
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -377,7 +378,7 @@ class _CampaignRecipientsPageState extends State<CampaignRecipientsPage> {
               key: const Key('recipients-search'),
               controller: _search,
               hint: context.tr('comms.history.searchMember'),
-              prefixIcon: const Icon(Icons.search),
+              prefixIcon: const Icon(FFIcons.search),
               textInputAction: TextInputAction.search,
               onFieldSubmitted: (v) =>
                   _c!.setFilter(_c!.filter.copyWith(search: () => v)),

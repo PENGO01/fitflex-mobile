@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -138,7 +139,7 @@ class _GymMemberActivityCardState extends State<GymMemberActivityCard> {
                   Row(
                     key: const Key('gym-nothing-shared'),
                     children: [
-                      const Icon(Icons.lock_outline, size: 16),
+                      const Icon(FFIcons.lock, size: 16),
                       const SizedBox(width: FFTokens.spacingSm),
                       Expanded(
                         child: Text(
@@ -319,7 +320,7 @@ class _GymEngagementCardState extends State<GymEngagementCard> {
                 ),
                 trailing: widget.onOpenMember == null
                     ? null
-                    : const Icon(Icons.chevron_right),
+                    : const Icon(FFIcons.chevronRight),
                 onTap: widget.onOpenMember == null
                     ? null
                     : () => widget.onOpenMember!(c.memberId),

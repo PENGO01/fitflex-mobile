@@ -25,7 +25,7 @@ class FFPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final brand = FFToneTheme.of(context).brand;
+    final quiet = FFToneTheme.of(context).neutral;
     final text = label.replaceAll('_', ' ');
     final child = Container(
       padding: const EdgeInsets.symmetric(
@@ -33,13 +33,13 @@ class FFPill extends StatelessWidget {
         vertical: FFTokens.spacingXs + 2,
       ),
       decoration: BoxDecoration(
-        color: filled ? theme.colorScheme.primary : brand.bg,
+        color: filled ? theme.colorScheme.onSurface : quiet.bg,
         borderRadius: BorderRadius.circular(FFTokens.radiusFull),
       ),
       child: Text(
         text,
         style: theme.textTheme.labelSmall?.copyWith(
-          color: filled ? theme.colorScheme.onPrimary : brand.fg,
+          color: filled ? theme.colorScheme.surface : quiet.fg,
           fontWeight: FontWeight.w700,
         ),
       ),

@@ -2,6 +2,7 @@
 // possibly with several methods, and the change to give back. The sheet
 // mirrors the server's rules; the POS sends the sale and tells the sheet
 // whether to close or to show a problem.
+import '../../../shared/ff_icons.dart';
 import '../../../shared/network/browser_online.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -406,7 +407,7 @@ class _PaymentSheetState extends State<PaymentSheet> {
                           child: FFButton(
                             key: const Key('pos-add-payment'),
                             label: context.tr('vendor.pos.addPayment'),
-                            icon: Icons.add,
+                            icon: FFIcons.plus,
                             variant: FFButtonVariant.ghost,
                             visualDensity: VisualDensity.standard,
                             onPressed: _saving
@@ -532,7 +533,7 @@ class _PaymentSheetState extends State<PaymentSheet> {
       FFButton(
         key: const Key('vendor-pos-paylater'),
         label: context.tr('vendor.pos.payLater'),
-        icon: Icons.schedule,
+        icon: FFIcons.clock,
         variant: FFButtonVariant.secondary,
         fullWidth: true,
         visualDensity: VisualDensity.standard,
@@ -600,13 +601,13 @@ class _PaymentSheetState extends State<PaymentSheet> {
             key: const Key('pos-credit-customer'),
             minTileHeight: 56,
             contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.person_outline),
+            leading: const Icon(FFIcons.user),
             title: Text(
               customer.id == null
                   ? context.tr('vendor.pos.customer.pick')
                   : customer.name ?? context.tr('vendor.customers.unnamed'),
             ),
-            trailing: const Icon(Icons.chevron_right),
+            trailing: const Icon(FFIcons.chevronRight),
             onTap: _saving ? null : _pickCustomer,
           ),
         ),
@@ -689,7 +690,7 @@ class _PaymentSheetState extends State<PaymentSheet> {
             child: FFButton(
               key: const Key('pos-add-payment'),
               label: context.tr('vendor.pos.addPayment'),
-              icon: Icons.add,
+              icon: FFIcons.plus,
               variant: FFButtonVariant.ghost,
               visualDensity: VisualDensity.standard,
               onPressed: _saving
@@ -932,7 +933,7 @@ class _PaymentSheetState extends State<PaymentSheet> {
                     tooltip: fillIn(context.tr('vendor.pos.removePayment'), {
                       'method': context.tr(paymentMethodKey(method)),
                     }),
-                    icon: const Icon(Icons.close),
+                    icon: const Icon(FFIcons.x),
                     onPressed: _saving
                         ? null
                         : () {

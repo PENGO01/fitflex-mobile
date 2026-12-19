@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -192,13 +193,13 @@ class _PartnerMediaPageState extends State<PartnerMediaPage> {
           children: [
             FFActionTile(
               key: const Key('partner-media-source-gallery'),
-              icon: Icons.photo_library_outlined,
+              icon: FFIcons.images,
               title: context.tr('partnerMedia.sheet.gallery'),
               onTap: () => Navigator.of(context).pop(ImageSource.gallery),
             ),
             FFActionTile(
               key: const Key('partner-media-source-camera'),
-              icon: Icons.photo_camera_outlined,
+              icon: FFIcons.camera,
               title: context.tr('partnerMedia.sheet.camera'),
               onTap: () => Navigator.of(context).pop(ImageSource.camera),
             ),
@@ -487,7 +488,7 @@ class _PartnerMediaPageState extends State<PartnerMediaPage> {
         leading: IconButton(
           key: const Key('partner-media-back'),
           tooltip: context.tr('a11y.back'),
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(FFIcons.arrowLeft),
           onPressed: _back,
         ),
         // Long in Swahili at 1.3x ("Picha ya mwanzo na nembo"): up to two
@@ -536,7 +537,7 @@ class _PartnerMediaPageState extends State<PartnerMediaPage> {
     );
   }
 
-  Widget _blocked(String key, {IconData icon = Icons.lock_outline}) => ListView(
+  Widget _blocked(String key, {IconData icon = FFIcons.lock}) => ListView(
     padding: const EdgeInsets.all(FFTokens.spacingLg),
     children: [
       FFEmptyState(
@@ -562,9 +563,9 @@ class _PartnerMediaPageState extends State<PartnerMediaPage> {
           _ => 'partnerMedia.restricted',
         });
       case _Phase.noGym:
-        return _blocked('partnerMedia.noGym', icon: Icons.fitness_center);
+        return _blocked('partnerMedia.noGym', icon: FFIcons.dumbbell);
       case _Phase.off:
-        return _blocked('partnerMedia.off', icon: Icons.hourglass_empty);
+        return _blocked('partnerMedia.off', icon: FFIcons.hourglass);
       case _Phase.error:
         return ListView(
           padding: const EdgeInsets.all(FFTokens.spacingLg),
@@ -605,11 +606,11 @@ class _PartnerMediaPageState extends State<PartnerMediaPage> {
         if (_gym && _gyms.length > 1) ...[
           FFActionTile(
             key: const Key('partner-media-gym'),
-            icon: Icons.fitness_center,
+            icon: FFIcons.dumbbell,
             title: context
                 .tr('partnerMedia.gym')
                 .replaceAll('{gym}', _gymName ?? ''),
-            trailing: const Icon(Icons.chevron_right),
+            trailing: const Icon(FFIcons.chevronRight),
             onTap: _phase == _Phase.loading ? null : _pickGym,
           ),
           const SizedBox(height: FFTokens.spacingSm),

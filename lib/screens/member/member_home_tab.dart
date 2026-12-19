@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 
@@ -323,7 +324,7 @@ class _MemberHomeTabState extends State<MemberHomeTab> {
             else
               FFActionTile(
                 key: const Key('home-set-goal'),
-                icon: Icons.flag_outlined,
+                icon: FFIcons.flag,
                 title: context.tr('home.setGoal'),
                 subtitle: context.tr('home.setGoalBody'),
                 onTap: () => showAddGoalSheet(context),

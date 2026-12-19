@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -957,14 +958,14 @@ class MemberShellState extends State<MemberShell> with WidgetsBindingObserver {
                 onDestinationSelected: _onTab,
                 destinations: [
                   NavigationDestination(
-                    icon: const Icon(Icons.home_outlined),
-                    selectedIcon: const Icon(Icons.home),
+                    icon: const Icon(FFIcons.house),
+                    selectedIcon: const Icon(FFIcons.house),
                     label: context.tr('member.home'),
                   ),
                   NavigationDestination(
                     key: const Key('member-nav-activity'),
-                    icon: const Icon(Icons.monitor_heart_outlined),
-                    selectedIcon: const Icon(Icons.monitor_heart),
+                    icon: const Icon(FFIcons.heartPulse),
+                    selectedIcon: const Icon(FFIcons.heartPulse),
                     label: context.tr('activity.title'),
                   ),
                   NavigationDestination(
@@ -975,14 +976,14 @@ class MemberShellState extends State<MemberShell> with WidgetsBindingObserver {
                   ),
                   NavigationDestination(
                     key: const Key('member-nav-gyms'),
-                    icon: const Icon(Icons.fitness_center_outlined),
-                    selectedIcon: const Icon(Icons.fitness_center),
+                    icon: const Icon(FFIcons.dumbbell),
+                    selectedIcon: const Icon(FFIcons.dumbbell),
                     label: context.tr('member.gyms'),
                   ),
                   NavigationDestination(
                     key: const Key('member-nav-shop'),
-                    icon: const Icon(Icons.shopping_bag_outlined),
-                    selectedIcon: const Icon(Icons.shopping_bag),
+                    icon: const Icon(FFIcons.shoppingBag),
+                    selectedIcon: const Icon(FFIcons.shoppingBag),
                     label: context.tr('member.shop'),
                   ),
                 ],
@@ -1017,7 +1018,7 @@ class _OfflineBanner extends StatelessWidget {
         child: Row(
           children: [
             const Icon(
-              Icons.cloud_off_outlined,
+              FFIcons.cloudOff,
               size: FFTokens.iconSm,
               color: FFTokens.warning500,
             ),
@@ -1076,7 +1077,7 @@ class _CheckInAction extends StatelessWidget {
             ),
             alignment: Alignment.center,
             child: Icon(
-              Icons.qr_code_2,
+              FFIcons.qrCode,
               size: 24,
               color: dark ? FFTokens.onVolt : FFTokens.volt,
             ),
@@ -1139,7 +1140,7 @@ class _ProfileAvatarButton extends StatelessWidget {
           backgroundColor: dark ? FFTokens.volt : FFTokens.ink,
           foregroundColor: dark ? FFTokens.onVolt : FFTokens.volt,
           child: initial.isEmpty
-              ? const Icon(Icons.person, size: 18)
+              ? const Icon(FFIcons.user, size: 18)
               : Text(
                   initial,
                   style: const TextStyle(

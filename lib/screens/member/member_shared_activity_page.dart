@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -236,7 +237,7 @@ class _MemberSharedActivityPageState extends State<MemberSharedActivityPage> {
                           tooltip: context.tr('a11y.send'),
                           key: const Key('comment-send'),
                           onPressed: _sending ? null : _send,
-                          icon: const Icon(Icons.send),
+                          icon: const Icon(FFIcons.send),
                         ),
                       ],
                     ),
@@ -339,7 +340,7 @@ class _EngagementSectionState extends State<_EngagementSection> {
         children: [
           Row(
             children: [
-              const Icon(Icons.visibility_outlined, size: 18),
+              const Icon(FFIcons.eye, size: 18),
               const SizedBox(width: FFTokens.spacingXs),
               Text(
                 t('community.views').replaceAll('{n}', '${e.views}'),

@@ -1,6 +1,7 @@
 // Vendor reports · S6: the body of each report section (spec §5–§8), as
 // card lists (phone) from the server's answer. The server computes every
 // figure; nothing here adds pages up or fills in a missing cost with 0.
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -37,14 +38,14 @@ class ReportFirstUse extends StatelessWidget {
         FFButton(
           key: const Key('reports-first-record-sale'),
           label: t('vendor.reports.recordSale'),
-          icon: Icons.point_of_sale_outlined,
+          icon: FFIcons.calculator,
           onPressed: () => context.push(posRoute),
         ),
       if (canVendor(context, 'products'))
         FFButton(
           key: const Key('reports-first-add-products'),
           label: t('vendor.reports.addProducts'),
-          icon: Icons.add,
+          icon: FFIcons.plus,
           variant: FFButtonVariant.secondary,
           onPressed: () => context.go('/vendor/home?open=products'),
         ),
@@ -53,7 +54,7 @@ class ReportFirstUse extends StatelessWidget {
       container: true,
       child: FFEmptyState(
         key: const Key('reports-first-use'),
-        icon: Icons.bar_chart_outlined,
+        icon: FFIcons.chartColumn,
         title: t('vendor.reports.emptyFirst'),
         action: actions.isEmpty
             ? null

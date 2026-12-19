@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -114,7 +115,7 @@ class GymCard extends StatelessWidget {
               ),
             ),
             Icon(
-              Icons.chevron_right,
+              FFIcons.chevronRight,
               color: Theme.of(context).colorScheme.outline,
               size: 20,
             ),
@@ -207,7 +208,7 @@ class GymGridCard extends StatelessWidget {
     final placeholder = Container(
       color: cs.surfaceContainerHighest,
       child: Icon(
-        Icons.fitness_center,
+        FFIcons.dumbbell,
         size: iconSize,
         color: cs.onSurfaceVariant,
       ),
@@ -254,7 +255,7 @@ class GymGridCard extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.only(top: 1),
           child: Icon(
-            Icons.gpp_maybe_outlined,
+            FFIcons.shieldAlert,
             size: 13,
             color: tt.bodySmall?.color,
           ),
@@ -334,7 +335,7 @@ class GymGridCard extends StatelessWidget {
                   start: 12,
                   child: _LimeChip(
                     key: Key('gym-hero-distance-${gym.id}'),
-                    icon: Icons.near_me,
+                    icon: FFIcons.navigation,
                     label: _formatDistance(distanceKm!),
                   ),
                 ),
@@ -480,8 +481,9 @@ class _ViewPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    final fill = filled ? FFTokens.volt : null;
-    final fg = filled ? FFTokens.ink : cs.onSurface;
+    // Ink, not lime: opening a gym page is not the way in yet.
+    final fill = filled ? cs.onSurface : null;
+    final fg = filled ? cs.surface : cs.onSurface;
     return ExcludeSemantics(
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
@@ -513,7 +515,7 @@ class GymVerifiedIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) =>
-      Icon(Icons.verified, size: size, color: FFTokens.success600);
+      Icon(FFIcons.badgeCheck, size: size, color: FFTokens.success600);
 }
 
 class _GymThumb extends StatelessWidget {
@@ -531,7 +533,7 @@ class _GymThumb extends StatelessWidget {
           borderRadius: BorderRadius.circular(FFTokens.radiusMd),
         ),
         child: Icon(
-          Icons.fitness_center,
+          FFIcons.dumbbell,
           color: Theme.of(context).colorScheme.onSurfaceVariant,
         ),
       );
@@ -546,7 +548,7 @@ class _GymThumb extends StatelessWidget {
         fallback: Container(
           color: Theme.of(context).colorScheme.surfaceContainerHighest,
           child: Icon(
-            Icons.fitness_center,
+            FFIcons.dumbbell,
             color: Theme.of(context).colorScheme.onSurfaceVariant,
           ),
         ),

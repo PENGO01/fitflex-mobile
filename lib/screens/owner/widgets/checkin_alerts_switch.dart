@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../../app_scope.dart';
@@ -70,7 +71,7 @@ class _CheckinAlertsSwitchState extends State<CheckinAlertsSwitch> {
     return SwitchListTile(
       key: const Key('checkin-alerts-switch'),
       contentPadding: EdgeInsets.zero,
-      secondary: const Icon(Icons.notifications_active_outlined),
+      secondary: const Icon(FFIcons.bellRing),
       title: Text(context.tr('checkinAlerts.title')),
       subtitle: Text(context.tr(on ? 'checkinAlerts.on' : 'checkinAlerts.off')),
       value: on,

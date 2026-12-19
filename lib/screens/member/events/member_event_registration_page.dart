@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -213,7 +214,7 @@ class _MemberEventRegistrationPageState
         leading: IconButton(
           tooltip: context.tr('a11y.back'),
           onPressed: _back,
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(FFIcons.arrowLeft),
         ),
         title: Text(context.tr('events.reg.title')),
       ),
@@ -221,7 +222,7 @@ class _MemberEventRegistrationPageState
           ? Center(
               child: FFEmptyState(
                 key: const Key('reg-gone'),
-                icon: Icons.confirmation_number_outlined,
+                icon: FFIcons.ticket,
                 title: context.tr('events.reg.gone.title'),
                 body: context.tr('events.detail.gone.body'),
               ),
@@ -396,7 +397,7 @@ class _MemberEventRegistrationPageState
         FFSectionTitle(context.tr('events.reg.event')),
         FFActionTile(
           key: const Key('reg-event'),
-          icon: Icons.flag_outlined,
+          icon: FFIcons.flag,
           title: e.title,
           subtitle: [
             r.categoryName,
@@ -409,7 +410,7 @@ class _MemberEventRegistrationPageState
       if (r.teamId != null)
         FFActionTile(
           key: const Key('reg-team'),
-          icon: Icons.groups_outlined,
+          icon: FFIcons.usersRound,
           title: r.teamName ?? context.tr('events.review.team'),
           onTap: () => context.push(AppRoutes.memberEventTeamPath(r.teamId!)),
         ),
@@ -629,7 +630,7 @@ class _MemberEventRegistrationPageState
             IconButton(
               key: const Key('reg-ticket-refresh'),
               tooltip: context.tr('common.retry'),
-              icon: const Icon(Icons.refresh),
+              icon: const Icon(FFIcons.refreshCw),
               onPressed: _load,
             ),
           ],
@@ -649,7 +650,7 @@ class _MemberEventRegistrationPageState
                 borderRadius: BorderRadius.circular(FFTokens.radiusLg),
                 border: Border.all(color: cs.outline),
               ),
-              child: Icon(Icons.qr_code_2, size: 48, color: cs.outline),
+              child: Icon(FFIcons.qrCode, size: 48, color: cs.outline),
             ),
           ),
           const SizedBox(height: FFTokens.spacingSm),

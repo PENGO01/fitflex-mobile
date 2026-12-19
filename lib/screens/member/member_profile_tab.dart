@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:go_router/go_router.dart';
@@ -397,7 +398,7 @@ class _MemberProfileTabState extends State<MemberProfileTab> {
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
-                  Icons.translate,
+                  FFIcons.languages,
                   size: FFTokens.iconMd,
                   color: Theme.of(context).colorScheme.primary,
                 ),
@@ -415,21 +416,21 @@ class _MemberProfileTabState extends State<MemberProfileTab> {
         ),
         FFActionTile(
           key: const Key('profile-edit'),
-          icon: Icons.edit,
+          icon: FFIcons.pencil,
           title: context.tr('member.editProfile'),
           subtitle: context.tr('member.editProfileSubtitle'),
           onTap: _openEditProfile,
         ),
         FFActionTile(
           key: const Key('profile-community'),
-          icon: Icons.people_outline,
+          icon: FFIcons.users,
           title: context.tr('community.title'),
           subtitle: context.tr('community.profileHint'),
           onTap: () => context.push(AppRoutes.memberCommunity),
         ),
         FFActionTile(
           key: const Key('profile-benefits'),
-          icon: Icons.volunteer_activism_outlined,
+          icon: FFIcons.handHeart,
           title: context.tr('benefits.title'),
           subtitle: context.tr('benefits.tile'),
           onTap: () => context.push(AppRoutes.memberBenefits),
@@ -438,14 +439,14 @@ class _MemberProfileTabState extends State<MemberProfileTab> {
         if (gymCustomPassesEnabled)
           FFActionTile(
             key: const Key('profile-gym-passes'),
-            icon: Icons.groups_outlined,
+            icon: FFIcons.usersRound,
             title: context.tr('gymPass.mineTitle'),
             subtitle: context.tr('gymPass.mineTile'),
             onTap: () => context.push(AppRoutes.memberGymPasses),
           ),
         FFActionTile(
           key: const Key('profile-sessions'),
-          icon: Icons.event_repeat_outlined,
+          icon: FFIcons.calendarSync,
           title: context.tr('sessions.title'),
           subtitle: context.tr('sessions.tile'),
           onTap: () => context.push(AppRoutes.memberSessions),
@@ -455,7 +456,7 @@ class _MemberProfileTabState extends State<MemberProfileTab> {
             MemberDataScope.of(context).eventsOptions.registration)
           FFActionTile(
             key: const Key('profile-event-registrations'),
-            icon: Icons.confirmation_number_outlined,
+            icon: FFIcons.ticket,
             title: context.tr('events.mine.title'),
             subtitle: context.tr('events.mine.empty.body'),
             onTap: () => context.push(AppRoutes.memberEventOrders),
@@ -467,18 +468,18 @@ class _MemberProfileTabState extends State<MemberProfileTab> {
       children: [
         FFActionTile(
           key: const Key('profile-privacy'),
-          icon: Icons.privacy_tip_outlined,
+          icon: FFIcons.shieldCheck,
           title: context.tr('privacy.title'),
           onTap: () => context.go(AppRoutes.memberPrivacy),
         ),
         FFActionTile(
-          icon: Icons.lock_outline,
+          icon: FFIcons.lock,
           title: context.tr('member.changePin'),
           onTap: _openChangePinDialog,
         ),
         const SecurityActivityTile(key: Key('profile-security-activity')),
         FFActionTile(
-          icon: Icons.help_outline,
+          icon: FFIcons.circleQuestionMark,
           title: context.tr('member.help'),
           onTap: _openWhatsAppSupport,
         ),
@@ -496,7 +497,7 @@ class _MemberProfileTabState extends State<MemberProfileTab> {
         foregroundColor: FFToneTheme.of(context).danger.fg,
         minimumSize: const Size.fromHeight(48),
       ),
-      icon: const Icon(Icons.logout),
+      icon: const Icon(FFIcons.logOut),
       label: Text(context.tr('home.signout')),
     ),
     const SizedBox(height: FFTokens.spacingXs),

@@ -1,3 +1,4 @@
+import 'package:fitflexmobile/shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -345,7 +346,7 @@ void main() {
     expect(find.byKey(const Key('owner-trainer-socials')), findsOneWidget);
     expect(find.text('Ten years of coaching.'), findsOneWidget);
     expect(find.byType(TextField), findsNothing);
-    expect(find.byIcon(Icons.edit), findsNothing);
+    expect(find.byIcon(FFIcons.pencil), findsNothing);
   });
 
   testWidgets("gym owner sees the nickname, with the trainer's own name", (

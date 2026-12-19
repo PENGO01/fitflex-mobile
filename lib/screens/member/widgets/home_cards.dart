@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -34,7 +35,7 @@ class HomeStreakCard extends StatelessWidget {
       child: Row(
         children: [
           Icon(
-            ended ? Icons.restart_alt : Icons.local_fire_department,
+            ended ? FFIcons.rotateCcw : FFIcons.flame,
             size: 36,
             color: ended
                 ? theme.colorScheme.onSurfaceVariant
@@ -72,7 +73,7 @@ class HomeStreakCard extends StatelessWidget {
                     pick.reason == HomeReason.streakEnded
                 ? openLogActivity(context)
                 : context.go(AppRoutes.memberActivity),
-            icon: const Icon(Icons.chevron_right),
+            icon: const Icon(FFIcons.chevronRight),
           ),
         ],
       ),

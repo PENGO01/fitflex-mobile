@@ -3,6 +3,7 @@
 // get names and phone endings, never amounts (the server omits them).
 // Archived customers are never offered. Offline: nothing selectable (no
 // customer data is kept on the device).
+import '../../../shared/ff_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -204,7 +205,7 @@ class _CustomerPickerState extends State<CustomerPicker> {
           controller: _search,
           label: context.tr('vendor.customers.search'),
           hint: context.tr('vendor.customers.searchHint'),
-          prefixIcon: const Icon(Icons.search),
+          prefixIcon: const Icon(FFIcons.search),
           autofocus: web,
           onChanged: _onSearch,
         ),
@@ -218,7 +219,7 @@ class _CustomerPickerState extends State<CustomerPicker> {
         else ...[
           _tile(
             key: const Key('picker-new'),
-            icon: Icons.person_add_alt,
+            icon: FFIcons.userPlus,
             title: context.tr('vendor.pos.customer.new'),
             onTap: () => setState(() => _adding = true),
           ),
@@ -294,7 +295,7 @@ class _CustomerPickerState extends State<CustomerPicker> {
     final theme = Theme.of(context);
     return _tile(
       key: Key('picker-row-${c['id']}'),
-      icon: Icons.person_outline,
+      icon: FFIcons.user,
       title: name,
       subtitle: [source, ?ending].join(' · '),
       semantics: [

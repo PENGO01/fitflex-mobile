@@ -105,13 +105,14 @@ class _FFFilterChipState extends State<FFFilterChip> {
     final Color border;
     final Color fg;
     if (solid) {
-      fill = sel ? cs.primary : cs.surface;
-      border = sel ? cs.primary : cs.outline;
-      fg = sel ? cs.onPrimary : cs.onSurface;
+      // Choosing is ink (white in dark); lime is kept for the action.
+      fill = sel ? cs.onSurface : cs.surface;
+      border = sel ? cs.onSurface : cs.outline;
+      fg = sel ? cs.surface : cs.onSurface;
     } else {
-      fill = sel ? FFTokens.volt : cs.surface;
-      border = sel ? FFTokens.volt : cs.outline;
-      fg = sel ? FFTokens.onVolt : cs.onSurface;
+      fill = sel ? cs.onSurface : cs.surface;
+      border = sel ? cs.onSurface : cs.outline;
+      fg = sel ? cs.surface : cs.onSurface;
     }
 
     final text = Text(

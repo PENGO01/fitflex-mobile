@@ -2,6 +2,7 @@
 // channel and grouping controls (§3), the header line, figures, share bars
 // and the chart with its spoken summary (§12). Design system V2 only:
 // FFCard, FFPill, FFAlert, FFBadge, FFBarChart and FFTokens / FFToneTheme.
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../../shared/components/components.dart';
@@ -377,7 +378,7 @@ class ReportHeaderLine extends StatelessWidget {
                 ? context.tr('vendor.reports.refresh')
                 : '${context.tr('vendor.reports.refresh')}, $updated',
             onPressed: onRefresh,
-            icon: const Icon(Icons.refresh),
+            icon: const Icon(FFIcons.refreshCw),
           ),
       ],
     );
@@ -567,7 +568,7 @@ class ReportCard extends StatelessWidget {
         Row(
           children: [
             Expanded(child: Text(title, style: theme.textTheme.titleMedium)),
-            if (onTap != null) const Icon(Icons.chevron_right),
+            if (onTap != null) const Icon(FFIcons.chevronRight),
           ],
         ),
         const SizedBox(height: FFTokens.spacingSm),

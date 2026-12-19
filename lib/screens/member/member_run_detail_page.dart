@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -117,7 +118,7 @@ class _MemberRunDetailPageState extends State<MemberRunDetailPage> {
                     child: Row(
                       children: [
                         Icon(
-                          Icons.lock_outline,
+                          FFIcons.lock,
                           size: 14,
                           color: theme.colorScheme.onSurfaceVariant,
                         ),
@@ -133,8 +134,8 @@ class _MemberRunDetailPageState extends State<MemberRunDetailPage> {
                 FFActionTile(
                   key: const Key('run-detail-share'),
                   icon: a.shareWith == null
-                      ? Icons.lock_outline
-                      : Icons.people_outline,
+                      ? FFIcons.lock
+                      : FFIcons.users,
                   title: context.tr('audience.whoCanSee'),
                   subtitle: shareLabel(
                     context,

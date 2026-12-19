@@ -1,3 +1,4 @@
+import '../../../../shared/ff_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -191,7 +192,7 @@ class MemberEventWaitlistView extends StatelessWidget {
             if (c.page.items.isEmpty)
               FFEmptyState(
                 key: const Key('waitlist-empty'),
-                icon: Icons.hourglass_empty,
+                icon: FFIcons.hourglass,
                 title: context.tr('events.waitlist.list.empty'),
                 action: FFButton(
                   key: const Key('waitlist-browse'),
@@ -239,14 +240,14 @@ class MemberEventWaitlistView extends StatelessWidget {
 }
 
 IconData _statusIcon(WaitlistStatus s) => switch (s) {
-  WaitlistStatus.waiting => Icons.hourglass_top,
-  WaitlistStatus.offered => Icons.confirmation_number_outlined,
-  WaitlistStatus.converted => Icons.check_circle_outline,
-  WaitlistStatus.expired => Icons.timer_off_outlined,
-  WaitlistStatus.declined => Icons.undo,
-  WaitlistStatus.left => Icons.logout,
-  WaitlistStatus.removed => Icons.block,
-  _ => Icons.lock_outline,
+  WaitlistStatus.waiting => FFIcons.hourglass,
+  WaitlistStatus.offered => FFIcons.ticket,
+  WaitlistStatus.converted => FFIcons.circleCheck,
+  WaitlistStatus.expired => FFIcons.timerOff,
+  WaitlistStatus.declined => FFIcons.undo2,
+  WaitlistStatus.left => FFIcons.logOut,
+  WaitlistStatus.removed => FFIcons.ban,
+  _ => FFIcons.lock,
 };
 
 FFBadgeTone _statusTone(WaitlistStatus s) => switch (s) {
@@ -543,7 +544,7 @@ class _MemberEventWaitlistPageState extends State<MemberEventWaitlistPage> {
         leading: IconButton(
           tooltip: context.tr('a11y.back'),
           onPressed: _back,
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(FFIcons.arrowLeft),
         ),
         title: Text(context.tr('events.waitlist.list.title')),
       ),
@@ -553,7 +554,7 @@ class _MemberEventWaitlistPageState extends State<MemberEventWaitlistPage> {
           ? Center(
               child: FFEmptyState(
                 key: const Key('waitlist-unavailable'),
-                icon: Icons.hourglass_empty,
+                icon: FFIcons.hourglass,
                 title: context.tr('events.waitlist.error.unavailable'),
               ),
             )

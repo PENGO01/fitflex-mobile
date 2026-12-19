@@ -1,5 +1,6 @@
 // Trainer enquiries as conversations (list, read, reply, close), the shared
 // chat widgets, and "Coach replied" notifications opening the trainer.
+import 'package:fitflexmobile/shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -176,8 +177,8 @@ void main() {
     // are in the data.
     expect(find.byKey(const Key('enquiry-call')), findsNothing);
     expect(find.byKey(const Key('enquiry-email')), findsNothing);
-    expect(find.byIcon(Icons.phone_outlined), findsNothing);
-    expect(find.byIcon(Icons.email_outlined), findsNothing);
+    expect(find.byIcon(FFIcons.phone), findsNothing);
+    expect(find.byIcon(FFIcons.mail), findsNothing);
 
     await tester.enterText(
       find.byKey(const Key('enquiry-reply-field')),

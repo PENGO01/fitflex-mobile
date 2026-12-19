@@ -1,3 +1,4 @@
+import '../../ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../components/components.dart';
@@ -369,7 +370,7 @@ class _ImageFallback extends StatelessWidget {
   @override
   Widget build(BuildContext context) => const Center(
     child: Icon(
-      Icons.shopping_bag_outlined,
+      FFIcons.shoppingBag,
       size: FFTokens.iconXl,
       // On the white well in both themes, so a fixed mid slate (>= 3:1).
       color: FFTokens.inputBorderDark,
@@ -463,7 +464,7 @@ class _CartButton extends StatelessWidget {
                           ),
                         )
                       : Icon(
-                          Icons.add_shopping_cart,
+                          FFIcons.shoppingCart,
                           size: FFTokens.iconMd,
                           color: ink,
                         ),

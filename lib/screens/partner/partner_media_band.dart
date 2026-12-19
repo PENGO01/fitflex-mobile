@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../shared/components/components.dart';
@@ -49,7 +50,7 @@ class PartnerBandPreview extends StatelessWidget {
         headlineAccent: context.tr('hero.owner.accent'),
         actions: [
           FFButton(
-            icon: Icons.qr_code_scanner,
+            icon: FFIcons.scanQrCode,
             label: context.tr('owner.checkin'),
             onPressed: inert,
           ),
@@ -68,12 +69,12 @@ class PartnerBandPreview extends StatelessWidget {
         actions: [
           FFButton(
             label: context.tr('checkin.scan'),
-            icon: Icons.qr_code_scanner,
+            icon: FFIcons.scanQrCode,
             onPressed: inert,
           ),
           FFButton(
             label: context.tr('checkin.showQr'),
-            icon: Icons.qr_code_2,
+            icon: FFIcons.qrCode,
             variant: FFButtonVariant.onPhoto,
             onPressed: inert,
           ),
@@ -93,7 +94,7 @@ class PartnerBandPreview extends StatelessWidget {
         actions: [
           FFButton(
             label: context.tr('vendor.addProduct'),
-            icon: Icons.add,
+            icon: FFIcons.plus,
             onPressed: inert,
           ),
         ],

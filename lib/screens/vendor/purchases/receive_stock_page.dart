@@ -2,6 +2,7 @@
 // came from, what came, what it cost, what was paid. Online only: the form
 // is kept as a local draft (Q-5) and a delivery is never queued. A clientRef
 // is made on the first Confirm and reused on Try again.
+import '../../../shared/ff_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -863,7 +864,7 @@ class _ReceiveStockPageState extends State<ReceiveStockPage> {
           leading: IconButton(
             key: const Key('purchase-close'),
             tooltip: t('vendor.purchases.close'),
-            icon: const Icon(Icons.close),
+            icon: const Icon(FFIcons.x),
             onPressed: _scanOpen ? _closeScan : _leave,
           ),
           title: Column(
@@ -1024,7 +1025,7 @@ class _ReceiveStockPageState extends State<ReceiveStockPage> {
                         ? 'vendor.purchases.change'
                         : 'vendor.purchases.chooseSupplier',
                   ),
-                  icon: Icons.local_shipping_outlined,
+                  icon: FFIcons.truck,
                   variant: FFButtonVariant.secondary,
                   visualDensity: VisualDensity.standard,
                   onPressed: _chooseSupplier,
@@ -1130,7 +1131,7 @@ class _ReceiveStockPageState extends State<ReceiveStockPage> {
         FFEmptyState(
           key: const Key('purchase-no-items'),
           title: t('vendor.purchases.noItems'),
-          icon: Icons.inventory_2_outlined,
+          icon: FFIcons.package,
         ),
       for (final l in _draft.lines) _lineCard(l),
       Wrap(
@@ -1140,7 +1141,7 @@ class _ReceiveStockPageState extends State<ReceiveStockPage> {
           FFButton(
             key: const Key('purchase-add-item'),
             label: t('vendor.purchases.addItem'),
-            icon: Icons.add,
+            icon: FFIcons.plus,
             variant: FFButtonVariant.ghost,
             visualDensity: VisualDensity.standard,
             onPressed: _draft.lines.length >= purchaseMaxLines
@@ -1151,7 +1152,7 @@ class _ReceiveStockPageState extends State<ReceiveStockPage> {
             FFButton(
               key: const Key('purchase-scan'),
               label: t('vendor.scan.scanItems'),
-              icon: Icons.qr_code_scanner,
+              icon: FFIcons.scanQrCode,
               variant: FFButtonVariant.ghost,
               visualDensity: VisualDensity.standard,
               focusNode: _scanButtonFocus,
@@ -1214,7 +1215,7 @@ class _ReceiveStockPageState extends State<ReceiveStockPage> {
                     'name': name,
                   }),
                   style: IconButton.styleFrom(minimumSize: const Size(48, 48)),
-                  icon: const Icon(Icons.delete_outline),
+                  icon: const Icon(FFIcons.trash2),
                   onPressed: () => _removeLine(l),
                 ),
               ],
@@ -1222,7 +1223,7 @@ class _ReceiveStockPageState extends State<ReceiveStockPage> {
             Row(
               children: [
                 stepButton(
-                  Icons.remove,
+                  FFIcons.minus,
                   'minus',
                   'vendor.purchases.oneFewer',
                   -1,
@@ -1253,7 +1254,7 @@ class _ReceiveStockPageState extends State<ReceiveStockPage> {
                     onChanged: (v) => _draft.setQty(l, int.tryParse(v) ?? 0),
                   ),
                 ),
-                stepButton(Icons.add, 'plus', 'vendor.purchases.oneMore', 1),
+                stepButton(FFIcons.plus, 'plus', 'vendor.purchases.oneMore', 1),
               ],
             ),
             const SizedBox(height: FFTokens.spacingXs),
@@ -1382,7 +1383,7 @@ class _ReceiveStockPageState extends State<ReceiveStockPage> {
                     children: [
                       Expanded(child: Text(summary)),
                       Icon(
-                        _detailsOpen ? Icons.expand_less : Icons.expand_more,
+                        _detailsOpen ? FFIcons.chevronUp : FFIcons.chevronDown,
                       ),
                     ],
                   ),
@@ -1952,7 +1953,7 @@ class _ProductPickerState extends State<_ProductPicker> {
           key: const Key('purchase-product-search'),
           controller: _q,
           label: t('vendor.purchases.searchProducts'),
-          prefixIcon: const Icon(Icons.search),
+          prefixIcon: const Icon(FFIcons.search),
           onChanged: (_) => setState(() {}),
           suffixIcon: widget.scan
               ? IconButton(
@@ -1962,7 +1963,7 @@ class _ProductPickerState extends State<_ProductPicker> {
                     visualDensity: VisualDensity.standard,
                   ),
                   tooltip: t('vendor.scan.open'),
-                  icon: const Icon(Icons.qr_code_scanner),
+                  icon: const Icon(FFIcons.scanQrCode),
                   onPressed: () => Navigator.of(context).pop(_Picked.scan()),
                 )
               : null,
@@ -2136,7 +2137,7 @@ class _SupplierPickerState extends State<_SupplierPicker> {
           key: const Key('supplier-picker-search'),
           controller: _q,
           label: t('vendor.suppliers.search'),
-          prefixIcon: const Icon(Icons.search),
+          prefixIcon: const Icon(FFIcons.search),
           onChanged: (_) {
             _debounce?.cancel();
             _debounce = Timer(const Duration(milliseconds: 300), _load);
@@ -2168,7 +2169,7 @@ class _SupplierPickerState extends State<_SupplierPicker> {
             child: FFButton(
               key: const Key('supplier-picker-add'),
               label: t('vendor.suppliers.add'),
-              icon: Icons.add,
+              icon: FFIcons.plus,
               variant: FFButtonVariant.ghost,
               visualDensity: VisualDensity.standard,
               onPressed: () => setState(() => _adding = true),

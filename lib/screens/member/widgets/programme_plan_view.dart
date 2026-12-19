@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -93,7 +94,7 @@ class ProgrammePlanView extends StatelessWidget {
                     key: const Key('programme-streak'),
                     children: [
                       Icon(
-                        Icons.local_fire_department,
+                        FFIcons.flame,
                         size: 20,
                         color: dark ? FFTokens.fuelOnDark : FFTokens.fuel,
                       ),
@@ -151,7 +152,7 @@ class _TodayCard extends StatelessWidget {
       body = [
         Row(
           children: [
-            Icon(Icons.check_circle, color: scheme.primary),
+            Icon(FFIcons.circleCheck, color: scheme.primary),
             const SizedBox(width: FFTokens.spacingXs),
             Expanded(
               child: Text(
@@ -205,7 +206,7 @@ class _TodayCard extends StatelessWidget {
           FFButton(
             key: const Key('programme-today-start'),
             label: context.tr('workout.start'),
-            icon: Icons.play_arrow,
+            icon: FFIcons.play,
             onPressed: () => context.go(workoutRoute(day.workoutId!)),
           ),
         ],
@@ -278,7 +279,7 @@ class _ProgrammeDayRow extends StatelessWidget {
           child: Row(
             children: [
               Icon(
-                state == 'done' ? Icons.check_circle : programmeDayIcon(type),
+                state == 'done' ? FFIcons.circleCheck : programmeDayIcon(type),
                 color: state == 'done' || state == 'today'
                     ? scheme.primary
                     : scheme.onSurfaceVariant,
@@ -305,7 +306,7 @@ class _ProgrammeDayRow extends StatelessWidget {
                 label: context.tr('programmes.state.$state'),
                 filled: state == 'today',
               ),
-              if (tappable) const Icon(Icons.chevron_right),
+              if (tappable) const Icon(FFIcons.chevronRight),
             ],
           ),
         ),

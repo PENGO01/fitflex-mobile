@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -298,7 +299,7 @@ class _MemberEventOrdersPageState extends State<MemberEventOrdersPage> {
         leading: IconButton(
           tooltip: context.tr('a11y.back'),
           onPressed: _back,
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(FFIcons.arrowLeft),
         ),
         title: Text(context.tr('events.mine.title')),
       ),
@@ -394,7 +395,7 @@ class _MemberEventOrdersPageState extends State<MemberEventOrdersPage> {
       else if (_regs.items.isEmpty)
         FFEmptyState(
           key: const Key('mine-regs-empty'),
-          icon: Icons.confirmation_number_outlined,
+          icon: FFIcons.ticket,
           title: context.tr('events.mine.empty.title'),
           body: context.tr('events.mine.empty.body'),
           action: FFButton(
@@ -589,7 +590,7 @@ class _MemberEventOrdersPageState extends State<MemberEventOrdersPage> {
       else if (_orders.items.isEmpty)
         FFEmptyState(
           key: const Key('mine-orders-empty'),
-          icon: Icons.receipt_long_outlined,
+          icon: FFIcons.receiptText,
           title: context.tr('events.mine.orders.empty'),
           body: context.tr('events.mine.empty.body'),
         )

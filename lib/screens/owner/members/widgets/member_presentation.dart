@@ -2,6 +2,7 @@
 // badge tones, icons and localized labels. Keeps mapping in one place so the
 // list + detail screens render statuses identically.
 
+import '../../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../shared/components/components.dart';
@@ -28,8 +29,8 @@ extension OwnerMemberStatusUi on OwnerMemberStatus {
 
 extension OwnerMemberTypeUi on OwnerMemberType {
   IconData get icon => switch (this) {
-    OwnerMemberType.direct => Icons.person_outline,
-    OwnerMemberType.fitflex => Icons.directions_run,
+    OwnerMemberType.direct => FFIcons.user,
+    OwnerMemberType.fitflex => FFIcons.personRunning,
   };
 
   String label(BuildContext context) => switch (this) {

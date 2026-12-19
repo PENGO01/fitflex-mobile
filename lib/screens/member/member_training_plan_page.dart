@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -130,7 +131,7 @@ class _MemberTrainingPlanPageState extends State<MemberTrainingPlanPage>
         onPressed: () => context.go(AppRoutes.memberActivity),
         variant: FFButtonVariant.ghost,
         size: FFButtonSize.sm,
-        icon: Icons.arrow_back,
+        icon: FFIcons.arrowLeft,
       ),
     );
 
@@ -335,10 +336,10 @@ class _DayTile extends StatelessWidget {
             children: [
               Icon(
                 day.isDone
-                    ? Icons.check_circle
+                    ? FFIcons.circleCheck
                     : day.status == 'skipped' || day.status == 'removed'
-                    ? Icons.remove_circle_outline
-                    : Icons.fitness_center,
+                    ? FFIcons.circleMinus
+                    : FFIcons.dumbbell,
                 color: day.isDone || highlight
                     ? theme.colorScheme.primary
                     : theme.colorScheme.onSurfaceVariant,
@@ -359,7 +360,7 @@ class _DayTile extends StatelessWidget {
                 ),
               ),
               FFPill(label: status, filled: highlight),
-              if (onTap != null) const Icon(Icons.chevron_right),
+              if (onTap != null) const Icon(FFIcons.chevronRight),
             ],
           ),
         ),

@@ -2,6 +2,7 @@
 // many ("Delivers to") from GET /shop/areas, as a tree. In multi mode a
 // picked country, region or city covers everything beneath it: those rows
 // show ticked and disabled with "Included in {parent}".
+import '../ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../components/components.dart';
@@ -188,7 +189,7 @@ class _FFAreaPickerState extends State<FFAreaPicker> {
         FFTextField(
           key: const Key('ff-area-search'),
           hint: context.tr('vendor.areas.search'),
-          prefixIcon: const Icon(Icons.search, size: 20),
+          prefixIcon: const Icon(FFIcons.search, size: 20),
           onChanged: (v) => setState(() => _query = v),
         ),
         const SizedBox(height: FFTokens.spacingSm),
@@ -289,8 +290,8 @@ class _FFAreaPickerState extends State<FFAreaPicker> {
       );
     }
     final icon = widget.multi
-        ? (checked ? Icons.check_box : Icons.check_box_outline_blank)
-        : (checked ? Icons.radio_button_checked : Icons.radio_button_unchecked);
+        ? (checked ? FFIcons.squareCheck : FFIcons.square)
+        : (checked ? FFIcons.circleDot : FFIcons.circle);
     return Semantics(
       key: Key('ff-area-row-${a.id}'),
       button: true,

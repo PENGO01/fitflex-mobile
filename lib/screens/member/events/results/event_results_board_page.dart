@@ -1,3 +1,4 @@
+import '../../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -184,7 +185,7 @@ class _EventResultsBoardPageState extends State<EventResultsBoardPage> {
         leading: IconButton(
           tooltip: context.tr('a11y.back'),
           onPressed: _back,
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(FFIcons.arrowLeft),
         ),
         title: Text(context.tr('events.board.title')),
       ),
@@ -292,7 +293,7 @@ class _EventResultsBoardPageState extends State<EventResultsBoardPage> {
           key: const Key('board-search'),
           controller: _search,
           label: context.tr('events.board.search'),
-          prefixIcon: const Icon(Icons.search),
+          prefixIcon: const Icon(FFIcons.search),
           textInputAction: TextInputAction.search,
           onChanged: (v) {
             _q = v;

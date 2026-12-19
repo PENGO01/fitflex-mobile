@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -17,7 +18,7 @@ class MerchBackButton extends StatelessWidget {
   Widget build(BuildContext context) => IconButton(
     key: const Key('merch-back'),
     tooltip: context.tr('a11y.back'),
-    icon: const Icon(Icons.arrow_back),
+    icon: const Icon(FFIcons.arrowLeft),
     onPressed: () =>
         context.canPop() ? context.pop() : context.go(AppRoutes.vendorHome),
   );

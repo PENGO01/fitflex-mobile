@@ -7,6 +7,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:fitflexmobile/shared/ff_icons.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -2263,7 +2264,7 @@ void qaRound2() {
       await _pump(tester, api);
       expect(
         tester.widget<Icon>(_key('shop-home-icon-recommended')).icon,
-        Icons.trending_up,
+        FFIcons.trendingUp,
       );
     });
 
@@ -2280,7 +2281,7 @@ void qaRound2() {
       await _pump(tester, api);
       expect(
         tester.widget<Icon>(_key('shop-home-icon-recommended')).icon,
-        Icons.person_outline,
+        FFIcons.user,
       );
     });
 

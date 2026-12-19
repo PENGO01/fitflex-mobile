@@ -1,4 +1,5 @@
 import 'package:fitflexmobile/shared/components/components.dart';
+import 'package:fitflexmobile/shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -10,9 +11,9 @@ void main() {
     expect(find.byType(Icon), findsNothing);
     await pumpFF(
       t,
-      const FFEmptyState(title: 'Nothing', icon: Icons.fitness_center),
+      const FFEmptyState(title: 'Nothing', icon: FFIcons.dumbbell),
     );
-    expect(find.byIcon(Icons.fitness_center), findsOneWidget);
+    expect(find.byIcon(FFIcons.dumbbell), findsOneWidget);
   });
 
   for (final lang in ['en', 'sw']) {

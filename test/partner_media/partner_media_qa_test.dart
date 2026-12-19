@@ -11,6 +11,7 @@ import 'package:fitflexmobile/screens/partner/partner_media_page.dart';
 import 'package:fitflexmobile/shared/api_client.dart';
 import 'package:fitflexmobile/shared/components/components.dart';
 import 'package:fitflexmobile/shared/design_tokens.dart';
+import 'package:fitflexmobile/shared/ff_icons.dart';
 import 'package:fitflexmobile/shared/i18n.dart';
 import 'package:fitflexmobile/shared/partner_media/partner_hero_builder.dart';
 import 'package:fitflexmobile/shared/partner_media/partner_media_flag.dart';
@@ -104,12 +105,12 @@ Future<double> _homeBannerHeight(WidgetTester tester) async {
                     actions: [
                       FFButton(
                         label: FFLocale.textOf('en', 'checkin.scan')!,
-                        icon: Icons.qr_code_scanner,
+                        icon: FFIcons.scanQrCode,
                         onPressed: () {},
                       ),
                       FFButton(
                         label: FFLocale.textOf('en', 'checkin.showQr')!,
-                        icon: Icons.qr_code_2,
+                        icon: FFIcons.qrCode,
                         variant: FFButtonVariant.onPhoto,
                         onPressed: () {},
                       ),

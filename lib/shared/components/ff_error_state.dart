@@ -1,3 +1,4 @@
+import '../ff_icons.dart';
 import 'package:flutter/material.dart';
 import '../design_tokens.dart';
 import '../i18n.dart';
@@ -9,7 +10,7 @@ import 'ff_button.dart';
 class FFErrorState extends StatelessWidget {
   const FFErrorState({
     super.key,
-    this.icon = Icons.error_outline,
+    this.icon = FFIcons.circleAlert,
     this.title,
     this.message,
     this.onRetry,
@@ -67,7 +68,7 @@ class FFErrorState extends StatelessWidget {
               const SizedBox(height: FFTokens.spacingMd),
               FFButton(
                 label: retryLabel ?? context.tr('common.retry'),
-                icon: Icons.refresh,
+                icon: FFIcons.refreshCw,
                 variant: FFButtonVariant.secondary,
                 onPressed: onRetry,
               ),

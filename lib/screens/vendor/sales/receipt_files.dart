@@ -4,6 +4,7 @@
 // for a sale still queued. No flag (Q-11): it only changes what the
 // vendor's own Share button produces, and nothing leaves the device until
 // the vendor shares it.
+import '../../../shared/ff_icons.dart';
 import 'dart:async';
 import 'dart:typed_data';
 
@@ -367,7 +368,7 @@ class _ReceiptShareSheetState extends State<ReceiptShareSheet> {
           ],
           ReceiptShareRow(
             key: const Key('receipt-share-image'),
-            icon: Icons.image_outlined,
+            icon: FFIcons.image,
             label: context.tr(
               web ? 'vendor.receipt.downloadImage' : 'vendor.receipt.asImage',
             ),
@@ -382,7 +383,7 @@ class _ReceiptShareSheetState extends State<ReceiptShareSheet> {
           ),
           ReceiptShareRow(
             key: const Key('receipt-share-pdf'),
-            icon: Icons.picture_as_pdf_outlined,
+            icon: FFIcons.fileText,
             label: context.tr(
               web ? 'vendor.documents.openPdf' : 'vendor.receipt.asPdf',
             ),
@@ -397,7 +398,7 @@ class _ReceiptShareSheetState extends State<ReceiptShareSheet> {
           ),
           ReceiptShareRow(
             key: const Key('receipt-share-text'),
-            icon: Icons.notes,
+            icon: FFIcons.text,
             label: context.tr('vendor.documents.shareText'),
             semantics: fillIn(context.tr('vendor.documents.a11y.text'), {
               'title': context.tr('vendor.documents.receipt'),

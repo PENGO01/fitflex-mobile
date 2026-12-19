@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -276,8 +277,8 @@ class _MemberRecordRunPageState extends State<MemberRecordRunPage> {
                 FFActionTile(
                   key: const Key('run-share'),
                   icon: _shareChosen && _share == null
-                      ? Icons.lock_outline
-                      : Icons.people_outline,
+                      ? FFIcons.lock
+                      : FFIcons.users,
                   title: context.tr('audience.whoCanSee'),
                   subtitle: _shareChosen
                       ? shareLabel(context, _share)
@@ -436,7 +437,7 @@ class _Controls extends StatelessWidget {
           key: const Key('run-start'),
           style: big,
           onPressed: onStart,
-          icon: const Icon(Icons.play_arrow),
+          icon: const Icon(FFIcons.play),
           label: Text(context.tr('run.start')),
         );
       case RunState.recording:
@@ -444,7 +445,7 @@ class _Controls extends StatelessWidget {
           key: const Key('run-pause'),
           style: big,
           onPressed: recorder.pause,
-          icon: const Icon(Icons.pause),
+          icon: const Icon(FFIcons.pause),
           label: Text(context.tr('run.pause')),
         );
       case RunState.paused:
@@ -455,7 +456,7 @@ class _Controls extends StatelessWidget {
                 key: const Key('run-resume'),
                 style: big,
                 onPressed: onResume,
-                icon: const Icon(Icons.play_arrow),
+                icon: const Icon(FFIcons.play),
                 label: Text(context.tr('run.resume')),
               ),
             ),
@@ -467,7 +468,7 @@ class _Controls extends StatelessWidget {
                   minimumSize: const Size.fromHeight(56),
                 ),
                 onPressed: onFinish,
-                icon: const Icon(Icons.flag),
+                icon: const Icon(FFIcons.flag),
                 label: Text(context.tr('run.finish')),
               ),
             ),

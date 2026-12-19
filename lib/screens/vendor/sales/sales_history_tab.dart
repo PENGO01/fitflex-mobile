@@ -1,6 +1,7 @@
 // Vendor tools · S3: the Sales tab on the vendor home (spec §5.1) — sales
 // waiting on this device first, then the server's history for a range with
 // its summary (the server sums it; the app never adds pages up).
+import '../../../shared/ff_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -194,10 +195,10 @@ class VendorSalesTabState extends State<VendorSalesTab> {
                 padding: const EdgeInsets.all(FFTokens.spacingMd),
                 child: Row(
                   children: [
-                    const Icon(Icons.account_balance_wallet_outlined),
+                    const Icon(FFIcons.wallet),
                     const SizedBox(width: FFTokens.spacingSm),
                     Expanded(child: Text(text)),
-                    const Icon(Icons.chevron_right),
+                    const Icon(FFIcons.chevronRight),
                   ],
                 ),
               ),
@@ -398,7 +399,7 @@ class VendorSalesTabState extends State<VendorSalesTab> {
                 children: [
                   Expanded(
                     child: FFStatTile(
-                      icon: Icons.receipt_long_outlined,
+                      icon: FFIcons.receiptText,
                       value: '${s['count'] ?? 0}',
                       label: context.tr('vendor.sales.count'),
                     ),
@@ -406,7 +407,7 @@ class VendorSalesTabState extends State<VendorSalesTab> {
                   const SizedBox(width: FFTokens.spacingSm),
                   Expanded(
                     child: FFStatTile(
-                      icon: Icons.payments_outlined,
+                      icon: FFIcons.banknote,
                       value: formatCurrency((s['totalTzs'] as num?) ?? 0),
                       label: context.tr('vendor.sales.total'),
                       // Money is never cut off: it shrinks to fit.
@@ -495,10 +496,10 @@ class VendorSalesTabState extends State<VendorSalesTab> {
           FFEmptyState(
             key: const Key('sales-empty-first'),
             title: context.tr('vendor.sales.emptyFirst'),
-            icon: Icons.point_of_sale_outlined,
+            icon: FFIcons.calculator,
             action: FFButton(
               label: context.tr('vendor.pos.newSale'),
-              icon: Icons.add_shopping_cart,
+              icon: FFIcons.shoppingCart,
               onPressed: () => context.push(posRoute),
             ),
           )

@@ -2,6 +2,7 @@
 // to sync and those the server refused ("Needs fixing"), with Count stock,
 // Try again, Edit sale and Discard. Opens even with the feature switched off
 // while sales wait here (§6.6); nothing is ever deleted automatically.
+import '../../../shared/ff_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -219,7 +220,7 @@ class _SalesSyncPageState extends State<SalesSyncPage> {
           FFEmptyState(
             key: const Key('sync-done'),
             title: context.tr('vendor.sync.done'),
-            icon: Icons.cloud_done_outlined,
+            icon: FFIcons.cloudCheck,
           ),
         ],
       );

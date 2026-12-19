@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../../shared/activity/goal.dart';
@@ -100,7 +101,7 @@ class ClientSummaryCard extends StatelessWidget {
                     ),
                   ),
                 ),
-                if (onTap != null) const Icon(Icons.chevron_right),
+                if (onTap != null) const Icon(FFIcons.chevronRight),
               ],
             ),
             const SizedBox(height: FFTokens.spacingSm),
@@ -132,7 +133,7 @@ class ClientSummaryCard extends StatelessWidget {
                   if (s.goal case final g?)
                     _Fact(
                       key: const Key('summary-goal'),
-                      icon: g.completed ? Icons.flag : Icons.flag_outlined,
+                      icon: g.completed ? FFIcons.flag : FFIcons.flag,
                       color: g.completed ? theme.colorScheme.primary : null,
                       text:
                           '${context.tr('digest.goal')}: ${_goalLine(context, g)}',
@@ -140,7 +141,7 @@ class ClientSummaryCard extends StatelessWidget {
                   if (s.streak case final n?)
                     _Fact(
                       key: const Key('summary-streak'),
-                      icon: Icons.local_fire_department,
+                      icon: FFIcons.flame,
                       color: n > 0 ? FFTokens.warning500 : null,
                       text: context
                           .tr('streak.activity.current')
@@ -157,8 +158,8 @@ class ClientSummaryCard extends StatelessWidget {
                   child: _Fact(
                     key: Key('summary-prompt-${p.code}'),
                     icon: p.positive
-                        ? Icons.check_circle_outline
-                        : Icons.info_outline,
+                        ? FFIcons.circleCheck
+                        : FFIcons.info,
                     color: p.positive
                         ? theme.colorScheme.primary
                         : FFTokens.warning500,

@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -858,7 +859,7 @@ class _MobileMoneyPayPanelState extends State<MobileMoneyPayPanel>
     FFButton(
       key: const Key('momo-page-open'),
       label: context.tr('momo.page.open'),
-      icon: Icons.open_in_new,
+      icon: FFIcons.externalLink,
       loading: _stage == MomoStage.sending,
       fullWidth: true,
       maxLines: 2,
@@ -988,7 +989,7 @@ class _MobileMoneyPayPanelState extends State<MobileMoneyPayPanel>
             FFButton(
               key: const Key('momo-page-reopen'),
               label: context.tr('momo.page.reopen'),
-              icon: Icons.open_in_new,
+              icon: FFIcons.externalLink,
               variant: FFButtonVariant.secondary,
               fullWidth: true,
               maxLines: 2,
@@ -1024,10 +1025,10 @@ class _MobileMoneyPayPanelState extends State<MobileMoneyPayPanel>
         children.addAll([
           Icon(
             _stage == MomoStage.success
-                ? Icons.check_circle
+                ? FFIcons.circleCheck
                 : _stage == MomoStage.failed
-                ? Icons.error_outline
-                : Icons.hourglass_top_rounded,
+                ? FFIcons.circleAlert
+                : FFIcons.hourglass,
             size: 40,
             color: _stage == MomoStage.success
                 ? theme.colorScheme.primary
@@ -1190,7 +1191,7 @@ class _PayNowButtonState extends State<PayNowButton> {
             child: FFButton(
               key: Key('pay-now-${widget.request.id}'),
               label: context.tr('momo.payNow'),
-              icon: Icons.phone_android,
+              icon: FFIcons.smartphone,
               onPressed: _pay,
             ),
           ),

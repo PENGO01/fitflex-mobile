@@ -1,3 +1,4 @@
+import '../ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../design_tokens.dart';
@@ -11,7 +12,7 @@ class FFTodayCard extends StatelessWidget {
   const FFTodayCard({
     super.key,
     required this.chipLabel,
-    this.chipIcon = Icons.today,
+    this.chipIcon = FFIcons.calendar1,
     this.value,
     this.valueLabel,
     this.title,

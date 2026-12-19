@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -180,14 +181,14 @@ class _VendorFlashSaleFormRouteState extends State<VendorFlashSaleFormRoute> {
       final offline = isNetworkError(_error!);
       body = FFErrorState(
         key: const Key('merch-sale-form-error'),
-        icon: offline ? Icons.wifi_off : Icons.error_outline,
+        icon: offline ? FFIcons.wifiOff : FFIcons.circleAlert,
         title: context.tr(offline ? 'merch.offlineTitle' : 'merch.sales.error'),
         onRetry: _load,
       );
     } else {
       body = FFEmptyState(
         key: const Key('merch-sale-form-blocked'),
-        icon: Icons.bolt_outlined,
+        icon: FFIcons.zap,
         title: context.tr(_blocked!),
         action: FFButton(
           label: context.tr('merch.back'),
@@ -1030,7 +1031,7 @@ class _VendorFlashSaleFormPageState extends State<VendorFlashSaleFormPage> {
             child: FFButton(
               key: Key('merch-sale-$key'),
               label: text,
-              icon: Icons.event_outlined,
+              icon: FFIcons.calendar,
               variant: FFButtonVariant.secondary,
               fullWidth: true,
               visualDensity: VisualDensity.standard,

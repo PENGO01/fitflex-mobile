@@ -1,3 +1,4 @@
+import '../../../../shared/ff_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -613,7 +614,7 @@ class _MemberEventRegisterPageState extends State<MemberEventRegisterPage> {
           leading: IconButton(
             tooltip: context.tr('a11y.back'),
             onPressed: _back,
-            icon: const Icon(Icons.arrow_back),
+            icon: const Icon(FFIcons.arrowLeft),
           ),
           title: Text(context.tr('events.register.title')),
           bottom: PreferredSize(
@@ -639,7 +640,7 @@ class _MemberEventRegisterPageState extends State<MemberEventRegisterPage> {
             ? Center(
                 child: FFEmptyState(
                   key: const Key('register-gone'),
-                  icon: Icons.event_busy_outlined,
+                  icon: FFIcons.calendarX,
                   title: context.tr('events.detail.gone.title'),
                   body: context.tr('events.detail.gone.body'),
                 ),

@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../app_scope.dart';
@@ -54,7 +55,7 @@ class OwnerStatementCard extends StatelessWidget {
                   tone: statementTone(s.status),
                 ),
                 Icon(
-                  Icons.chevron_right,
+                  FFIcons.chevronRight,
                   color: theme.textTheme.bodySmall?.color,
                 ),
               ],

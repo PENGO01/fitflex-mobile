@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../design_tokens.dart';
+import 'ff_icons.dart';
 import 'tone_theme.dart';
 
 /// FitFlex Africa design tokens (brand kit, December 2026).
@@ -399,6 +401,13 @@ class FFTokens {
       ? darkFgMuted
       : lightFgMuted;
 
+  /// The fill of a chosen card: a whisper of ink, with a 2px ink edge doing
+  /// the talking. Opaque, so shadows and grounds never show through it.
+  static Color selectedFill(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    return Color.alphaBlend(cs.onSurface.withValues(alpha: 0.04), cs.surface);
+  }
+
   // ── Role-card accent icon colors ──
   static const Color iconAccentGreen = Color(0xFFD4EF68);
   static const Color accentOrange = Color(0xFFF79009);
@@ -439,6 +448,12 @@ const TextStyle _ffButtonLabel = TextStyle(
   letterSpacing: 0,
 );
 
+/// The back and close icons Flutter draws by itself (app bars, sheets).
+final ActionIconThemeData _ffActionIcons = ActionIconThemeData(
+  backButtonIconBuilder: (_) => const Icon(FFIcons.arrowLeft),
+  closeButtonIconBuilder: (_) => const Icon(FFIcons.x),
+);
+
 ThemeData buildDarkTheme() {
   const bg = FFTokens.darkBg;
   const surface = FFTokens.darkSurface;
@@ -450,6 +465,7 @@ ThemeData buildDarkTheme() {
 
   return ThemeData(
     useMaterial3: true,
+    actionIconTheme: _ffActionIcons,
     fontFamily: FFTokens.fontSans,
     brightness: Brightness.dark,
     extensions: const <ThemeExtension<dynamic>>[FFToneTheme.dark],
@@ -836,6 +852,7 @@ ThemeData buildTheme() {
 
   return ThemeData(
     useMaterial3: true,
+    actionIconTheme: _ffActionIcons,
     fontFamily: FFTokens.fontSans,
     brightness: Brightness.light,
     extensions: const <ThemeExtension<dynamic>>[FFToneTheme.light],
@@ -1022,7 +1039,7 @@ ThemeData buildTheme() {
     ),
     // ── Buttons ───────────────────────────────────────────────────────────────
     filledButtonTheme: FilledButtonThemeData(
-      // DS v1.0: the primary button is lime with forest text (11.5:1).
+      // DS v1.0: the primary button is lime with black text (15.6:1).
       style: FilledButton.styleFrom(
         backgroundColor: FFTokens.volt,
         foregroundColor: FFTokens.onVolt,

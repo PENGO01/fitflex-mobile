@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -518,7 +519,7 @@ class _MemberWorkoutPageState extends State<MemberWorkoutPage> {
               key: const Key('workout-start'),
               label: context.tr('workout.start'),
               onPressed: _busy ? null : _start,
-              icon: Icons.play_arrow,
+              icon: FFIcons.play,
             ),
           ),
           Center(
@@ -559,7 +560,7 @@ class _MemberWorkoutPageState extends State<MemberWorkoutPage> {
               key: const Key('workout-finish'),
               label: context.tr('workout.finish'),
               onPressed: _busy ? null : _finish,
-              icon: Icons.flag_outlined,
+              icon: FFIcons.flag,
             ),
           ),
         ],
@@ -624,8 +625,8 @@ class _MemberWorkoutPageState extends State<MemberWorkoutPage> {
                   onPressed: () => _toggleExercise(e),
                   icon: Icon(
                     e.isComplete
-                        ? Icons.check_circle
-                        : Icons.check_circle_outline,
+                        ? FFIcons.circleCheck
+                        : FFIcons.circleCheck,
                     color: e.isComplete ? theme.colorScheme.primary : null,
                   ),
                 ),
@@ -697,7 +698,7 @@ class _MemberWorkoutPageState extends State<MemberWorkoutPage> {
                       onPressed: () => setState(() => _noteOpen.add(e.id)),
                       variant: FFButtonVariant.ghost,
                       size: FFButtonSize.sm,
-                      icon: Icons.edit_note,
+                      icon: FFIcons.notebookPen,
                     ),
                   )
           else if ((e.notes ?? '').isNotEmpty)
@@ -878,7 +879,7 @@ class _AlternativesSheetState extends State<_AlternativesSheet> {
                       subtitle: Text(
                         [_target(context, a), ?a.description].join(' · '),
                       ),
-                      trailing: const Icon(Icons.swap_horiz),
+                      trailing: const Icon(FFIcons.arrowLeftRight),
                       onTap: () => Navigator.pop(context, a),
                     ),
               ],
@@ -901,7 +902,7 @@ class _BackRow extends StatelessWidget {
         onPressed: () => context.go(AppRoutes.memberActivity),
         variant: FFButtonVariant.ghost,
         size: FFButtonSize.sm,
-        icon: Icons.arrow_back,
+        icon: FFIcons.arrowLeft,
       ),
     );
   }
@@ -959,7 +960,7 @@ class _CompleteView extends StatelessWidget {
       padding: const EdgeInsets.all(FFTokens.spacingLg),
       children: [
         _BackRow(),
-        Icon(Icons.emoji_events, size: 48, color: theme.colorScheme.primary),
+        Icon(FFIcons.trophy, size: 48, color: theme.colorScheme.primary),
         const SizedBox(height: FFTokens.spacingSm),
         Text(
           context.tr('workout.complete'),
@@ -979,19 +980,19 @@ class _CompleteView extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               tile(
-                Icons.timer_outlined,
+                FFIcons.timer,
                 context.tr('workout.duration'),
                 '${s.durationMinutes} ${context.tr('activity.min')}',
               ),
               const SizedBox(width: FFTokens.spacingSm),
               tile(
-                Icons.fitness_center,
+                FFIcons.dumbbell,
                 context.tr('workout.exercisesDone'),
                 '${s.exercisesCompleted}/${s.exercisesTotal}',
               ),
               const SizedBox(width: FFTokens.spacingSm),
               tile(
-                Icons.repeat,
+                FFIcons.repeat,
                 context.tr('workout.setsDone'),
                 '${s.setsCompleted}/${s.setsTotal}',
               ),
@@ -1117,7 +1118,7 @@ class _CompleteView extends StatelessWidget {
               child: Row(
                 children: [
                   const Icon(
-                    Icons.emoji_events_outlined,
+                    FFIcons.trophy,
                     color: FFTokens.warning500,
                   ),
                   const SizedBox(width: FFTokens.spacingMd),

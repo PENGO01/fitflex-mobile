@@ -9,6 +9,7 @@
 // PDF no longer opens in a new tab). Nothing is kept on
 // the device. Tests replace DocumentActions; nothing here talks to a real
 // server.
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../../app_scope.dart';
@@ -289,8 +290,8 @@ class _ReportExportSheetState extends State<ReportExportSheet> {
             ? const SizedBox(width: 24, height: 24, child: FFSpinner())
             : Icon(
                 format == 'PDF'
-                    ? Icons.picture_as_pdf_outlined
-                    : Icons.table_chart_outlined,
+                    ? FFIcons.fileText
+                    : FFIcons.table,
               ),
         title: Text(busy ? context.tr('vendor.reports.preparing') : label),
         onTap: enabled ? onTap : null,

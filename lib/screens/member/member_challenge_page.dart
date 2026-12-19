@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -136,7 +137,7 @@ class _MemberChallengePageState extends State<MemberChallengePage> {
         onPressed: () => context.go(AppRoutes.memberActivity),
         variant: FFButtonVariant.ghost,
         size: FFButtonSize.sm,
-        icon: Icons.arrow_back,
+        icon: FFIcons.arrowLeft,
       ),
     );
     if (c == null) {
@@ -182,16 +183,16 @@ class _MemberChallengePageState extends State<MemberChallengePage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _Line(
-                Icons.flag_outlined,
+                FFIcons.flag,
                 '${context.tr('challenge.goal')}: ${challengeTargetText(context, c.type, c.target)}',
               ),
-              _Line(Icons.event_outlined, dates),
+              _Line(FFIcons.calendar, dates),
               _Line(
-                Icons.info_outline,
+                FFIcons.info,
                 context.tr('challenge.how.${c.type.wire}'),
               ),
               _Line(
-                Icons.groups_outlined,
+                FFIcons.usersRound,
                 context
                     .tr('challenge.participants')
                     .replaceAll('{n}', '${c.participantCount}'),
@@ -226,7 +227,7 @@ class _MemberChallengePageState extends State<MemberChallengePage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Icon(
-                  sees ? Icons.visibility_outlined : Icons.lock_outline,
+                  sees ? FFIcons.eye : FFIcons.lock,
                   size: 18,
                 ),
                 const SizedBox(width: FFTokens.spacingSm),

@@ -5,6 +5,7 @@
 // One call (GET /vendor/reports/summary) fills every card. Sections the
 // server leaves out (no cost right, no payout right, customers off, stock
 // ledger off) have no card: never a zero or a blurred figure. Online only.
+import '../../../shared/ff_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -506,7 +507,7 @@ class VendorReportsViewState extends State<VendorReportsView> {
           container: true,
           child: FFEmptyState(
             key: const Key('reports-empty'),
-            icon: Icons.bar_chart_outlined,
+            icon: FFIcons.chartColumn,
             title: fillIn(context.tr('vendor.reports.empty'), {
               'period': periodInWords(_period.from, _period.to, lang),
             }),
@@ -545,7 +546,7 @@ class VendorReportsViewState extends State<VendorReportsView> {
     if (_failure == ReportFailure.offline) {
       content = FFErrorState(
         key: const Key('reports-offline'),
-        icon: Icons.wifi_off_outlined,
+        icon: FFIcons.wifiOff,
         message: t('error.network'),
         onRetry: reload,
       );
@@ -620,7 +621,7 @@ class VendorReportsViewState extends State<VendorReportsView> {
           FFButton(
             key: const Key('reports-export'),
             label: t('vendor.reports.export'),
-            icon: Icons.download_outlined,
+            icon: FFIcons.download,
             variant: FFButtonVariant.secondary,
             fullWidth: true,
             // A disabled staff member still opens the sheet: it says why

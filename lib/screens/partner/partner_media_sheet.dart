@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -379,7 +380,7 @@ class _PartnerMediaUploadSheetState extends State<PartnerMediaUploadSheet> {
           leading: IconButton(
             key: const Key('partner-media-sheet-close'),
             tooltip: context.tr('common.close'),
-            icon: const Icon(Icons.close),
+            icon: const Icon(FFIcons.x),
             onPressed: _busy ? null : () => Navigator.of(context).pop(_last),
           ),
           title: Semantics(header: true, child: Text(title)),

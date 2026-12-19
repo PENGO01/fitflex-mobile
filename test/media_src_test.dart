@@ -7,6 +7,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:fitflexmobile/shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -331,7 +332,7 @@ void main() {
           ),
         ),
       );
-      expect(find.byIcon(Icons.broken_image), findsOneWidget);
+      expect(find.byIcon(FFIcons.imageOff), findsOneWidget);
       final providers = tester
           .widgetList<Image>(find.byType(Image))
           .map(

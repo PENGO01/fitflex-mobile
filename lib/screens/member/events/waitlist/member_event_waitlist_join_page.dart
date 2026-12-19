@@ -1,3 +1,4 @@
+import '../../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -376,7 +377,7 @@ class _MemberEventWaitlistJoinPageState
         leading: IconButton(
           tooltip: context.tr('a11y.back'),
           onPressed: _back,
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(FFIcons.arrowLeft),
         ),
         title: Text(context.tr('events.waitlist.join.title')),
       ),
@@ -393,7 +394,7 @@ class _MemberEventWaitlistJoinPageState
           ? Center(
               child: FFEmptyState(
                 key: const Key('waitlist-join-gone'),
-                icon: Icons.event_busy_outlined,
+                icon: FFIcons.calendarX,
                 title: context.tr('events.detail.gone.title'),
                 body: context.tr('events.detail.gone.body'),
               ),
@@ -635,7 +636,7 @@ class _MemberEventWaitlistJoinPageState
       _title(context, d),
       const SizedBox(height: FFTokens.spacingLg),
       Icon(
-        Icons.check_circle_outline,
+        FFIcons.circleCheck,
         size: 48,
         color: Theme.of(context).colorScheme.primary,
       ),

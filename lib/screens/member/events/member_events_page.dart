@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -23,7 +24,7 @@ class MemberEventsPage extends StatelessWidget {
           onPressed: () => context.canPop()
               ? context.pop()
               : context.go(AppRoutes.memberActivity),
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(FFIcons.arrowLeft),
         ),
         title: Text(context.tr('events.title')),
       ),
@@ -32,7 +33,7 @@ class MemberEventsPage extends StatelessWidget {
           : Center(
               child: FFEmptyState(
                 key: const Key('events-unavailable'),
-                icon: Icons.flag_outlined,
+                icon: FFIcons.flag,
                 title: context.tr('events.unavailable.title'),
                 body: context.tr('events.unavailable.body'),
               ),

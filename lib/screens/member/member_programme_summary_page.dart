@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -24,22 +25,22 @@ class MemberProgrammeSummaryPage extends StatefulWidget {
 
 List<Widget> _tiles(BuildContext context, TrainingPlan plan) => [
   FFStatTile(
-    icon: Icons.event_available,
+    icon: FFIcons.calendarCheck,
     value: '${plan.completed}/${plan.sessions}',
     label: context.tr('programmes.sum.days'),
   ),
   FFStatTile(
-    icon: Icons.fitness_center,
+    icon: FFIcons.dumbbell,
     value: '${plan.byWorkout}',
     label: context.tr('programmes.sum.workouts'),
   ),
   FFStatTile(
-    icon: Icons.qr_code_scanner,
+    icon: FFIcons.scanQrCode,
     value: '${plan.byCheckin}',
     label: context.tr('programmes.sum.checkins'),
   ),
   FFStatTile(
-    icon: Icons.local_fire_department,
+    icon: FFIcons.flame,
     value: '${plan.bestStreak}',
     label: context.tr('programmes.sum.bestStreak'),
   ),
@@ -87,7 +88,7 @@ class _MemberProgrammeSummaryPageState
         onPressed: () => context.go(AppRoutes.memberTrainingPlan),
         variant: FFButtonVariant.ghost,
         size: FFButtonSize.sm,
-        icon: Icons.arrow_back,
+        icon: FFIcons.arrowLeft,
       ),
     );
     final plan = _plan;
@@ -219,10 +220,10 @@ class _ProgrammeSummaryCardState extends State<ProgrammeSummaryCard> {
       padding: const EdgeInsets.only(bottom: FFTokens.spacingSm),
       child: FFActionTile(
         key: const Key('programme-summary-card'),
-        icon: Icons.emoji_events_outlined,
+        icon: FFIcons.trophy,
         title: context.tr('programmes.seeSummary'),
         subtitle: plan.name,
-        trailing: const Icon(Icons.chevron_right),
+        trailing: const Icon(FFIcons.chevronRight),
         onTap: () => context.go(AppRoutes.memberProgrammeSummary),
       ),
     );

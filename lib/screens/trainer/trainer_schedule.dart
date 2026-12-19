@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../app_scope.dart';
@@ -39,13 +40,13 @@ class TrainerSessionsPage extends StatelessWidget {
           const SizedBox(height: 16),
           FFActionTile(
             key: const Key('trainer-sessions-today'),
-            icon: Icons.today_outlined,
+            icon: FFIcons.calendar1,
             title: context.tr('trainer.todaySessions'),
             onTap: () => showTrainerSessionsSheet(context),
           ),
           FFActionTile(
             key: const Key('trainer-earnings'),
-            icon: Icons.account_balance_wallet_outlined,
+            icon: FFIcons.wallet,
             title: context.tr('trainer.earnings'),
             onTap: () => showTrainerEarningsSheet(context),
           ),
@@ -140,7 +141,7 @@ class TrainerScheduleCardState extends State<TrainerScheduleCard> {
               onPressed: _loading ? null : _editHours,
               variant: FFButtonVariant.ghost,
               size: FFButtonSize.sm,
-              icon: Icons.edit_calendar_outlined,
+              icon: FFIcons.calendarCog,
             ),
           ],
         ),
@@ -302,25 +303,25 @@ class _WeeklyHoursEditorPageState extends State<WeeklyHoursEditorPage> {
             children: [
               ActionChip(
                 key: const Key('hours-preset-mornings'),
-                avatar: const Icon(Icons.wb_twilight, size: 16),
+                avatar: const Icon(FFIcons.sunset, size: 16),
                 label: Text(context.tr('hours.mornings')),
                 onPressed: () => _preset(['06:00', '07:00', '08:00', '09:00']),
               ),
               ActionChip(
                 key: const Key('hours-preset-evenings'),
-                avatar: const Icon(Icons.nights_stay_outlined, size: 16),
+                avatar: const Icon(FFIcons.moonStar, size: 16),
                 label: Text(context.tr('hours.evenings')),
                 onPressed: () => _preset(['17:00', '18:00', '19:00', '20:00']),
               ),
               ActionChip(
                 key: const Key('hours-preset-off'),
-                avatar: const Icon(Icons.block, size: 16),
+                avatar: const Icon(FFIcons.ban, size: 16),
                 label: Text(context.tr('hours.dayOff')),
                 onPressed: () => _preset(const []),
               ),
               ActionChip(
                 key: const Key('hours-copy-weekdays'),
-                avatar: const Icon(Icons.copy_all_outlined, size: 16),
+                avatar: const Icon(FFIcons.copyPlus, size: 16),
                 label: Text(context.tr('hours.copyWeekdays')),
                 onPressed: _copyToWeekdays,
               ),

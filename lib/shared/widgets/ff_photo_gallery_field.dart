@@ -1,3 +1,4 @@
+import '../ff_icons.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -111,7 +112,7 @@ class _FFPhotoGalleryFieldState extends State<FFPhotoGalleryField> {
           mainAxisSize: MainAxisSize.min,
           children: [
             ListTile(
-              leading: const Icon(Icons.camera_alt_outlined),
+              leading: const Icon(FFIcons.camera),
               title: Text(ctx.tr('photo.camera')),
               onTap: () {
                 Navigator.of(ctx).pop();
@@ -119,7 +120,7 @@ class _FFPhotoGalleryFieldState extends State<FFPhotoGalleryField> {
               },
             ),
             ListTile(
-              leading: const Icon(Icons.photo_library_outlined),
+              leading: const Icon(FFIcons.images),
               title: Text(ctx.tr('photo.gallery')),
               onTap: () {
                 Navigator.of(ctx).pop();
@@ -146,7 +147,7 @@ class _FFPhotoGalleryFieldState extends State<FFPhotoGalleryField> {
     src: v,
     fit: BoxFit.cover,
     profilePhoto: widget.profilePhoto,
-    fallback: const Center(child: Icon(Icons.broken_image)),
+    fallback: const Center(child: Icon(FFIcons.imageOff)),
   );
 
   @override
@@ -211,7 +212,7 @@ class _FFPhotoGalleryFieldState extends State<FFPhotoGalleryField> {
                           child: const Padding(
                             padding: EdgeInsets.all(3),
                             child: Icon(
-                              Icons.close,
+                              FFIcons.x,
                               size: 14,
                               color: Colors.white,
                             ),
@@ -238,7 +239,7 @@ class _FFPhotoGalleryFieldState extends State<FFPhotoGalleryField> {
                     child: _loading
                         ? FFSpinner(size: 20)
                         : Icon(
-                            Icons.add_a_photo_outlined,
+                            FFIcons.camera,
                             color: scheme.primary,
                           ),
                   ),

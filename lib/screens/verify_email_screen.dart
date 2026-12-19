@@ -1,3 +1,4 @@
+import '../shared/ff_icons.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -143,7 +144,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Icon(
-                Icons.mark_email_unread_outlined,
+                FFIcons.mailWarning,
                 size: 72,
                 color: theme.colorScheme.primary,
               ),
@@ -181,10 +182,10 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                         width: 16,
                         child: CircularProgressIndicator(
                           strokeWidth: 2,
-                          color: theme.colorScheme.onPrimary,
+                          color: FFTokens.onVolt,
                         ),
                       )
-                    : const Icon(Icons.check),
+                    : const Icon(FFIcons.check),
                 label: Text(context.tr('auth.verifyEmailContinue')),
               ),
               const SizedBox(height: FFTokens.spacingSm),

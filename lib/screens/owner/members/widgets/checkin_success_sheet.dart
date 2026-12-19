@@ -1,6 +1,7 @@
 // Check-in Successful confirmation sheet — mirrors the design's success card:
 // a green check, member identity, check-in time, who checked them in, and Done.
 
+import '../../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../shared/components/components.dart';
@@ -62,7 +63,7 @@ class _CheckInSuccessSheet extends StatelessWidget {
                 shape: BoxShape.circle,
               ),
               child: Icon(
-                Icons.check_circle,
+                FFIcons.circleCheck,
                 size: 40,
                 color: theme.colorScheme.primary,
               ),

@@ -6,6 +6,7 @@
 // sale; other staff only a sale they recorded, on the same EAT day it was
 // sold. The server enforces it (403 void_not_allowed); the app hides Void
 // where it would be refused.
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -355,7 +356,7 @@ class _SaleDetailPageState extends State<SaleDetailPage> {
                     ? 'vendor.documents.linksTitle'
                     : 'vendor.documents.share',
               ),
-              icon: Icon(data.voided ? Icons.manage_history : Icons.share),
+              icon: Icon(data.voided ? FFIcons.history : FFIcons.share2),
               onPressed: data.voided
                   ? () => showDocumentLinksSheet(
                       context,
@@ -486,7 +487,7 @@ class _SaleDetailPageState extends State<SaleDetailPage> {
                           label: data.customerName == null
                               ? context.tr(data.unnamedCustomerKey)
                               : data.customerName!,
-                          icon: Icons.person_outline,
+                          icon: FFIcons.user,
                           variant: FFButtonVariant.ghost,
                           visualDensity: VisualDensity.standard,
                           onPressed: () =>
@@ -531,7 +532,7 @@ class _SaleDetailPageState extends State<SaleDetailPage> {
                           FFButton(
                             key: const Key('sale-detail-share'),
                             label: context.tr('vendor.pos.share'),
-                            icon: Icons.share,
+                            icon: FFIcons.share2,
                             variant: FFButtonVariant.secondary,
                             visualDensity: VisualDensity.standard,
                             onPressed: () => _share(data, lang),
@@ -543,7 +544,7 @@ class _SaleDetailPageState extends State<SaleDetailPage> {
                           FFButton(
                             key: const Key('sale-detail-record-payment'),
                             label: context.tr('vendor.pay.record'),
-                            icon: Icons.payments_outlined,
+                            icon: FFIcons.banknote,
                             visualDensity: VisualDensity.standard,
                             onPressed: BrowserOnline.instance.value
                                 ? () => _recordPayment(data)
@@ -558,7 +559,7 @@ class _SaleDetailPageState extends State<SaleDetailPage> {
                               context.tr('vendor.refunds.a11y.open'),
                               {'number': data.number ?? ''},
                             ),
-                            icon: Icons.assignment_return_outlined,
+                            icon: FFIcons.packageX,
                             variant: FFButtonVariant.secondary,
                             visualDensity: VisualDensity.standard,
                             onPressed: BrowserOnline.instance.value
@@ -569,7 +570,7 @@ class _SaleDetailPageState extends State<SaleDetailPage> {
                           FFButton(
                             key: const Key('sale-detail-void'),
                             label: context.tr('vendor.sales.void'),
-                            icon: Icons.block,
+                            icon: FFIcons.ban,
                             variant: FFButtonVariant.destructive,
                             visualDensity: VisualDensity.standard,
                             onPressed: () => _void(data),
@@ -937,7 +938,7 @@ class _RefundsCard extends StatelessWidget {
                                   ],
                                 ),
                                 if (open != null)
-                                  const Icon(Icons.chevron_right),
+                                  const Icon(FFIcons.chevronRight),
                               ],
                             ),
                           ),

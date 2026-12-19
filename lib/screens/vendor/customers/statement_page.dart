@@ -2,6 +2,7 @@
 // sales, the last 90 days' payments, total owed and the aging line, as
 // plain text shared by the vendor themselves. FitFlex never sends it to the
 // customer. No phone, email or address of the customer is ever in it.
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -202,7 +203,7 @@ class _StatementPageState extends State<StatementPage> {
                     FFButton(
                       key: const Key('statement-share'),
                       label: context.tr('vendor.statement.share'),
-                      icon: Icons.share,
+                      icon: FFIcons.share2,
                       fullWidth: true,
                       visualDensity: VisualDensity.standard,
                       onPressed: () => _share(lang),

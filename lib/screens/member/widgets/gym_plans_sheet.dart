@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'mobile_money_pay.dart';
 
@@ -204,7 +205,7 @@ class _PlanTile extends StatelessWidget {
         duration: FFTokens.motionFast,
         padding: const EdgeInsets.all(FFTokens.spacingMd),
         decoration: BoxDecoration(
-          color: selected ? cs.primary.withValues(alpha: 0.1) : cs.surface,
+          color: selected ? FFTokens.selectedFill(context) : cs.surface,
           border: Border.all(
             color: selected ? cs.primary : cs.outline,
             width: selected ? 2 : 1,
@@ -241,7 +242,7 @@ class _PlanTile extends StatelessWidget {
             ),
             if (selected) ...[
               const SizedBox(width: 8),
-              Icon(Icons.check_circle, color: cs.primary, size: 20),
+              Icon(FFIcons.circleCheck, color: cs.primary, size: 20),
             ],
           ],
         ),

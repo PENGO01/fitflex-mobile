@@ -1,3 +1,4 @@
+import '../ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../app_scope.dart';
@@ -185,7 +186,7 @@ class _TrainerFormPageState extends State<TrainerFormPage> {
         title: Text(widget.title),
         leading: IconButton(
           tooltip: context.tr('common.close'),
-          icon: const Icon(Icons.close),
+          icon: const Icon(FFIcons.x),
           onPressed: () => Navigator.of(context).pop(),
         ),
         actions: [
@@ -396,7 +397,7 @@ class _TrainerFormPageState extends State<TrainerFormPage> {
                   subtitle: Text(slots),
                   trailing: IconButton(
                     tooltip: context.tr('member.delete'),
-                    icon: const Icon(Icons.delete_outline),
+                    icon: const Icon(FFIcons.trash2),
                     onPressed: () =>
                         setState(() => _availability.removeAt(entry.key)),
                   ),
@@ -407,7 +408,7 @@ class _TrainerFormPageState extends State<TrainerFormPage> {
                 label: context.tr('trainer.addAvailability'),
                 onPressed: _addAvailability,
                 variant: FFButtonVariant.secondary,
-                icon: Icons.add,
+                icon: FFIcons.plus,
               ),
             ],
           ),

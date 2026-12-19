@@ -3,6 +3,7 @@
 // notification leads.
 import 'dart:convert';
 
+import 'package:fitflexmobile/shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -109,7 +110,7 @@ void main() {
     // 11:05Z is 14:05 in Dar es Salaam.
     expect(find.textContaining('8 · 19 Oct, 14:05 · By Asha'), findsOneWidget);
     // before → after uses an icon, not a "→" glyph (tofu on web).
-    expect(find.byIcon(Icons.arrow_forward), findsWidgets);
+    expect(find.byIcon(FFIcons.arrowRight), findsWidgets);
     expect(find.textContaining('→'), findsNothing);
     expect(find.text(host.tr('vendor.stock.fromProductForm')), findsOneWidget);
     expect(find.text('Order placed'), findsOneWidget);

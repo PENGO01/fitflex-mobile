@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -234,7 +235,7 @@ class _VendorHomePageState extends State<VendorHomePage> {
                 FFButton(
                   key: const Key('vendor-add-product'),
                   label: context.tr('vendor.addProduct'),
-                  icon: Icons.add,
+                  icon: FFIcons.plus,
                   onPressed: _busy ? null : () => _editProduct(),
                 ),
             ],
@@ -326,7 +327,7 @@ class _VendorHomePageState extends State<VendorHomePage> {
     padding: const EdgeInsets.only(bottom: FFTokens.spacingSm),
     child: FFActionTile(
       key: const Key('vendor-merch-entry'),
-      icon: Icons.campaign_outlined,
+      icon: FFIcons.megaphone,
       // QA #14: the tools that are on: "Banners", "Flash sales", or both.
       title: context.tr(
         _tools.banners && _tools.flashSales
@@ -355,7 +356,7 @@ class _VendorHomePageState extends State<VendorHomePage> {
     padding: const EdgeInsets.only(top: FFTokens.spacingMd),
     child: FFActionTile(
       key: const Key('vendor-tax-entry'),
-      icon: Icons.receipt_long_outlined,
+      icon: FFIcons.receiptText,
       title: context.tr('vendor.tax.tile'),
       subtitle: context.tr('vendor.tax.tileSubtitle'),
       onTap: () => context.push(vendorTaxRoute),
@@ -1000,7 +1001,7 @@ class _VendorHomePageState extends State<VendorHomePage> {
       child: FFButton(
         key: const Key('products-scan'),
         label: context.tr('vendor.scan.findProduct'),
-        icon: Icons.qr_code_scanner,
+        icon: FFIcons.scanQrCode,
         variant: FFButtonVariant.secondary,
         visualDensity: VisualDensity.standard,
         onPressed: _busy ? null : _scanFindProduct,
@@ -1239,12 +1240,12 @@ class _VendorHomePageState extends State<VendorHomePage> {
                   ),
                 ),
               if (!archived && !needsVariant) ...[
-                action('count', 'vendor.scan.countStock', Icons.fact_check),
-                action('adjust', 'vendor.scan.adjustStock', Icons.tune),
+                action('count', 'vendor.scan.countStock', FFIcons.listChecks),
+                action('adjust', 'vendor.scan.adjustStock', FFIcons.slidersHorizontal),
               ],
-              action('history', 'vendor.scan.history', Icons.history),
-              action('edit', 'vendor.scan.edit', Icons.edit_outlined),
-              action('another', 'vendor.scan.another', Icons.qr_code_scanner),
+              action('history', 'vendor.scan.history', FFIcons.history),
+              action('edit', 'vendor.scan.edit', FFIcons.pencil),
+              action('another', 'vendor.scan.another', FFIcons.scanQrCode),
             ],
           );
         },
@@ -1409,7 +1410,7 @@ class _VendorHomePageState extends State<VendorHomePage> {
             key: const Key('vendor-sign-out'),
             tooltip: context.tr('home.signout'),
             onPressed: _busy ? null : _signOut,
-            icon: const Icon(Icons.logout),
+            icon: const Icon(FFIcons.logOut),
           ),
         ],
       ),
@@ -1541,7 +1542,7 @@ class _VendorHomePageState extends State<VendorHomePage> {
           ? FloatingActionButton.extended(
               key: const Key('vendor-add-product'),
               onPressed: _busy ? null : () => _editProduct(),
-              icon: const Icon(Icons.add),
+              icon: const Icon(FFIcons.plus),
               label: Text(context.tr('vendor.addProduct')),
             )
           : tab == 3 && _customersTab && _customersView == 'list' && !_loading
@@ -1555,7 +1556,7 @@ class _VendorHomePageState extends State<VendorHomePage> {
                         unawaited(_customersListKey.currentState?.reload());
                       }
                     },
-              icon: const Icon(Icons.person_add_alt),
+              icon: const Icon(FFIcons.userPlus),
               label: Text(context.tr('vendor.customers.add')),
             )
           : tab == _salesSection && !_loading && _sales != null
@@ -1568,7 +1569,7 @@ class _VendorHomePageState extends State<VendorHomePage> {
                   onPressed: _staffDisabled
                       ? null
                       : () => context.push(posRoute),
-                  icon: const Icon(Icons.add_shopping_cart),
+                  icon: const Icon(FFIcons.shoppingCart),
                   label: Text(
                     n > 0
                         ? fillIn(context.tr('vendor.pos.continueSale'), {
@@ -1600,49 +1601,49 @@ class _VendorHomePageState extends State<VendorHomePage> {
                   !_can('products') && _purchasesOn
                       ? NavigationDestination(
                           key: const Key('vendor-nav-purchases'),
-                          icon: const Icon(Icons.local_shipping_outlined),
-                          selectedIcon: const Icon(Icons.local_shipping),
+                          icon: const Icon(FFIcons.truck),
+                          selectedIcon: const Icon(FFIcons.truck),
                           label: context.tr('vendor.purchases.tab'),
                         )
                       : NavigationDestination(
                           key: const Key('vendor-nav-products'),
                           icon: _lowBadge(
-                            const Icon(Icons.inventory_2_outlined),
+                            const Icon(FFIcons.package),
                           ),
                           selectedIcon: _lowBadge(
-                            const Icon(Icons.inventory_2),
+                            const Icon(FFIcons.package),
                           ),
                           label: context.tr('vendor.products'),
                         ),
                 if (sections.contains(1))
                   NavigationDestination(
                     key: const Key('vendor-nav-orders'),
-                    icon: const Icon(Icons.receipt_long_outlined),
-                    selectedIcon: const Icon(Icons.receipt_long),
+                    icon: const Icon(FFIcons.receiptText),
+                    selectedIcon: const Icon(FFIcons.receiptText),
                     label: context.tr('vendor.orders'),
                   ),
                 if (sections.contains(_salesSection))
                   NavigationDestination(
                     key: const Key('vendor-nav-sales'),
-                    icon: const Icon(Icons.point_of_sale_outlined),
-                    selectedIcon: const Icon(Icons.point_of_sale),
+                    icon: const Icon(FFIcons.calculator),
+                    selectedIcon: const Icon(FFIcons.calculator),
                     label: context.tr('vendor.sales.tab'),
                   ),
                 if (sections.contains(2))
                   _reportsTab
                       ? NavigationDestination(
                           key: const Key('vendor-nav-reports'),
-                          icon: const Icon(Icons.bar_chart_outlined),
-                          selectedIcon: const Icon(Icons.bar_chart),
+                          icon: const Icon(FFIcons.chartColumn),
+                          selectedIcon: const Icon(FFIcons.chartColumn),
                           label: context.tr('vendor.reports.tab'),
                         )
                       : NavigationDestination(
                           key: const Key('vendor-nav-payments'),
                           icon: const Icon(
-                            Icons.account_balance_wallet_outlined,
+                            FFIcons.wallet,
                           ),
                           selectedIcon: const Icon(
-                            Icons.account_balance_wallet,
+                            FFIcons.wallet,
                           ),
                           label: context.tr('vendor.payments'),
                         ),
@@ -1650,26 +1651,26 @@ class _VendorHomePageState extends State<VendorHomePage> {
                   _customersTab
                       ? NavigationDestination(
                           key: const Key('vendor-nav-customers'),
-                          icon: const Icon(Icons.people_outline),
-                          selectedIcon: const Icon(Icons.people),
+                          icon: const Icon(FFIcons.users),
+                          selectedIcon: const Icon(FFIcons.users),
                           label: context.tr('vendor.customers.tab'),
                         )
                       : NavigationDestination(
                           key: const Key('vendor-nav-enquiries'),
-                          icon: const Icon(Icons.forum_outlined),
-                          selectedIcon: const Icon(Icons.forum),
+                          icon: const Icon(FFIcons.messagesSquare),
+                          selectedIcon: const Icon(FFIcons.messagesSquare),
                           label: context.tr('vendor.enquiries'),
                         ),
                 if (sections.contains(4))
                   NavigationDestination(
                     key: const Key('vendor-nav-business'),
-                    icon: const Icon(Icons.store_outlined),
-                    selectedIcon: const Icon(Icons.store),
+                    icon: const Icon(FFIcons.store),
+                    selectedIcon: const Icon(FFIcons.store),
                     label: context.tr('vendor.business'),
                   ),
                 if (sections.contains(5))
                   NavigationDestination(
-                    icon: const Icon(Icons.lock_outline),
+                    icon: const Icon(FFIcons.lock),
                     label: context.tr('vendor.noAccess'),
                   ),
               ],
@@ -1726,7 +1727,7 @@ class _VendorHomePageState extends State<VendorHomePage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Icon(
-              Icons.hourglass_top_outlined,
+              FFIcons.hourglass,
               size: 20,
               color: Theme.of(context).colorScheme.primary,
             ),
@@ -1742,7 +1743,7 @@ class _VendorHomePageState extends State<VendorHomePage> {
             label: context.tr('kyc.entry.title'),
             onPressed: () => context.push(AppRoutes.verification),
             variant: FFButtonVariant.secondary,
-            icon: Icons.verified_user_outlined,
+            icon: FFIcons.shieldCheck,
           ),
         ),
       ],
@@ -1757,7 +1758,7 @@ class _VendorHomePageState extends State<VendorHomePage> {
         .length;
     return FFTodayCard(
       key: const Key('vendor-today'),
-      chipIcon: Icons.inventory_2_outlined,
+      chipIcon: FFIcons.package,
       chipLabel: formatDayMonth(
         DateTime.now(),
         locale: FFLocaleScope.of(context).locale.languageCode,
@@ -1767,7 +1768,7 @@ class _VendorHomePageState extends State<VendorHomePage> {
       action: FFButton(
         key: const Key('vendor-today-orders'),
         fullWidth: true,
-        icon: Icons.receipt_long_outlined,
+        icon: FFIcons.receiptText,
         label: context.tr('vendor.orders'),
         onPressed: () {
           setState(() => _tab = 1);
@@ -1846,7 +1847,7 @@ class _VendorHomePageState extends State<VendorHomePage> {
             contentPadding: EdgeInsets.zero,
             onTap: ledger ? () => _openHistory(product) : null,
             leading: const CircleAvatar(
-              child: Icon(Icons.shopping_bag_outlined),
+              child: Icon(FFIcons.shoppingBag),
             ),
             title: Text(name),
             subtitle: !low
@@ -2096,7 +2097,7 @@ class _VendorHomePageState extends State<VendorHomePage> {
                         FFButton(
                           key: Key('vendor-cancel-${order['id']}'),
                           label: context.tr('vendor.cancel'),
-                          icon: Icons.cancel_outlined,
+                          icon: FFIcons.circleX,
                           onPressed: _busy
                               ? null
                               : () => _updateOrder(
@@ -2276,7 +2277,7 @@ class _VendorHomePageState extends State<VendorHomePage> {
               builder: (_) => const PartnerPayoutsPage(kind: PayoutKind.vendor),
             ),
           ),
-          icon: const Icon(Icons.account_balance_wallet_outlined),
+          icon: const Icon(FFIcons.wallet),
           label: Text(context.tr('payouts.title')),
         ),
         // S6: from Payouts to the App sales after commission report.
@@ -2286,7 +2287,7 @@ class _VendorHomePageState extends State<VendorHomePage> {
             key: const Key('vendor-payouts-report-link'),
             label: context.tr('vendor.reports.payouts.link'),
             variant: FFButtonVariant.ghost,
-            icon: Icons.bar_chart_outlined,
+            icon: FFIcons.chartColumn,
             onPressed: () => context.push(
               reportSectionLink(
                 ReportSection.payouts,
@@ -2316,7 +2317,7 @@ class _VendorHomePageState extends State<VendorHomePage> {
             }
           },
           variant: FFButtonVariant.secondary,
-          icon: Icons.download_outlined,
+          icon: FFIcons.download,
         ),
       ],
     );
@@ -2453,14 +2454,14 @@ class _VendorHomePageState extends State<VendorHomePage> {
                       key: const Key('vendor-edit-profile'),
                       label: context.tr('vendor.editProfile'),
                       onPressed: _editProfile,
-                      icon: Icons.edit_outlined,
+                      icon: FFIcons.pencil,
                     ),
                     FFButton(
                       key: const Key('vendor-verification'),
                       label: context.tr('kyc.entry.title'),
                       onPressed: () => context.push('/verification'),
                       variant: FFButtonVariant.secondary,
-                      icon: Icons.verified_user_outlined,
+                      icon: FFIcons.shieldCheck,
                     ),
                   ],
                 ),
@@ -2529,7 +2530,7 @@ class _VendorHomePageState extends State<VendorHomePage> {
           padding: const EdgeInsets.only(top: FFTokens.spacingMd),
           child: FFActionTile(
             key: const Key('vendor-message-settings'),
-            icon: Icons.notifications_outlined,
+            icon: FFIcons.bell,
             title: context.tr('msgPrefs.title'),
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
@@ -2554,7 +2555,7 @@ class _VendorHomePageState extends State<VendorHomePage> {
                 onPressed: _addStaff,
                 variant: FFButtonVariant.ghost,
                 size: FFButtonSize.sm,
-                icon: Icons.person_add_alt,
+                icon: FFIcons.userPlus,
               ),
           ],
         ),
@@ -2572,7 +2573,7 @@ class _VendorHomePageState extends State<VendorHomePage> {
               ),
               variant: FFButtonVariant.ghost,
               size: FFButtonSize.sm,
-              icon: Icons.outgoing_mail,
+              icon: FFIcons.send,
             ),
           ),
         for (final staff in _staff)
@@ -2610,11 +2611,11 @@ class _VendorHomePageState extends State<VendorHomePage> {
     child: ListTile(
       key: const Key('vendor-sales-waiting-tile'),
       contentPadding: EdgeInsets.zero,
-      leading: const Icon(Icons.cloud_upload_outlined),
+      leading: const Icon(FFIcons.cloudUpload),
       title: Text(
         fillIn(context.tr('vendor.sync.tile'), {'n': _sales!.all.length}),
       ),
-      trailing: const Icon(Icons.chevron_right),
+      trailing: const Icon(FFIcons.chevronRight),
       onTap: () => context.push(salesSyncRoute),
     ),
   );
@@ -2633,7 +2634,7 @@ class _VendorHomePageState extends State<VendorHomePage> {
           title: context.tr(
             purchasesOnly ? 'vendor.purchases.unavailable' : 'vendor.noAccess',
           ),
-          icon: purchasesOnly ? Icons.local_shipping_outlined : null,
+          icon: purchasesOnly ? FFIcons.truck : null,
         ),
       ],
     );
@@ -3579,7 +3580,7 @@ class _VendorProductFormState extends State<VendorProductForm> {
         label: context.tr(
           lock != null ? 'vendor.viewSale' : 'merch.sale.start',
         ),
-        icon: Icons.bolt_outlined,
+        icon: FFIcons.zap,
         variant: FFButtonVariant.ghost,
         visualDensity: VisualDensity.standard,
         maxLines: 2,
@@ -3635,7 +3636,7 @@ class _VendorProductFormState extends State<VendorProductForm> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const ExcludeSemantics(
-              child: Icon(Icons.lock_outline, size: FFTokens.iconSm),
+              child: Icon(FFIcons.lock, size: FFTokens.iconSm),
             ),
             const SizedBox(width: FFTokens.spacingXs),
             Expanded(
@@ -3907,14 +3908,14 @@ class _VendorProductFormState extends State<VendorProductForm> {
           visualDensity: VisualDensity.standard,
         ),
         tooltip: t('vendor.scan.open'),
-        icon: const Icon(Icons.qr_code_scanner),
+        icon: const Icon(FFIcons.scanQrCode),
         onPressed: _saving ? null : _scanIntoField,
       ),
     );
     final add = FFButton(
       key: const Key('vendor-barcode-add'),
       label: t('vendor.barcodes.add'),
-      icon: Icons.add,
+      icon: FFIcons.plus,
       variant: FFButtonVariant.secondary,
       visualDensity: VisualDensity.standard,
       onPressed: _saving ? null : _addCode,
@@ -4067,7 +4068,7 @@ class _VendorProductFormState extends State<VendorProductForm> {
                   visualDensity: VisualDensity.standard,
                 ),
                 tooltip: fillIn(t('vendor.barcodes.remove'), {'code': c.code}),
-                icon: const Icon(Icons.close),
+                icon: const Icon(FFIcons.x),
                 onPressed: _saving
                     ? null
                     : () => setState(() {
@@ -4138,7 +4139,7 @@ class _VendorProductFormState extends State<VendorProductForm> {
                   child: FFButton(
                     key: const Key('vendor-product-adjust'),
                     label: context.tr('vendor.stock.adjust'),
-                    icon: Icons.tune,
+                    icon: FFIcons.slidersHorizontal,
                     variant: FFButtonVariant.ghost,
                     visualDensity: VisualDensity.standard,
                     onPressed: () => _adjust(),

@@ -1,3 +1,4 @@
+import '../ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -33,15 +34,15 @@ String personaLabel(BuildContext context, Object? userType) {
 IconData _personaIcon(Object? userType) {
   switch (userType?.toString()) {
     case 'trainer':
-      return Icons.fitness_center;
+      return FFIcons.dumbbell;
     case 'gym_operator':
     case 'gym_staff':
-      return Icons.store_mall_directory_outlined;
+      return FFIcons.mapPinned;
     case 'vendor':
     case 'vendor_staff':
-      return Icons.shopping_bag_outlined;
+      return FFIcons.shoppingBag;
     default:
-      return Icons.person_outline;
+      return FFIcons.user;
   }
 }
 
@@ -168,7 +169,7 @@ Future<void> showPersonaSwitcher(BuildContext context) {
                 for (final type in addable)
                   ListTile(
                     key: Key('add-persona-$type'),
-                    leading: const Icon(Icons.add_circle_outline),
+                    leading: const Icon(FFIcons.circlePlus),
                     title: Text(addPersonaLabel(context, type)),
                     onTap: () async {
                       Navigator.of(sheetContext).pop();
@@ -206,7 +207,7 @@ class PersonaSwitcherTile extends StatelessWidget {
         if (prominent && others.isEmpty) return const _AddRoleCard();
         return FFActionTile(
           key: const Key('persona-switch'),
-          icon: Icons.swap_horiz,
+          icon: FFIcons.arrowLeftRight,
           title: context.tr(
             others.isEmpty ? 'persona.roles' : 'persona.switch',
           ),
@@ -280,7 +281,7 @@ class _AddRoleCard extends StatelessWidget {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(Icons.add, size: 16, color: FFTokens.ink),
+                        const Icon(FFIcons.plus, size: 16, color: FFTokens.ink),
                         const SizedBox(width: 4),
                         Text(
                           context.tr('persona.addTitle'),
@@ -324,7 +325,7 @@ class PersonaSwitchButton extends StatelessWidget {
         return IconButton(
           key: const Key('persona-switch-button'),
           tooltip: context.tr('persona.switch'),
-          icon: const Icon(Icons.swap_horiz),
+          icon: const Icon(FFIcons.arrowLeftRight),
           onPressed: () async {
             final ask = confirmLeave;
             if (ask != null && !await ask(context)) return;
@@ -373,7 +374,7 @@ class PersonaPickerScreen extends StatelessWidget {
                   subtitle: p['approvalStatus'] == 'pending_approval'
                       ? Text(context.tr('persona.pending'))
                       : null,
-                  trailing: const Icon(Icons.chevron_right),
+                  trailing: const Icon(FFIcons.chevronRight),
                   onTap: () => switchToPersona(context, p['id'].toString()),
                 ),
               ),

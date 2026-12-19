@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -35,9 +36,9 @@ String programmeRoute(String id) => AppRoutes.memberProgramme.replaceFirst(
 );
 
 IconData programmeDayIcon(String type) => switch (type) {
-  'gym' => Icons.fitness_center,
-  'home' => Icons.home_outlined,
-  _ => Icons.bedtime_outlined,
+  'gym' => FFIcons.dumbbell,
+  'home' => FFIcons.house,
+  _ => FFIcons.moon,
 };
 
 /// Builds [builder] only once the server has answered the catalogue: with
@@ -110,10 +111,10 @@ class ProgrammesTile extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: FFTokens.spacingSm),
       child: FFActionTile(
         key: const Key('programmes-tile'),
-        icon: Icons.event_note_outlined,
+        icon: FFIcons.calendarClock,
         title: context.tr('programmes.title'),
         subtitle: context.tr('programmes.tileSubtitle'),
-        trailing: const Icon(Icons.chevron_right),
+        trailing: const Icon(FFIcons.chevronRight),
         onTap: () => context.go(AppRoutes.memberProgrammes),
       ),
     ),

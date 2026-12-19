@@ -1,3 +1,4 @@
+import '../ff_icons.dart';
 import 'package:flutter/material.dart';
 import '../design_tokens.dart';
 import 'ff_card.dart';
@@ -96,7 +97,7 @@ class FFActionTile extends StatelessWidget {
             ),
             trailing ??
                 Icon(
-                  Icons.chevron_right,
+                  FFIcons.chevronRight,
                   color: theme.colorScheme.onSurfaceVariant,
                   size: FFTokens.iconMd,
                 ),

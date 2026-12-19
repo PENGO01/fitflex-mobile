@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../app_scope.dart';
@@ -99,7 +100,7 @@ class OwnerManageGymsPage extends StatelessWidget {
                   label: context.tr('owner.addGym'),
                   onPressed: () => _showAddGymDialog(context),
                   variant: FFButtonVariant.secondary,
-                  icon: Icons.add,
+                  icon: FFIcons.plus,
                 ),
               ),
             ),
@@ -227,7 +228,7 @@ class _OwnerGymGridCard extends StatelessWidget {
   static Widget _cover(ColorScheme cs, String? src) {
     final placeholder = Container(
       color: cs.surfaceContainerHighest,
-      child: Icon(Icons.fitness_center, size: 36, color: cs.onSurfaceVariant),
+      child: Icon(FFIcons.dumbbell, size: 36, color: cs.onSurfaceVariant),
     );
     if (src == null) return placeholder;
     return FFRemoteImage(
@@ -333,7 +334,7 @@ class _OwnerGymGridCard extends StatelessWidget {
             children: [
               IconButton(
                 key: Key('owner-gym-entrance-qr-${gym['id']}'),
-                icon: const Icon(Icons.qr_code_2, size: FFTokens.iconMd),
+                icon: const Icon(FFIcons.qrCode, size: FFTokens.iconMd),
                 onPressed: () => showGymEntranceQr(
                   context,
                   gymId: gym['id']?.toString() ?? '',
@@ -343,14 +344,14 @@ class _OwnerGymGridCard extends StatelessWidget {
                 visualDensity: VisualDensity.compact,
               ),
               IconButton(
-                icon: const Icon(Icons.edit, size: FFTokens.iconMd),
+                icon: const Icon(FFIcons.pencil, size: FFTokens.iconMd),
                 onPressed: onEdit,
                 tooltip: context.tr('owner.editGym'),
                 visualDensity: VisualDensity.compact,
               ),
               IconButton(
                 icon: Icon(
-                  Icons.delete_outline,
+                  FFIcons.trash2,
                   size: FFTokens.iconMd,
                   color: cs.error,
                 ),

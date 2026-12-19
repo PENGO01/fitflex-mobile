@@ -1,3 +1,4 @@
+import '../ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -217,7 +218,7 @@ class _EnquiryReplyBoxState extends State<EnquiryReplyBox> {
               key: const Key('enquiry-send'),
               tooltip: context.tr('member.send'),
               onPressed: _busy ? null : _send,
-              icon: _busy ? FFSpinner(size: 18) : const Icon(Icons.send),
+              icon: _busy ? FFSpinner(size: 18) : const Icon(FFIcons.send),
             ),
           ],
         ),

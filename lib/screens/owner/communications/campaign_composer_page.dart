@@ -2,6 +2,7 @@
 // schedule → preview → confirm. UI only — state and the send live in
 // [CampaignComposerController].
 
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -274,12 +275,12 @@ class _PurposeStep extends StatelessWidget {
   final CampaignComposerController controller;
 
   static const _icons = {
-    CampaignPurpose.promotion: Icons.local_offer_outlined,
-    CampaignPurpose.renewal: Icons.autorenew,
-    CampaignPurpose.payment: Icons.payments_outlined,
-    CampaignPurpose.announcement: Icons.campaign_outlined,
-    CampaignPurpose.engagement: Icons.favorite_outline,
-    CampaignPurpose.general: Icons.chat_bubble_outline,
+    CampaignPurpose.promotion: FFIcons.tag,
+    CampaignPurpose.renewal: FFIcons.refreshCw,
+    CampaignPurpose.payment: FFIcons.banknote,
+    CampaignPurpose.announcement: FFIcons.megaphone,
+    CampaignPurpose.engagement: FFIcons.heart,
+    CampaignPurpose.general: FFIcons.messageCircle,
   };
 
   @override
@@ -295,8 +296,8 @@ class _PurposeStep extends StatelessWidget {
             subtitle: context.tr('comms.purpose.${p.name}.body'),
             trailing: Icon(
               controller.purpose == p
-                  ? Icons.radio_button_checked
-                  : Icons.radio_button_unchecked,
+                  ? FFIcons.circleDot
+                  : FFIcons.circle,
               color: controller.purpose == p
                   ? theme.colorScheme.primary
                   : theme.colorScheme.onSurfaceVariant,
@@ -367,7 +368,7 @@ class _ScheduleStep extends StatelessWidget {
                 : formatWhen(context, c.scheduledAt!),
             onPressed: () => _pick(context),
             variant: FFButtonVariant.secondary,
-            icon: Icons.event_outlined,
+            icon: FFIcons.calendar,
           ),
           if (tooSoon)
             Padding(
@@ -479,7 +480,7 @@ class _ConfirmStep extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _Row(
-                icon: Icons.groups_outlined,
+                icon: FFIcons.usersRound,
                 label: context.tr('comms.confirm.audience'),
                 value:
                     '${context.tr('comms.preset.${c.preset ?? 'all'}')} · '
@@ -498,19 +499,19 @@ class _ConfirmStep extends StatelessWidget {
                       .replaceFirst('{total}', '$targeted'),
                 ),
               _Row(
-                icon: Icons.title,
+                icon: FFIcons.type,
                 label: context.tr('comms.msg.title'),
                 value: c.content.title,
               ),
               _Row(
-                icon: Icons.schedule_outlined,
+                icon: FFIcons.clock,
                 label: context.tr('comms.confirm.when'),
                 value: c.scheduleLater && c.scheduledAt != null
                     ? formatWhen(context, c.scheduledAt!)
                     : context.tr('comms.schedule.now'),
               ),
               _Row(
-                icon: Icons.label_outline,
+                icon: FFIcons.tag,
                 label: context.tr('comms.confirm.type'),
                 value: context.tr(
                   c.purpose?.isTransactional ?? false

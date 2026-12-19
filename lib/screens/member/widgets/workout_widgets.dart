@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -169,7 +170,7 @@ class TodayWorkoutCard extends StatelessWidget {
             child: FilledButton.icon(
               key: const Key('today-workout-open'),
               onPressed: () => context.go(workoutRoute(w.id)),
-              icon: Icon(inProgress ? Icons.play_circle : Icons.play_arrow),
+              icon: Icon(inProgress ? FFIcons.circlePlay : FFIcons.play),
               label: Text(
                 context.tr(inProgress ? 'workout.continue' : 'workout.start'),
               ),
@@ -215,7 +216,7 @@ class WorkoutTile extends StatelessWidget {
     return FFActionTile(
       key: Key('workout-tile-${w.id}'),
       icon: w.status == WorkoutStatus.completed
-          ? Icons.check_circle_outline
+          ? FFIcons.circleCheck
           : activityTypeIcon(w.activityType),
       title: w.name,
       subtitle: '$date · $status$from',
@@ -463,8 +464,8 @@ class TrainerPlanBlock extends StatelessWidget {
                           children: [
                             Icon(
                               w.status == WorkoutStatus.inProgress
-                                  ? Icons.play_circle_outline
-                                  : Icons.event_outlined,
+                                  ? FFIcons.circlePlay
+                                  : FFIcons.calendar,
                               size: 18,
                               color: theme.colorScheme.primary,
                             ),

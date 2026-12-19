@@ -10,6 +10,7 @@
 // Applying repeats POST /apply until nothing remains (see driveApply) and
 // waits out a busy server. Imported products arrive PAUSED and waiting for
 // FitFlex approval; the vendor restores them in Products to publish.
+import '../../../shared/ff_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -526,7 +527,7 @@ class _ImportBatchPageState extends State<ImportBatchPage> {
               ? 'vendor.import.confirm.continue'
               : 'vendor.import.confirm.start',
         ),
-        icon: Icons.play_arrow_outlined,
+        icon: FFIcons.play,
         loading: _running,
         onPressed: _running || _readOnly || (!resuming && eligible == 0)
             ? null
@@ -674,7 +675,7 @@ class _ImportBatchPageState extends State<ImportBatchPage> {
         importButton(
           key: const Key('import-to-products'),
           label: t('vendor.import.result.viewProducts'),
-          icon: Icons.inventory_2_outlined,
+          icon: FFIcons.package,
           onPressed: () => context.go('/vendor/home?open=products'),
         ),
       if (b.status == BatchStatus.partial &&
@@ -734,7 +735,7 @@ class _ImportBatchPageState extends State<ImportBatchPage> {
         importButton(
           key: const Key('import-errors-csv'),
           label: context.tr('vendor.import.errorsCsv'),
-          icon: Icons.download_outlined,
+          icon: FFIcons.download,
           variant: FFButtonVariant.secondary,
           loading: _csvBusy,
           onPressed: _csvBusy ? null : _downloadErrors,
@@ -754,7 +755,7 @@ class _ImportBatchPageState extends State<ImportBatchPage> {
   Widget _discardButton() => importButton(
     key: const Key('import-discard'),
     label: context.tr('vendor.import.discard'),
-    icon: Icons.delete_outline,
+    icon: FFIcons.trash2,
     variant: FFButtonVariant.ghost,
     loading: _discarding,
     onPressed: _discarding ? null : _discard,
@@ -763,7 +764,7 @@ class _ImportBatchPageState extends State<ImportBatchPage> {
   List<Widget> _discarded() => [
     FFEmptyState(
       key: const Key('import-discarded'),
-      icon: Icons.delete_outline,
+      icon: FFIcons.trash2,
       title: context.tr('vendor.import.discarded.title'),
       body: context.tr('vendor.import.discarded.body'),
     ),

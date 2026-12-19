@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
@@ -245,7 +246,7 @@ class _OwnerStaffPageState extends State<OwnerStaffPage> {
       appBar: AppBar(
         leading: IconButton(
           tooltip: context.tr('a11y.back'),
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(FFIcons.arrowLeft),
           onPressed: () {
             if (context.canPop()) {
               context.pop();
@@ -259,7 +260,7 @@ class _OwnerStaffPageState extends State<OwnerStaffPage> {
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: _showAddStaffDialog,
-        icon: const Icon(Icons.person_add_alt),
+        icon: const Icon(FFIcons.userPlus),
         label: Text(context.tr('staff.addStaff')),
       ),
       body: RefreshIndicator(
@@ -344,18 +345,18 @@ class _OwnerStaffPageState extends State<OwnerStaffPage> {
                         if (canResetPin)
                           IconButton(
                             key: Key('staff-reset-pin-${staff['id']}'),
-                            icon: const Icon(Icons.lock_reset, size: 18),
+                            icon: const Icon(FFIcons.rotateCcwKey, size: 18),
                             tooltip: context.tr('staff.resetPin'),
                             onPressed: () => _resetStaffPin(staff),
                           ),
                         IconButton(
-                          icon: const Icon(Icons.edit, size: 18),
+                          icon: const Icon(FFIcons.pencil, size: 18),
                           tooltip: context.tr('staff.editStaff'),
                           onPressed: () => _showEditStaffDialog(staff),
                         ),
                         IconButton(
                           icon: Icon(
-                            Icons.person_remove,
+                            FFIcons.userMinus,
                             size: 18,
                             color: Theme.of(context).colorScheme.error,
                           ),

@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -145,7 +146,7 @@ class _MemberProgrammesPageState extends State<MemberProgrammesPage> {
         onPressed: () => context.go(AppRoutes.memberTrainingPlan),
         variant: FFButtonVariant.ghost,
         size: FFButtonSize.sm,
-        icon: Icons.arrow_back,
+        icon: FFIcons.arrowLeft,
       ),
     );
     if (_disabled) {
@@ -173,13 +174,13 @@ class _MemberProgrammesPageState extends State<MemberProgrammesPage> {
             padding: const EdgeInsets.only(bottom: FFTokens.spacingSm),
             child: FFActionTile(
               key: const Key('programmes-current'),
-              icon: Icons.flag_outlined,
+              icon: FFIcons.flag,
               title: context
                   .tr('programmes.onProgramme')
                   .replaceAll('{title}', plan.name)
                   .replaceAll('{n}', '${plan.currentDay ?? 1}')
                   .replaceAll('{N}', '${plan.lengthDays ?? plan.days.length}'),
-              trailing: const Icon(Icons.chevron_right),
+              trailing: const Icon(FFIcons.chevronRight),
               onTap: () => context.go(AppRoutes.memberTrainingPlan),
             ),
           ),

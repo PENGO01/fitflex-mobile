@@ -1,3 +1,4 @@
+import '../ff_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -66,7 +67,7 @@ class ContactDetailsTile extends StatelessWidget {
         final pending = auth.unverifiedIdentifiers.length;
         final tile = FFActionTile(
           key: const Key('contact-details-tile'),
-          icon: Icons.verified_user_outlined,
+          icon: FFIcons.shieldCheck,
           title: context.tr('verify.tileTitle'),
           subtitle: pending > 0
               ? context.tr('verify.tilePending').replaceAll('{n}', '$pending')
@@ -180,8 +181,8 @@ class ContactDetailsScreen extends StatelessWidget {
                     key: Key('verified-${item['value']}'),
                     leading: Icon(
                       item['type'] == 'phone'
-                          ? Icons.phone_iphone
-                          : Icons.mail_outline,
+                          ? FFIcons.smartphone
+                          : FFIcons.mail,
                     ),
                     title: Text(item['value']?.toString() ?? ''),
                     subtitle: Text(context.tr('verify.verified')),
@@ -204,15 +205,15 @@ class ContactDetailsScreen extends StatelessWidget {
                             variant: FFButtonVariant.ghost,
                             size: FFButtonSize.sm,
                           )
-                        : const Icon(Icons.check_circle_outline),
+                        : const Icon(FFIcons.circleCheck),
                   ),
                 for (final item in waiting)
                   ListTile(
                     key: Key('unverified-${item['value']}'),
                     leading: Icon(
                       item['type'] == 'phone'
-                          ? Icons.phone_iphone
-                          : Icons.mail_outline,
+                          ? FFIcons.smartphone
+                          : FFIcons.mail,
                     ),
                     title: Text(item['value']?.toString() ?? ''),
                     subtitle: Text(
@@ -242,7 +243,7 @@ class ContactDetailsScreen extends StatelessWidget {
                     label: context.tr('verify.addPhone'),
                     onPressed: () => _verify(context, 'phone'),
                     variant: FFButtonVariant.secondary,
-                    icon: Icons.add,
+                    icon: FFIcons.plus,
                   ),
                 ],
               ],

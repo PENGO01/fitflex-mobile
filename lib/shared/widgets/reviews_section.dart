@@ -1,3 +1,4 @@
+import '../ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -150,7 +151,7 @@ class _ReviewsSectionState extends State<ReviewsSection> {
               key: const Key('review-write'),
               label: context.tr('reviews.write'),
               onPressed: _write,
-              icon: Icons.rate_review_outlined,
+              icon: FFIcons.messageSquareHeart,
             )
           else
             Text(
@@ -393,7 +394,7 @@ class StarRating extends StatelessWidget {
                 ? Icons.star
                 : halves == i * 2 - 1
                 ? Icons.star_half
-                : Icons.star_border,
+                : FFIcons.star,
             size: size,
             color: FFTokens.warning500,
           ),
@@ -520,7 +521,7 @@ class _ReviewSheetState extends State<ReviewSheet> {
                 tooltip: '$star',
                 onPressed: _busy ? null : () => setState(() => _rating = star),
                 icon: Icon(
-                  star <= _rating ? Icons.star : Icons.star_border,
+                  star <= _rating ? Icons.star : FFIcons.star,
                   color: FFTokens.warning500,
                 ),
               ),

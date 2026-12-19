@@ -1,3 +1,4 @@
+import '../ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 
@@ -19,15 +20,15 @@ const List<(Alignment, String)> kFocalPositions = [
 ];
 
 const List<IconData> _posIcons = [
-  Icons.north_west,
-  Icons.north,
-  Icons.north_east,
-  Icons.west,
-  Icons.center_focus_strong_outlined,
-  Icons.east,
-  Icons.south_west,
-  Icons.south,
-  Icons.south_east,
+  FFIcons.arrowUpLeft,
+  FFIcons.arrowUp,
+  FFIcons.arrowUpRight,
+  FFIcons.arrowLeft,
+  FFIcons.focus,
+  FFIcons.arrowRight,
+  FFIcons.arrowDownLeft,
+  FFIcons.arrowDown,
+  FFIcons.arrowDownRight,
 ];
 
 /// The label key of the named position nearest [a].
@@ -180,7 +181,7 @@ class FFFocalPointPicker extends StatelessWidget {
                                   _announce(context, pos);
                                 }
                               : null,
-                          icon: Icon(selected ? Icons.check : _posIcons[i]),
+                          icon: Icon(selected ? FFIcons.check : _posIcons[i]),
                         ),
                       ),
                     );

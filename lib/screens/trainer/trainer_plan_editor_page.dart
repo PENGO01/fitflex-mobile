@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -140,7 +141,7 @@ class _TrainerPlanEditorPageState extends State<TrainerPlanEditorPage> {
               key: const Key('plan-delete'),
               tooltip: context.tr('plans.delete'),
               onPressed: _busy ? null : _delete,
-              icon: const Icon(Icons.delete_outline),
+              icon: const Icon(FFIcons.trash2),
             ),
         ],
       ),
@@ -223,7 +224,7 @@ class _TrainerPlanEditorPageState extends State<TrainerPlanEditorPage> {
                   onPressed: _plan.exercises.length >= 20
                       ? null
                       : _addFromLibrary,
-                  icon: const Icon(Icons.library_add_outlined),
+                  icon: const Icon(FFIcons.copyPlus),
                   label: Text(context.tr('exercisePicker.add')),
                 ),
                 FFButton(
@@ -234,7 +235,7 @@ class _TrainerPlanEditorPageState extends State<TrainerPlanEditorPage> {
                       : () =>
                             setState(() => _plan.exercises.add(PlanExercise())),
                   variant: FFButtonVariant.secondary,
-                  icon: Icons.add,
+                  icon: FFIcons.plus,
                 ),
               ],
             ),
@@ -313,7 +314,7 @@ class _ExerciseEditor extends StatelessWidget {
                   key: Key('exercise-remove-$index'),
                   tooltip: context.tr('plans.removeExercise'),
                   onPressed: onRemove,
-                  icon: const Icon(Icons.close),
+                  icon: const Icon(FFIcons.x),
                 ),
             ],
           ),
@@ -332,7 +333,7 @@ class _ExerciseEditor extends StatelessWidget {
               },
               variant: FFButtonVariant.ghost,
               size: FFButtonSize.sm,
-              icon: Icons.library_books_outlined,
+              icon: FFIcons.library,
             ),
           ),
           if (e.fromLibrary)

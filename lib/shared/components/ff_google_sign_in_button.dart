@@ -47,8 +47,8 @@ class FFGoogleSignInButton extends StatelessWidget {
                           style: Theme.of(context).textTheme.labelLarge
                               ?.copyWith(
                                 color: Theme.of(context).colorScheme.onSurface,
-                                fontWeight: FontWeight.w700,
-                                letterSpacing: 1.2,
+                                fontSize: 15,
+                                fontWeight: FontWeight.w600,
                               ),
                         ),
                       ),

@@ -5,6 +5,7 @@
 // every booking carries its own `cancellation` answer. A session that took
 // place, or that the trainer recorded as missed (`no_show`), can be reviewed.
 
+import '../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../app_scope.dart';
@@ -387,7 +388,7 @@ class _SessionCard extends StatelessWidget {
                 onPressed: onReview,
                 variant: FFButtonVariant.ghost,
                 size: FFButtonSize.sm,
-                icon: Icons.rate_review_outlined,
+                icon: FFIcons.messageSquareHeart,
               ),
             ),
         ],

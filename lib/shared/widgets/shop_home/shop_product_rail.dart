@@ -1,3 +1,4 @@
+import '../../ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../design_tokens.dart';
@@ -55,15 +56,15 @@ Widget shopIconButton({
 /// usual icon set for the rest. Decorative (the title carries the meaning).
 IconData? shopSectionIcon(String key, {bool personalised = false}) =>
     switch (key) {
-      'featured' => Icons.auto_awesome_outlined,
-      'recommended' => personalised ? Icons.person_outline : Icons.trending_up,
-      'best_sellers' => Icons.emoji_events_outlined,
-      'popular_near_you' => Icons.place_outlined,
-      'essentials' => Icons.fitness_center,
-      'recently_viewed' => Icons.history,
-      'deals' => Icons.local_offer_outlined,
-      'new_arrivals' => Icons.fiber_new_outlined,
-      'flash_sale' => Icons.bolt_outlined,
+      'featured' => FFIcons.sparkles,
+      'recommended' => personalised ? FFIcons.user : FFIcons.trendingUp,
+      'best_sellers' => FFIcons.trophy,
+      'popular_near_you' => FFIcons.mapPin,
+      'essentials' => FFIcons.dumbbell,
+      'recently_viewed' => FFIcons.history,
+      'deals' => FFIcons.tag,
+      'new_arrivals' => FFIcons.badgePlus,
+      'flash_sale' => FFIcons.zap,
       _ => null,
     };
 
@@ -214,7 +215,7 @@ class _ShopProductRailState extends State<ShopProductRail> {
         shopIconButton(
           key: Key('shop-home-why-${widget.sectionKey}'),
           tooltip: context.tr('shop.why.a11y'),
-          icon: Icons.info_outline,
+          icon: FFIcons.info,
           onPressed: widget.onWhy,
         ),
       if (widget.onViewAll != null)
@@ -237,7 +238,7 @@ class _ShopProductRailState extends State<ShopProductRail> {
               ).copyWith(side: const WidgetStatePropertyAll(BorderSide.none)),
               onPressed: widget.onViewAll,
               iconAlignment: IconAlignment.end,
-              icon: const Icon(Icons.arrow_forward, size: 18),
+              icon: const Icon(FFIcons.arrowRight, size: 18),
               label: Text(viewAllLabel),
             ),
           ),
@@ -248,7 +249,7 @@ class _ShopProductRailState extends State<ShopProductRail> {
           tooltip: context
               .tr('shop.a11y.showPrevious')
               .replaceAll('{section}', widget.title),
-          icon: Icons.chevron_left,
+          icon: FFIcons.chevronLeft,
           onPressed: _canBack ? () => _page(-1) : null,
         ),
         shopIconButton(
@@ -256,7 +257,7 @@ class _ShopProductRailState extends State<ShopProductRail> {
           tooltip: context
               .tr('shop.a11y.showMore')
               .replaceAll('{section}', widget.title),
-          icon: Icons.chevron_right,
+          icon: FFIcons.chevronRight,
           onPressed: _canForward ? () => _page(1) : null,
         ),
       ],

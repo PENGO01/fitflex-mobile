@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
@@ -220,7 +221,7 @@ class _GroupPageState extends State<GroupPage> {
                           ),
                           IconButton(
                             tooltip: context.tr('a11y.copy'),
-                            icon: const Icon(Icons.copy),
+                            icon: const Icon(FFIcons.copy),
                             onPressed: () {
                               Clipboard.setData(
                                 ClipboardData(text: g.inviteCode!),
@@ -396,7 +397,7 @@ class _GroupManagerPageState extends State<GroupManagerPage> {
           await _load();
           if (g != null && mounted) _open(g);
         },
-        icon: const Icon(Icons.add),
+        icon: const Icon(FFIcons.plus),
         label: Text(t('community.createGroup')),
       ),
       body: groups == null
@@ -414,7 +415,7 @@ class _GroupManagerPageState extends State<GroupManagerPage> {
                 for (final g in groups)
                   FFActionTile(
                     key: Key('owned-${g.id}'),
-                    icon: Icons.groups_outlined,
+                    icon: FFIcons.usersRound,
                     title: g.name,
                     subtitle: [
                       t(

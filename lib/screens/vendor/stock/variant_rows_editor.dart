@@ -5,6 +5,7 @@
 // edit no stock is ever sent: the server keeps the stored counts and merges
 // variants by name. A new variant on a product whose variants keep stock
 // starts at 0.
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -176,7 +177,7 @@ class VariantRowsEditor extends StatelessWidget {
             FFButton(
               key: const Key('variant-add'),
               label: context.tr('vendor.variant.add'),
-              icon: Icons.add,
+              icon: FFIcons.plus,
               variant: FFButtonVariant.ghost,
               visualDensity: VisualDensity.standard,
               onPressed: enabled
@@ -270,7 +271,7 @@ class VariantRowsEditor extends StatelessWidget {
               semanticLabel: fillIn(context.tr('vendor.stock.adjustFor'), {
                 'name': row.original,
               }),
-              icon: Icons.tune,
+              icon: FFIcons.slidersHorizontal,
               variant: FFButtonVariant.ghost,
               // A full 48dp target on web and desktop too.
               visualDensity: VisualDensity.standard,
@@ -325,7 +326,7 @@ class VariantRowsEditor extends StatelessWidget {
                 tooltip: fillIn(context.tr('vendor.variant.remove'), {
                   'name': label,
                 }),
-                icon: const Icon(Icons.delete_outline),
+                icon: const Icon(FFIcons.trash2),
                 // 48dp even where the platform density is compact (web).
                 style: IconButton.styleFrom(
                   minimumSize: const Size(48, 48),

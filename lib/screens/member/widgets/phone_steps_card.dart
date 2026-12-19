@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../../app_scope.dart';
@@ -84,7 +85,7 @@ class _PromptState extends State<_Prompt> {
         children: [
           Row(
             children: [
-              Icon(Icons.directions_walk, color: theme.colorScheme.primary),
+              Icon(FFIcons.footprints, color: theme.colorScheme.primary),
               const SizedBox(width: FFTokens.spacingSm),
               Expanded(
                 child: Text(
@@ -153,7 +154,7 @@ class _Counting extends StatelessWidget {
       padding: const EdgeInsets.only(top: FFTokens.spacingSm),
       child: Row(
         children: [
-          Icon(Icons.sensors, size: 16, color: theme.colorScheme.primary),
+          Icon(FFIcons.radio, size: 16, color: theme.colorScheme.primary),
           const SizedBox(width: FFTokens.spacingXs),
           Expanded(
             child: Text(

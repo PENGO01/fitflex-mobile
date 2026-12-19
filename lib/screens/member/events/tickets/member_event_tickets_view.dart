@@ -1,3 +1,4 @@
+import '../../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -133,7 +134,7 @@ class MemberEventTicketsView extends StatelessWidget {
       return [
         FFEmptyState(
           key: const Key('tickets-empty'),
-          icon: Icons.confirmation_number,
+          icon: FFIcons.ticket,
           title: context.tr('events.tickets.empty.title'),
           body: context.tr('events.tickets.empty.body'),
           action: FFButton(

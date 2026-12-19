@@ -65,11 +65,12 @@ class FFToneTheme extends ThemeExtension<FFToneTheme> {
       border: Color(0xFFE3E3DE),
       dot: Color(0xFF6A6E6B),
     ),
-    // "Active", "valid", "paid": the lime badge with black text (15.6:1).
+    // "Active", "valid", "paid": a pale lime tint with black text (17:1).
+    // Full lime is saved for the pass, the way in and today.
     brand: FFToneColors(
-      bg: Color(0xFFD4EF68),
+      bg: Color(0xFFEEF7C6),
       fg: Color(0xFF090A0A),
-      border: Color(0xFFD4EF68),
+      border: Color(0xFFEEF7C6),
       dot: Color(0xFF090A0A),
     ),
     success: FFToneColors(

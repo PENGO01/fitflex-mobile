@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -229,7 +230,7 @@ class _MemberTrainerDetailPageState extends State<MemberTrainerDetailPage> {
           tooltip: context.tr('a11y.back'),
           key: const Key('trainer-detail-back'),
           onPressed: () => context.go(AppRoutes.memberTrainers),
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(FFIcons.arrowLeft),
         ),
         title: Text(context.tr('member.findTrainerTitle')),
       ),
@@ -246,7 +247,7 @@ class _MemberTrainerDetailPageState extends State<MemberTrainerDetailPage> {
                   key: const Key('trainer-action-book'),
                   // An unverified trainer is listed but cannot be booked yet.
                   onPressed: trainer.bookable ? _book : null,
-                  icon: const Icon(Icons.event_available, size: 18),
+                  icon: const Icon(FFIcons.calendarCheck, size: 18),
                   label: FittedBox(
                     fit: BoxFit.scaleDown,
                     child: Text(
@@ -275,7 +276,7 @@ class _MemberTrainerDetailPageState extends State<MemberTrainerDetailPage> {
                 child: OutlinedButton.icon(
                   key: const Key('trainer-action-interest'),
                   onPressed: _interestBusy ? null : _showInterest,
-                  icon: const Icon(Icons.favorite_border, size: 18),
+                  icon: const Icon(FFIcons.heart, size: 18),
                   label: FittedBox(
                     fit: BoxFit.scaleDown,
                     child: Text(context.tr('member.showInterest')),
@@ -305,7 +306,7 @@ class _MemberTrainerDetailPageState extends State<MemberTrainerDetailPage> {
               key: const Key('trainer-section-gallery'),
               images: trainer.photos,
               keyPrefix: 'trainer',
-              emptyIcon: Icons.person,
+              emptyIcon: FFIcons.user,
               height: 220,
             ),
           // Trainer header
@@ -333,7 +334,7 @@ class _MemberTrainerDetailPageState extends State<MemberTrainerDetailPage> {
                         if (trainer.isVerified) ...[
                           const SizedBox(width: 6),
                           const Icon(
-                            Icons.verified,
+                            FFIcons.badgeCheck,
                             size: 20,
                             color: FFTokens.success600,
                           ),
@@ -426,7 +427,7 @@ class _MemberTrainerDetailPageState extends State<MemberTrainerDetailPage> {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Icon(Icons.info_outline, size: 20),
+                    const Icon(FFIcons.info, size: 20),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(context.tr('unverified.trainerPublic')),
@@ -460,7 +461,7 @@ class _MemberTrainerDetailPageState extends State<MemberTrainerDetailPage> {
           else
             ...trainer.gyms.map(
               (g) => FFActionTile(
-                icon: Icons.fitness_center,
+                icon: FFIcons.dumbbell,
                 title: g.name,
                 subtitle: g.location,
                 onTap: () => context.go('/member/gyms/${g.id}'),

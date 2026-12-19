@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../../shared/components/components.dart';
@@ -128,7 +129,7 @@ class _EventFiltersSheetBodyState extends State<EventFiltersSheetBody> {
                               '${context.tr('events.filters.from')}: '
                               '${_f.from == null ? '—' : formatDate(_f.from, locale: lang)}',
                           variant: FFButtonVariant.secondary,
-                          icon: Icons.calendar_today_outlined,
+                          icon: FFIcons.calendar,
                           onPressed: () => _pickDate(from: true),
                         ),
                       ),
@@ -140,7 +141,7 @@ class _EventFiltersSheetBodyState extends State<EventFiltersSheetBody> {
                               '${context.tr('events.filters.to')}: '
                               '${_f.to == null ? '—' : formatDate(_f.to, locale: lang)}',
                           variant: FFButtonVariant.secondary,
-                          icon: Icons.calendar_today_outlined,
+                          icon: FFIcons.calendar,
                           onPressed: () => _pickDate(from: false),
                         ),
                       ),

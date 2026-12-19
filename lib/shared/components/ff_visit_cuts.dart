@@ -41,14 +41,22 @@ class FFVisitCuts extends StatelessWidget {
           // Even rows: 18 visits read as 9 + 9, not 16 + 2.
           final rows = (total / fit).ceil();
           final perRow = (total / rows).ceil();
+          // Spread each row over the width, up to a step of twice the mark.
+          final wide = c.maxWidth.isFinite && perRow > 1
+              ? ((c.maxWidth - size) / (perRow - 1)).clamp(step, size * 1.75)
+              : step;
           return CustomPaint(
-            size: Size(perRow * step - gap, rows * step - gap),
+            size: Size(
+              (perRow - 1) * wide + size,
+              rows * step - gap,
+            ),
             painter: _CutsPainter(
               total: total,
               used: used.clamp(0, total),
               perRow: perRow,
               size: size,
-              step: step,
+              step: wide.toDouble(),
+              rowStep: step,
               color: color,
               faint: faint,
             ),
@@ -66,6 +74,7 @@ class _CutsPainter extends CustomPainter {
     required this.perRow,
     required this.size,
     required this.step,
+    required this.rowStep,
     required this.color,
     required this.faint,
   });
@@ -75,6 +84,7 @@ class _CutsPainter extends CustomPainter {
   final int perRow;
   final double size;
   final double step;
+  final double rowStep;
   final Color color;
   final double faint;
 
@@ -84,7 +94,7 @@ class _CutsPainter extends CustomPainter {
     final k = size / shape.soloSize.height;
     for (var i = 0; i < total; i++) {
       canvas.save();
-      canvas.translate((i % perRow) * step, (i ~/ perRow) * step);
+      canvas.translate((i % perRow) * step, (i ~/ perRow) * rowStep);
       canvas.scale(k);
       canvas.drawPath(
         shape.solo,
@@ -102,6 +112,7 @@ class _CutsPainter extends CustomPainter {
       o.used != used ||
       o.perRow != perRow ||
       o.size != size ||
+      o.step != step ||
       o.color != color ||
       o.faint != faint;
 }

@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../../app_scope.dart';
@@ -146,7 +147,7 @@ class GymPassPlanTile extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 4),
-            const Icon(Icons.chevron_right),
+            const Icon(FFIcons.chevronRight),
           ],
         ),
       ),

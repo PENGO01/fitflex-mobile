@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -286,7 +287,7 @@ class _OwnerHomeTabState extends State<OwnerHomeTab> {
               actions: [
                 FFButton(
                   key: const Key('owner-checkin-primary'),
-                  icon: Icons.qr_code_scanner,
+                  icon: FFIcons.scanQrCode,
                   label: context.tr('owner.checkin'),
                   onPressed: () => context.push('/owner/scan'),
                 ),
@@ -343,14 +344,14 @@ class _OwnerHomeTabState extends State<OwnerHomeTab> {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(Icons.calendar_today_outlined, size: 16),
+                      const Icon(FFIcons.calendar, size: 16),
                       const SizedBox(width: 6),
                       Text(
                         _presetLabel(context),
                         style: Theme.of(context).textTheme.labelMedium
                             ?.copyWith(fontWeight: FontWeight.w600),
                       ),
-                      const Icon(Icons.keyboard_arrow_down, size: 18),
+                      const Icon(FFIcons.chevronDown, size: 18),
                     ],
                   ),
                 ),
@@ -366,7 +367,7 @@ class _OwnerHomeTabState extends State<OwnerHomeTab> {
         if (!hero) ...[
           FFTodayCard(
             key: const Key('owner-today'),
-            chipIcon: Icons.event_available,
+            chipIcon: FFIcons.calendarCheck,
             chipLabel: _presetLabel(context),
             value: '$periodVisits',
             valueLabel: context.tr('owner.checkins'),
@@ -374,7 +375,7 @@ class _OwnerHomeTabState extends State<OwnerHomeTab> {
               key: const Key('owner-checkin-primary'),
               fullWidth: true,
               size: FFButtonSize.lg,
-              icon: Icons.qr_code_scanner,
+              icon: FFIcons.scanQrCode,
               label: context.tr('owner.checkin'),
               onPressed: () => context.push('/owner/scan'),
             ),
@@ -388,7 +389,7 @@ class _OwnerHomeTabState extends State<OwnerHomeTab> {
               children: [
                 _buildQuickAction(
                   context,
-                  icon: Icons.wallet_outlined,
+                  icon: FFIcons.walletMinimal,
                   title: context.tr('owner.earnings'),
                   onTap: () => context.push('/owner/earnings'),
                 ),
@@ -396,7 +397,7 @@ class _OwnerHomeTabState extends State<OwnerHomeTab> {
                 if (data.canAccess('trainers')) ...[
                   _buildQuickAction(
                     context,
-                    icon: Icons.sports_gymnastics_outlined,
+                    icon: FFIcons.personStanding,
                     title: context.tr('owner.trainers'),
                     onTap: () => context.go('/owner/trainers'),
                   ),
@@ -404,7 +405,7 @@ class _OwnerHomeTabState extends State<OwnerHomeTab> {
                 ],
                 _buildQuickAction(
                   context,
-                  icon: Icons.people_outline,
+                  icon: FFIcons.users,
                   title: context.tr('owner.members'),
                   onTap: () => context.go('/owner/members'),
                 ),
@@ -496,7 +497,7 @@ class _OwnerHomeTabState extends State<OwnerHomeTab> {
                     children: [
                       Center(
                         child: Icon(
-                          Icons.bar_chart_outlined,
+                          FFIcons.chartColumn,
                           size: 48,
                           color: Theme.of(context).colorScheme.onSurfaceVariant,
                         ),
@@ -611,7 +612,7 @@ class _OwnerHomeTabState extends State<OwnerHomeTab> {
               if (data.canAccess('communications')) ...[
                 _manageRow(
                   key: const Key('owner-communications'),
-                  icon: Icons.campaign_outlined,
+                  icon: FFIcons.megaphone,
                   title: context.tr('comms.title'),
                   subtitle: context.tr('comms.homeTile'),
                   onTap: () => context.push(
@@ -624,7 +625,7 @@ class _OwnerHomeTabState extends State<OwnerHomeTab> {
               ],
               _manageRow(
                 key: const Key('owner-challenges'),
-                icon: Icons.emoji_events_outlined,
+                icon: FFIcons.trophy,
                 title: context.tr('challenge.manageTitle'),
                 subtitle: context.tr('challenge.manageBody.owner'),
                 onTap: () => openChallengeManager(
@@ -636,7 +637,7 @@ class _OwnerHomeTabState extends State<OwnerHomeTab> {
               const Divider(height: 1),
               _manageRow(
                 key: const Key('owner-groups'),
-                icon: Icons.groups_outlined,
+                icon: FFIcons.usersRound,
                 title: context.tr('community.yourGroups'),
                 subtitle: context.tr('community.ownerTile.owner'),
                 onTap: () => openGroupManager(
@@ -665,7 +666,7 @@ class _OwnerHomeTabState extends State<OwnerHomeTab> {
       leading: Icon(icon, color: Theme.of(context).colorScheme.primary),
       title: Text(title),
       subtitle: Text(subtitle),
-      trailing: const Icon(Icons.chevron_right),
+      trailing: const Icon(FFIcons.chevronRight),
       onTap: onTap,
     );
   }
@@ -752,16 +753,16 @@ class _OwnerHomeTabState extends State<OwnerHomeTab> {
       case FFTrendDirection.down:
         badgeBg = theme.colorScheme.errorContainer;
         badgeFg = theme.colorScheme.onErrorContainer;
-        badgeIcon = Icons.arrow_downward;
+        badgeIcon = FFIcons.arrowDown;
       case FFTrendDirection.neutral:
         badgeBg = theme.colorScheme.surfaceContainerHighest;
         badgeFg = theme.colorScheme.onSurfaceVariant;
-        badgeIcon = Icons.remove;
+        badgeIcon = FFIcons.minus;
       case FFTrendDirection.up:
       case null:
         badgeBg = FFToneTheme.of(context).success.bg;
         badgeFg = FFToneTheme.of(context).success.fg;
-        badgeIcon = Icons.arrow_upward;
+        badgeIcon = FFIcons.arrowUp;
     }
 
     return Padding(
@@ -1163,22 +1164,22 @@ class _DateFilterSheetState extends State<_DateFilterSheet> {
       (
         _DatePreset.today,
         context.tr('owner.filterToday'),
-        Icons.today_outlined,
+        FFIcons.calendar1,
       ),
       (
         _DatePreset.yesterday,
         context.tr('owner.filterYesterday'),
-        Icons.history_outlined,
+        FFIcons.history,
       ),
       (
         _DatePreset.thisMonth,
         context.tr('owner.filterThisMonth'),
-        Icons.calendar_month_outlined,
+        FFIcons.calendarDays,
       ),
       (
         _DatePreset.thisYear,
         context.tr('owner.filterThisYear'),
-        Icons.calendar_today_outlined,
+        FFIcons.calendar,
       ),
     ];
 
@@ -1300,7 +1301,7 @@ class _DateFilterSheetState extends State<_DateFilterSheet> {
                       ),
                       decoration: BoxDecoration(
                         color: _selected == _DatePreset.custom
-                            ? theme.colorScheme.primary.withValues(alpha: 0.12)
+                            ? FFTokens.selectedFill(context)
                             : theme.colorScheme.surfaceContainerHighest,
                         border: Border.all(
                           color: _selected == _DatePreset.custom
@@ -1313,7 +1314,7 @@ class _DateFilterSheetState extends State<_DateFilterSheet> {
                       child: Row(
                         children: [
                           Icon(
-                            Icons.date_range_outlined,
+                            FFIcons.calendarRange,
                             size: 16,
                             color: _selected == _DatePreset.custom
                                 ? theme.colorScheme.primary
@@ -1338,7 +1339,7 @@ class _DateFilterSheetState extends State<_DateFilterSheet> {
                             ),
                           ),
                           Icon(
-                            Icons.chevron_right,
+                            FFIcons.chevronRight,
                             size: 16,
                             color: theme.colorScheme.onSurfaceVariant,
                           ),

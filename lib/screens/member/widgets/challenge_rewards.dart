@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -8,15 +9,15 @@ import '../../../shared/design_tokens.dart';
 import '../../../shared/i18n.dart';
 
 IconData rewardIcon(String type) => switch (type) {
-  'points' => Icons.stars_outlined,
-  'discount' => Icons.percent,
-  'gym_pass' => Icons.confirmation_number_outlined,
-  'trainer_session' => Icons.sports_gymnastics,
-  'vendor_voucher' => Icons.local_offer_outlined,
-  'corporate_reward' => Icons.business_center_outlined,
-  'badge' => Icons.military_tech_outlined,
-  'certificate' => Icons.workspace_premium_outlined,
-  _ => Icons.emoji_events_outlined,
+  'points' => FFIcons.badgeCheck,
+  'discount' => FFIcons.percent,
+  'gym_pass' => FFIcons.ticket,
+  'trainer_session' => FFIcons.personStanding,
+  'vendor_voucher' => FFIcons.tag,
+  'corporate_reward' => FFIcons.briefcaseBusiness,
+  'badge' => FFIcons.medal,
+  'certificate' => FFIcons.award,
+  _ => FFIcons.trophy,
 };
 
 /// Who earns it, in words: everyone who finishes, top N, the winning team.
@@ -164,7 +165,7 @@ class _EarnedCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Icon(Icons.emoji_events, size: 18, color: FFTokens.accent),
+              const Icon(FFIcons.trophy, size: 18, color: FFTokens.accent),
               const SizedBox(width: FFTokens.spacingSm),
               Expanded(child: Text(why, style: theme.textTheme.titleSmall)),
             ],

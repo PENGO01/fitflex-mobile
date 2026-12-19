@@ -1,3 +1,4 @@
+import '../ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -61,7 +62,7 @@ String socialPlatformLabel(String platform) => switch (platform) {
 
 Widget _platformIcon(String platform, {double size = 18, Color? color}) =>
     switch (platform) {
-      'instagram' => Icon(Icons.camera_alt_outlined, size: size, color: color),
+      'instagram' => Icon(FFIcons.camera, size: size, color: color),
       'facebook' => Icon(Icons.facebook, size: size, color: color),
       _ => SizedBox(
         width: size,

@@ -1,6 +1,7 @@
 // Vendor tools · S8: the pieces every scanning screen shares — the result
 // row (§4.3), the unknown-code actions (§4.6), the several-matches chooser
 // (§4.5), the feedback (§4.3) and "Add this code to a product" (§4.6).
+import '../../../shared/ff_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -286,7 +287,7 @@ class ScanResultRow extends StatelessWidget {
                         tooltip: fillIn(t('vendor.scan.oneFewerScanned'), {
                           'name': name,
                         }),
-                        icon: const Icon(Icons.remove),
+                        icon: const Icon(FFIcons.minus),
                         onPressed: onLess,
                       ),
                     if (onMore != null)
@@ -296,7 +297,7 @@ class ScanResultRow extends StatelessWidget {
                         tooltip: fillIn(t('vendor.scan.oneMoreScanned'), {
                           'name': name,
                         }),
-                        icon: const Icon(Icons.add),
+                        icon: const Icon(FFIcons.plus),
                         onPressed: onMore,
                       ),
                     if (onUndo != null)
@@ -353,7 +354,7 @@ class ScanResultRow extends StatelessWidget {
                 child: FFButton(
                   key: const Key('scan-lookup-retry'),
                   label: t('common.retry'),
-                  icon: Icons.refresh,
+                  icon: FFIcons.refreshCw,
                   variant: FFButtonVariant.ghost,
                   visualDensity: VisualDensity.standard,
                   onPressed: onRetry,
@@ -421,14 +422,14 @@ class UnknownCodeActions extends StatelessWidget {
           button(
             const Key('scan-add-to-product'),
             t('vendor.scan.addToProduct'),
-            Icons.link,
+            FFIcons.link,
             onAddToProduct,
           ),
         if (adds && onCreateProduct != null)
           button(
             const Key('scan-create-product'),
             t('vendor.scan.createProduct'),
-            Icons.add_box_outlined,
+            FFIcons.squarePlus,
             onCreateProduct,
           ),
         if (!canManage)
@@ -444,7 +445,7 @@ class UnknownCodeActions extends StatelessWidget {
           button(
             const Key('scan-search-by-name'),
             t('vendor.scan.searchByName'),
-            Icons.search,
+            FFIcons.search,
             onSearchByName,
             variant: FFButtonVariant.ghost,
           ),
@@ -452,7 +453,7 @@ class UnknownCodeActions extends StatelessWidget {
           button(
             const Key('scan-again'),
             t('vendor.scan.again'),
-            Icons.qr_code_scanner,
+            FFIcons.scanQrCode,
             onScanAgain,
             variant: FFButtonVariant.ghost,
           ),
@@ -699,7 +700,7 @@ class _CodeProductPickerState extends State<_CodeProductPicker> {
           key: const Key('scan-add-search'),
           controller: _q,
           label: t('vendor.purchases.searchProducts'),
-          prefixIcon: const Icon(Icons.search),
+          prefixIcon: const Icon(FFIcons.search),
           onChanged: (_) => setState(() {}),
         ),
         if (rows.isEmpty)

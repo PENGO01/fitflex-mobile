@@ -7,6 +7,7 @@
 // region; must contain the city) and `deliveryAreaIds` (any level; the
 // country id = nationwide; `[]` = no delivery). Leaving a field out keeps
 // the stored value, so nothing is sent until the areas have loaded.
+import '../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../app_scope.dart';
@@ -276,7 +277,7 @@ class _VendorAreasSectionState extends State<VendorAreasSection> {
                     ],
                   ),
                 ),
-                const ExcludeSemantics(child: Icon(Icons.chevron_right)),
+                const ExcludeSemantics(child: Icon(FFIcons.chevronRight)),
               ],
             ),
           ),

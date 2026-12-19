@@ -59,7 +59,7 @@ void main() {
       final brand = FFToneTheme.dark.brand;
       expect(brand.dot, FFTokens.volt);
       expect(brand.fg, FFTokens.volt);
-      expect(brand.dot, isNot(FFTokens.brandVibrant));
+      expect(brand.dot, isNot(const Color(0xFF17B26A))); // the old emerald
       expect(_contrast(brand.fg, brand.bg), greaterThanOrEqualTo(4.5));
     });
 

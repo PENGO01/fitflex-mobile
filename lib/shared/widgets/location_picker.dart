@@ -1,3 +1,4 @@
+import '../ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
@@ -122,7 +123,7 @@ class _LocationPickerState extends State<LocationPicker> {
                             // sits on light map tiles in both themes, where
                             // the dark-theme primary (Volt) is unreadable.
                             child: const Icon(
-                              Icons.location_pin,
+                              FFIcons.mapPin,
                               key: Key('location-picker-pin'),
                               color: FFTokens.mapPin,
                               size: 40,
@@ -160,7 +161,7 @@ class _LocationPickerState extends State<LocationPicker> {
                     child: _locating
                         ? FFSpinner(size: 18)
                         : Icon(
-                            Icons.my_location,
+                            FFIcons.locateFixed,
                             color: Theme.of(context).colorScheme.primary,
                             size: 20,
                           ),

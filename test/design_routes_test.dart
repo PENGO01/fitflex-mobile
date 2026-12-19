@@ -309,6 +309,7 @@ const _routes = <String, List<String>>{
 
 void main() {
   setUpAll(_loadFonts);
+  WidgetsApp.debugAllowBannerOverride = false;
   _addVariants();
   debugShopHomeV2Override = true;
 

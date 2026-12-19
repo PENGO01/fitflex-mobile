@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -45,7 +46,7 @@ class WorkoutRestBar extends StatelessWidget {
           ),
           child: Row(
             children: [
-              Icon(Icons.timer_outlined, color: theme.colorScheme.primary),
+              Icon(FFIcons.timer, color: theme.colorScheme.primary),
               const SizedBox(width: FFTokens.spacingSm),
               Expanded(
                 child: ExcludeSemantics(
@@ -169,7 +170,7 @@ class ExerciseMedia extends StatelessWidget {
             FFButton(
               key: Key('exercise-clip-$libraryId'),
               label: context.tr('workout.watchClip'),
-              icon: Icons.play_circle_outline,
+              icon: FFIcons.circlePlay,
               variant: FFButtonVariant.ghost,
               size: FFButtonSize.sm,
               onPressed: () => _watch(context, clip),

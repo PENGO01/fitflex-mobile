@@ -1,3 +1,4 @@
+import '../ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../design_tokens.dart';
@@ -59,7 +60,7 @@ class FFOwnerDashboardBar extends StatelessWidget
       leading: showBackButton
           ? IconButton(
               tooltip: context.tr('a11y.back'),
-              icon: const Icon(Icons.arrow_back),
+              icon: const Icon(FFIcons.arrowLeft),
               onPressed: () => Navigator.of(context).maybePop(),
             )
           : null,
@@ -134,7 +135,7 @@ class FFOwnerDashboardBar extends StatelessWidget
                             ),
                           ),
                         ),
-                        const Icon(Icons.keyboard_arrow_down, size: 18),
+                        const Icon(FFIcons.chevronDown, size: 18),
                       ],
                     ),
                   ),

@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_contacts/flutter_contacts.dart';
 import 'package:go_router/go_router.dart';
@@ -211,12 +212,12 @@ class _FeedTabState extends State<FeedTab> {
 }
 
 IconData sharedTypeIcon(String type) => switch (type) {
-  'running' || 'jogging' => Icons.directions_run,
-  'walking' || 'hiking' => Icons.directions_walk,
-  'cycling' => Icons.directions_bike,
-  'swimming' => Icons.pool,
-  'strength' || 'functional' || 'hiit' => Icons.fitness_center,
-  _ => Icons.bolt,
+  'running' || 'jogging' => FFIcons.personRunning,
+  'walking' || 'hiking' => FFIcons.footprints,
+  'cycling' => FFIcons.bike,
+  'swimming' => FFIcons.waves,
+  'strength' || 'functional' || 'hiit' => FFIcons.dumbbell,
+  _ => FFIcons.zap,
 };
 
 /// "5.20 km · 28:14 · 5:26 /km · 12 m climb"
@@ -322,7 +323,7 @@ class FeedCard extends StatelessWidget {
                   key: Key('kudos-${a.id}'),
                   onPressed: you ? null : onKudos,
                   icon: Icon(
-                    item.youKudoed ? Icons.thumb_up : Icons.thumb_up_outlined,
+                    item.youKudoed ? FFIcons.thumbsUp : FFIcons.thumbsUp,
                     size: 18,
                   ),
                   label: Text('${item.kudos}'),
@@ -332,12 +333,12 @@ class FeedCard extends StatelessWidget {
                   onPressed: onOpen,
                   variant: FFButtonVariant.ghost,
                   size: FFButtonSize.sm,
-                  icon: Icons.chat_bubble_outline,
+                  icon: FFIcons.messageCircle,
                 ),
                 if (you && item.views != null) ...[
                   const Spacer(),
                   Icon(
-                    Icons.visibility_outlined,
+                    FFIcons.eye,
                     size: 16,
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
@@ -479,7 +480,7 @@ class _PeopleTabState extends State<PeopleTab> {
                 for (final o in options)
                   ListTile(
                     leading: Icon(
-                      o.contains('@') ? Icons.email_outlined : Icons.phone,
+                      o.contains('@') ? FFIcons.mail : FFIcons.phone,
                     ),
                     title: Text(o),
                     onTap: () => Navigator.pop(ctx, o),
@@ -674,7 +675,7 @@ class _PeopleTabState extends State<PeopleTab> {
         key: const Key('friend-invite-share'),
         style: compactButton,
         onPressed: _contactBusy ? null : () => _invite(),
-        icon: const Icon(Icons.share, size: 18),
+        icon: const Icon(FFIcons.share2, size: 18),
         label: Text(t('friendInvite.invite')),
       );
     }
@@ -945,19 +946,19 @@ class _PeopleTabState extends State<PeopleTab> {
             hint: context.tr('community.searchHint'),
             textInputAction: TextInputAction.search,
             onFieldSubmitted: (_) => _find(),
-            prefixIcon: const Icon(Icons.search),
+            prefixIcon: const Icon(FFIcons.search),
             suffixIcon: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 IconButton(
                   key: const Key('people-pick-contact'),
                   tooltip: context.tr('community.fromContacts'),
-                  icon: const Icon(Icons.contacts_outlined),
+                  icon: const Icon(FFIcons.contact),
                   onPressed: _pickFromContacts,
                 ),
                 IconButton(
                   tooltip: context.tr('a11y.search'),
-                  icon: const Icon(Icons.arrow_forward),
+                  icon: const Icon(FFIcons.arrowRight),
                   onPressed: _find,
                 ),
               ],
@@ -1117,7 +1118,7 @@ class _GroupsTabState extends State<GroupsTab> {
                   key: const Key('group-create'),
                   label: context.tr('community.createGroup'),
                   onPressed: _create,
-                  icon: Icons.add,
+                  icon: FFIcons.plus,
                 ),
               ),
               const SizedBox(width: FFTokens.spacingSm),
@@ -1127,7 +1128,7 @@ class _GroupsTabState extends State<GroupsTab> {
                   label: context.tr('community.joinByCode'),
                   onPressed: _joinByCode,
                   variant: FFButtonVariant.secondary,
-                  icon: Icons.vpn_key_outlined,
+                  icon: FFIcons.keyRound,
                 ),
               ),
             ],
@@ -1141,7 +1142,7 @@ class _GroupsTabState extends State<GroupsTab> {
           for (final g in mine)
             FFActionTile(
               key: Key('group-${g.id}'),
-              icon: Icons.groups_outlined,
+              icon: FFIcons.usersRound,
               title: g.name,
               subtitle: [
                 context
@@ -1160,7 +1161,7 @@ class _GroupsTabState extends State<GroupsTab> {
             controller: _q,
             hint: context.tr('community.findGroupsHint'),
             onFieldSubmitted: (_) => _load(),
-            prefixIcon: const Icon(Icons.search),
+            prefixIcon: const Icon(FFIcons.search),
           ),
           const SizedBox(height: FFTokens.spacingSm),
           if (_found.isEmpty)

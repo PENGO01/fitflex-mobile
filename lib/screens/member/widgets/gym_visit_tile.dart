@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../../shared/activity/activity.dart';
@@ -223,7 +224,7 @@ class _GymVisitTileState extends State<GymVisitTile> {
                       borderRadius: BorderRadius.circular(FFTokens.radiusLg),
                     ),
                     child: Icon(
-                      Icons.storefront_outlined,
+                      FFIcons.store,
                       color: theme.colorScheme.primary,
                       size: FFTokens.iconMd,
                     ),
@@ -256,7 +257,7 @@ class _GymVisitTileState extends State<GymVisitTile> {
                     ),
                   ),
                   Icon(
-                    _open ? Icons.expand_less : Icons.expand_more,
+                    _open ? FFIcons.chevronUp : FFIcons.chevronDown,
                     color: theme.colorScheme.onSurfaceVariant,
                     size: FFTokens.iconMd,
                   ),
@@ -304,7 +305,7 @@ class _GymVisitTileState extends State<GymVisitTile> {
                             ? FFButtonVariant.primary
                             : FFButtonVariant.secondary,
                         size: FFButtonSize.sm,
-                        icon: Icons.add,
+                        icon: FFIcons.plus,
                       ),
                     ],
                   ],

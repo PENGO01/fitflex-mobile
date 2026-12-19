@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 import '../app_scope.dart';
 import '../router.dart';
 import '../shared/components/components.dart';
-import '../shared/design_tokens.dart';
 
 /// First screen shown on app launch.
 ///

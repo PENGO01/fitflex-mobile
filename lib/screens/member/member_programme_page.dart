@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -203,7 +204,7 @@ class _MemberProgrammePageState extends State<MemberProgrammePage> {
         onPressed: () => context.go(AppRoutes.memberProgrammes),
         variant: FFButtonVariant.ghost,
         size: FFButtonSize.sm,
-        icon: Icons.arrow_back,
+        icon: FFIcons.arrowLeft,
       ),
     );
     final p = _programme;
@@ -275,9 +276,9 @@ class _MemberProgrammePageState extends State<MemberProgrammePage> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     for (final (type, icon) in const [
-                      ('gym', Icons.fitness_center),
-                      ('home', Icons.home_outlined),
-                      ('rest', Icons.bedtime_outlined),
+                      ('gym', FFIcons.dumbbell),
+                      ('home', FFIcons.house),
+                      ('rest', FFIcons.moon),
                     ]) ...[
                       Expanded(
                         child: FFStatTile(

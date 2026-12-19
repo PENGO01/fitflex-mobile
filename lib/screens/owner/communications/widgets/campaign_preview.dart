@@ -1,3 +1,4 @@
+import '../../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../shared/components/components.dart';
@@ -121,7 +122,7 @@ class _PushBanner extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Icon(
-            Icons.fitness_center,
+            FFIcons.dumbbell,
             size: FFTokens.iconMd,
             color: theme.colorScheme.primary,
           ),

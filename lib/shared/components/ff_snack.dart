@@ -1,3 +1,4 @@
+import '../ff_icons.dart';
 import 'package:flutter/material.dart';
 import '../design_tokens.dart';
 import '../tone_theme.dart';
@@ -84,10 +85,10 @@ class FFSnack {
     VoidCallback? onAction,
   ) {
     final (IconData icon, FFToneColors c) = switch (tone) {
-      _SnackTone.success => (Icons.check_circle_outline, tones.success),
-      _SnackTone.error => (Icons.error_outline, tones.danger),
-      _SnackTone.warning => (Icons.warning_amber_rounded, tones.warning),
-      _SnackTone.info => (Icons.info_outline, tones.info),
+      _SnackTone.success => (FFIcons.circleCheck, tones.success),
+      _SnackTone.error => (FFIcons.circleAlert, tones.danger),
+      _SnackTone.warning => (FFIcons.triangleAlert, tones.warning),
+      _SnackTone.info => (FFIcons.info, tones.info),
     };
     final bg = c.bg;
     final fg = c.fg;

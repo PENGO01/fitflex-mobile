@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -118,7 +119,7 @@ class _MemberOnboardingPageState extends State<MemberOnboardingPage> {
           title: Row(
             children: [
               const Icon(
-                Icons.error_outline_rounded,
+                FFIcons.circleAlert,
                 color: FFTokens.danger,
                 size: FFTokens.iconXl,
               ),
@@ -175,7 +176,7 @@ class _MemberOnboardingPageState extends State<MemberOnboardingPage> {
                     Row(
                       children: [
                         Icon(
-                          Icons.fitness_center_rounded,
+                          FFIcons.dumbbell,
                           color: Theme.of(context).colorScheme.primary,
                           size: FFTokens.iconLg,
                         ),
@@ -267,9 +268,7 @@ class _MemberOnboardingPageState extends State<MemberOnboardingPage> {
                                       width: 18,
                                       child: CircularProgressIndicator(
                                         strokeWidth: 2,
-                                        color: Theme.of(
-                                          context,
-                                        ).colorScheme.onPrimary,
+                                        color: FFTokens.onVolt,
                                       ),
                                     )
                                   : Text(
@@ -401,7 +400,7 @@ class _MemberOnboardingPageState extends State<MemberOnboardingPage> {
           label: context.tr('onboarding.dob'),
           readOnly: true,
           suffixIcon: Icon(
-            Icons.calendar_today,
+            FFIcons.calendar,
             color: Theme.of(context).colorScheme.outline,
             size: FFTokens.iconSm,
           ),
@@ -514,7 +513,7 @@ class _GoalTile extends StatelessWidget {
         height: 84,
         decoration: BoxDecoration(
           color: selected
-              ? Theme.of(context).colorScheme.primary.withValues(alpha: 0.12)
+              ? FFTokens.selectedFill(context)
               : Theme.of(context).colorScheme.surface,
           borderRadius: BorderRadius.circular(FFTokens.radiusLg),
           border: Border.all(
@@ -609,7 +608,7 @@ class _GenderRadioTile extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 12),
         decoration: BoxDecoration(
           color: selected
-              ? Theme.of(context).colorScheme.primary.withValues(alpha: 0.1)
+              ? FFTokens.selectedFill(context)
               : Theme.of(context).colorScheme.surface,
           borderRadius: BorderRadius.circular(FFTokens.radiusMd),
           border: Border.all(
@@ -623,7 +622,7 @@ class _GenderRadioTile extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(
-              selected ? Icons.radio_button_checked : Icons.radio_button_off,
+              selected ? FFIcons.circleDot : FFIcons.circle,
               size: FFTokens.iconSm,
               color: selected
                   ? Theme.of(context).colorScheme.primary
@@ -671,7 +670,7 @@ class _DarkLevelTile extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         decoration: BoxDecoration(
           color: selected
-              ? Theme.of(context).colorScheme.primary.withValues(alpha: 0.1)
+              ? FFTokens.selectedFill(context)
               : Theme.of(context).colorScheme.surface,
           borderRadius: BorderRadius.circular(FFTokens.radiusLg),
           border: Border.all(

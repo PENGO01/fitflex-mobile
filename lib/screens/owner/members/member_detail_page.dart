@@ -1,6 +1,7 @@
 // Member Details screen — pixel-aligned to the design's "Member Details" layout.
 // UI only; data + actions come from [MemberDetailController].
 
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -516,7 +517,7 @@ class _CheckInSummaryCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final summary = controller.checkInSummary ?? const CheckInSummary();
     return _SectionCard(
-      icon: Icons.bar_chart,
+      icon: FFIcons.chartColumn,
       title: context.tr('members.checkInSummary'),
       trailing: PopupMenuButton<CheckInPeriod>(
         onSelected: (p) => _select(context, p),
@@ -537,7 +538,7 @@ class _CheckInSummaryCard extends StatelessWidget {
                 _periodLabel(context, controller.period),
                 style: Theme.of(context).textTheme.labelMedium,
               ),
-            const Icon(Icons.keyboard_arrow_down, size: 16),
+            const Icon(FFIcons.chevronDown, size: 16),
           ],
         ),
       ),
@@ -610,7 +611,7 @@ class _PlanCard extends StatelessWidget {
         ? '${_cap(plan.tier!)} ${context.tr('members.plan')}'
         : context.tr('members.membershipPlan');
     return _SectionCard(
-      icon: Icons.card_membership,
+      icon: FFIcons.idCardLanyard,
       title: context.tr('members.membershipPlan'),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -675,7 +676,7 @@ class _RecentCheckinsCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return _SectionCard(
-      icon: Icons.event_available,
+      icon: FFIcons.calendarCheck,
       title: context.tr('members.recentCheckins'),
       trailing: _ViewAllLink(onTap: onViewAll),
       child: checkins.isEmpty
@@ -687,7 +688,7 @@ class _RecentCheckinsCard extends StatelessWidget {
                   child: Row(
                     children: [
                       Icon(
-                        Icons.check_circle,
+                        FFIcons.circleCheck,
                         size: FFTokens.iconMd,
                         color: theme.colorScheme.primary,
                       ),
@@ -729,7 +730,7 @@ class _PaymentHistoryCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return _SectionCard(
-      icon: Icons.receipt_long,
+      icon: FFIcons.receiptText,
       title: context.tr('members.paymentHistory'),
       trailing: _ViewAllLink(onTap: onViewAll),
       child: payments.isEmpty
@@ -826,7 +827,7 @@ class _ActionBar extends StatelessWidget {
                     label: context.tr('members.checkIn'),
                     onPressed: busy ? null : onCheckIn,
                     variant: FFButtonVariant.secondary,
-                    icon: Icons.qr_code,
+                    icon: FFIcons.qrCode,
                   ),
                 ),
                 const SizedBox(width: FFTokens.spacingSm),
@@ -835,7 +836,7 @@ class _ActionBar extends StatelessWidget {
                     label: context.tr('members.renew'),
                     onPressed: busy ? null : onRenew,
                     variant: FFButtonVariant.secondary,
-                    icon: Icons.autorenew,
+                    icon: FFIcons.refreshCw,
                   ),
                 ),
               ],
@@ -848,7 +849,7 @@ class _ActionBar extends StatelessWidget {
                     label: context.tr('members.editMember'),
                     onPressed: busy ? null : onEdit,
                     variant: FFButtonVariant.secondary,
-                    icon: Icons.edit_outlined,
+                    icon: FFIcons.pencil,
                   ),
                 ),
                 const SizedBox(width: FFTokens.spacingSm),
@@ -860,7 +861,7 @@ class _ActionBar extends StatelessWidget {
                       side: BorderSide(color: theme.colorScheme.error),
                     ),
                     icon: Icon(
-                      suspended ? Icons.play_circle_outline : Icons.block,
+                      suspended ? FFIcons.circlePlay : FFIcons.ban,
                       size: FFTokens.iconSm,
                     ),
                     label: Text(

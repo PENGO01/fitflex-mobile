@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -95,7 +96,7 @@ class _OwnerProfilePageState extends State<OwnerProfilePage> {
       appBar: AppBar(
         leading: IconButton(
           tooltip: context.tr('a11y.back'),
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(FFIcons.arrowLeft),
           onPressed: () {
             if (context.canPop()) {
               context.pop();
@@ -113,7 +114,7 @@ class _OwnerProfilePageState extends State<OwnerProfilePage> {
           FFCard(
             child: Row(
               children: [
-                const CircleAvatar(radius: 30, child: Icon(Icons.person)),
+                const CircleAvatar(radius: 30, child: Icon(FFIcons.user)),
                 const SizedBox(width: 14),
                 Expanded(
                   child: Column(
@@ -167,7 +168,7 @@ class _OwnerProfilePageState extends State<OwnerProfilePage> {
             ),
           ),
           FFActionTile(
-            icon: Icons.edit,
+            icon: FFIcons.pencil,
             title: context.tr('member.editDetails'),
             onTap: () => _showEditProfileDialog(context),
           ),
@@ -176,19 +177,19 @@ class _OwnerProfilePageState extends State<OwnerProfilePage> {
           if (ownerData?.isStaff != true)
             FFActionTile(
               key: const Key('owner-verification'),
-              icon: Icons.verified_user_outlined,
+              icon: FFIcons.shieldCheck,
               title: context.tr('kyc.entry.title'),
               subtitle: context.tr('kyc.entry.subtitle'),
               onTap: () => context.push('/verification'),
             ),
           if (ownerData?.isStaff != true)
             FFActionTile(
-              icon: Icons.badge_outlined,
+              icon: FFIcons.idCard,
               title: context.tr('staff.title'),
               onTap: () => context.push('/owner/staff'),
             ),
           FFActionTile(
-            icon: Icons.help_outline,
+            icon: FFIcons.circleQuestionMark,
             title: context.tr('member.help'),
             onTap: _openWhatsAppSupport,
           ),
@@ -208,7 +209,7 @@ class _OwnerProfilePageState extends State<OwnerProfilePage> {
             key: const Key('owner-sign-out'),
             onPressed: () => _signOut(context),
             icon: Icon(
-              Icons.logout,
+              FFIcons.logOut,
               color: Theme.of(context).colorScheme.onSurface,
             ),
             label: Text(

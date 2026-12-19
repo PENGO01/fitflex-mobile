@@ -2,6 +2,7 @@
 // payment receipt (§7.2) and voiding a payment (§6.4). Online only: a
 // payment is never queued (the over-payment check needs the live balance).
 // Only `customers` records and voids payments (Q-3).
+import '../../../shared/ff_icons.dart';
 import '../../../shared/network/browser_online.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -431,7 +432,7 @@ class _RecordPaymentSheetState extends State<RecordPaymentSheet> {
                   constraints: const BoxConstraints(minHeight: 48),
                   child: Row(
                     children: [
-                      const Icon(Icons.event_outlined),
+                      const Icon(FFIcons.calendar),
                       const SizedBox(width: FFTokens.spacingSm),
                       Expanded(
                         child: Column(
@@ -447,7 +448,7 @@ class _RecordPaymentSheetState extends State<RecordPaymentSheet> {
                           ],
                         ),
                       ),
-                      const Icon(Icons.chevron_right),
+                      const Icon(FFIcons.chevronRight),
                     ],
                   ),
                 ),
@@ -984,7 +985,7 @@ class _PaymentReceiptState extends State<PaymentReceipt> {
                 FFButton(
                   key: const Key('payment-share'),
                   label: context.tr('vendor.pay.share'),
-                  icon: Icons.share,
+                  icon: FFIcons.share2,
                   variant: FFButtonVariant.secondary,
                   visualDensity: VisualDensity.standard,
                   onPressed: () => _share(lang),
@@ -994,7 +995,7 @@ class _PaymentReceiptState extends State<PaymentReceipt> {
                 FFButton(
                   key: const Key('payment-links'),
                   label: context.tr('vendor.documents.linksTitle'),
-                  icon: Icons.manage_history,
+                  icon: FFIcons.history,
                   variant: FFButtonVariant.ghost,
                   visualDensity: VisualDensity.standard,
                   onPressed: () => showDocumentLinksSheet(context, _ref),
@@ -1003,7 +1004,7 @@ class _PaymentReceiptState extends State<PaymentReceipt> {
                 FFButton(
                   key: const Key('payment-void'),
                   label: context.tr('vendor.pay.void'),
-                  icon: Icons.block,
+                  icon: FFIcons.ban,
                   variant: FFButtonVariant.destructive,
                   visualDensity: VisualDensity.standard,
                   onPressed: _void,

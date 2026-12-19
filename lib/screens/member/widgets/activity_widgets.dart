@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -14,19 +15,19 @@ import '../member_log_activity_page.dart' show openLogActivity;
 import 'workout_widgets.dart' show showPlanWorkoutSheet;
 
 IconData activityTypeIcon(ActivityType type) => switch (type) {
-  ActivityType.walking => Icons.directions_walk,
-  ActivityType.running || ActivityType.jogging => Icons.directions_run,
-  ActivityType.cycling => Icons.directions_bike,
-  ActivityType.hiking => Icons.hiking,
-  ActivityType.swimming => Icons.pool,
-  ActivityType.sports => Icons.sports_soccer,
-  ActivityType.strength => Icons.fitness_center,
-  ActivityType.hiit => Icons.bolt,
-  ActivityType.functional => Icons.sports_gymnastics,
-  ActivityType.groupClass => Icons.groups_outlined,
-  ActivityType.personalTraining => Icons.person_outline,
-  ActivityType.mobility || ActivityType.stretching => Icons.self_improvement,
-  ActivityType.other => Icons.timeline,
+  ActivityType.walking => FFIcons.footprints,
+  ActivityType.running || ActivityType.jogging => FFIcons.personRunning,
+  ActivityType.cycling => FFIcons.bike,
+  ActivityType.hiking => FFIcons.mountain,
+  ActivityType.swimming => FFIcons.waves,
+  ActivityType.sports => FFIcons.volleyball,
+  ActivityType.strength => FFIcons.dumbbell,
+  ActivityType.hiit => FFIcons.zap,
+  ActivityType.functional => FFIcons.personStanding,
+  ActivityType.groupClass => FFIcons.usersRound,
+  ActivityType.personalTraining => FFIcons.user,
+  ActivityType.mobility || ActivityType.stretching => FFIcons.flower2,
+  ActivityType.other => FFIcons.activity,
 };
 
 String activityTypeLabel(BuildContext context, ActivityType type) =>
@@ -150,7 +151,7 @@ class ActivityTimelineTile extends StatelessWidget {
             Flexible(child: ActivityOriginLabel(activity: a)),
             if (workoutId != null || opensRun)
               Icon(
-                Icons.chevron_right,
+                FFIcons.chevronRight,
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
                 size: FFTokens.iconMd,
               ),
@@ -177,10 +178,10 @@ class ActivityOriginLabel extends StatelessWidget {
     final theme = Theme.of(context);
     final a = activity;
     final (IconData icon, String label, String? detail) = a.isSample
-        ? (Icons.science_outlined, context.tr('origin.sample'), null)
+        ? (FFIcons.flaskConical, context.tr('origin.sample'), null)
         : switch (a.origin) {
             DataOrigin.device => (
-              Icons.watch_outlined,
+              FFIcons.watch,
               context.tr('origin.device'),
               // Phone steps are saved with this English name; show it in
               // the app language.
@@ -189,12 +190,12 @@ class ActivityOriginLabel extends StatelessWidget {
                   : a.deviceName,
             ),
             DataOrigin.fitflex => (
-              Icons.bolt_outlined,
+              FFIcons.zap,
               context.tr('origin.fitflex'),
               null,
             ),
             DataOrigin.manual => (
-              Icons.edit_outlined,
+              FFIcons.pencil,
               context.tr(switch (a.source) {
                 ActivitySource.trainer => 'origin.byTrainer',
                 ActivitySource.gym => 'origin.byGym',
@@ -279,17 +280,17 @@ Future<void> showDataOriginsSheet(BuildContext context) =>
                 ),
                 const SizedBox(height: FFTokens.spacingMd),
                 row(
-                  Icons.watch_outlined,
+                  FFIcons.watch,
                   context.tr('origin.device'),
                   context.tr('origin.deviceBody'),
                 ),
                 row(
-                  Icons.bolt_outlined,
+                  FFIcons.zap,
                   context.tr('origin.fitflex'),
                   context.tr('origin.fitflexBody'),
                 ),
                 row(
-                  Icons.edit_outlined,
+                  FFIcons.pencil,
                   context.tr('origin.manual'),
                   context.tr('origin.manualBody'),
                 ),

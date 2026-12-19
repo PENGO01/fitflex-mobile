@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -546,7 +547,7 @@ class _MilestonesBlock extends StatelessWidget {
             children: [
               for (final m in reached)
                 Chip(
-                  avatar: const Icon(Icons.emoji_events_outlined, size: 18),
+                  avatar: const Icon(FFIcons.trophy, size: 18),
                   label: Text(milestoneLabel(context, m)),
                 ),
             ],

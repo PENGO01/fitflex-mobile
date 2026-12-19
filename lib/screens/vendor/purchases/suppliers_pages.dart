@@ -3,6 +3,7 @@
 // links to the existing one) and the profile (owed, aging, open
 // instalments, deliveries; Receive stock from them, Edit, Archive /
 // Restore). Every page passes the purchases gate itself.
+import '../../../shared/ff_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -124,7 +125,7 @@ class _SuppliersPageState extends State<SuppliersPage> {
           PopupMenuButton<String>(
             key: const Key('suppliers-sort'),
             tooltip: t('vendor.customers.sort'),
-            icon: const Icon(Icons.sort),
+            icon: const Icon(FFIcons.arrowUpDown),
             style: IconButton.styleFrom(minimumSize: const Size(48, 48)),
             onSelected: (v) {
               setState(() => _sort = v);
@@ -146,7 +147,7 @@ class _SuppliersPageState extends State<SuppliersPage> {
           : FloatingActionButton.extended(
               key: const Key('suppliers-add'),
               onPressed: () => _open(newSupplierRoute),
-              icon: const Icon(Icons.add),
+              icon: const Icon(FFIcons.plus),
               label: Text(t('vendor.suppliers.add')),
             ),
       body: !_ready
@@ -165,7 +166,7 @@ class _SuppliersPageState extends State<SuppliersPage> {
                     key: const Key('suppliers-search'),
                     controller: _q,
                     label: t('vendor.suppliers.search'),
-                    prefixIcon: const Icon(Icons.search),
+                    prefixIcon: const Icon(FFIcons.search),
                     onChanged: (_) {
                       _debounce?.cancel();
                       _debounce = Timer(
@@ -214,7 +215,7 @@ class _SuppliersPageState extends State<SuppliersPage> {
                         ? FFEmptyState(
                             key: const Key('suppliers-empty'),
                             title: t('vendor.suppliers.empty'),
-                            icon: Icons.local_shipping_outlined,
+                            icon: FFIcons.truck,
                             action: FFButton(
                               label: t('vendor.suppliers.add'),
                               onPressed: () => _open(newSupplierRoute),
@@ -849,7 +850,7 @@ class _SupplierProfilePageState extends State<SupplierProfilePage> {
             key: const Key('supplier-call'),
             label: phone,
             semanticLabel: fillIn(t('vendor.suppliers.call'), {'name': name}),
-            icon: Icons.call_outlined,
+            icon: FFIcons.phone,
             variant: FFButtonVariant.ghost,
             visualDensity: VisualDensity.standard,
             onPressed: () => supplierLaunch(Uri(scheme: 'tel', path: phone)),
@@ -867,7 +868,7 @@ class _SupplierProfilePageState extends State<SupplierProfilePage> {
         FFButton(
           key: const Key('supplier-receive'),
           label: fillIn(t('vendor.purchases.receiveFrom'), {'name': name}),
-          icon: Icons.local_shipping_outlined,
+          icon: FFIcons.truck,
           fullWidth: true,
           maxLines: 2,
           onPressed: () => _go(receiveFromRoute(widget.supplierId)),

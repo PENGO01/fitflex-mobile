@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../../shared/i18n.dart';
@@ -152,7 +153,7 @@ class _AddMemberSheetState extends State<AddMemberSheet> {
                   Expanded(
                     child: OutlinedButton.icon(
                       onPressed: () => _pickDate(isStart: true),
-                      icon: const Icon(Icons.calendar_today, size: 16),
+                      icon: const Icon(FFIcons.calendar, size: 16),
                       label: Text(
                         '${context.tr('owner.startDate')}: ${_startDate.toIso8601String().split('T').first}',
                         overflow: TextOverflow.ellipsis,
@@ -163,7 +164,7 @@ class _AddMemberSheetState extends State<AddMemberSheet> {
                   Expanded(
                     child: OutlinedButton.icon(
                       onPressed: () => _pickDate(isStart: false),
-                      icon: const Icon(Icons.calendar_today, size: 16),
+                      icon: const Icon(FFIcons.calendar, size: 16),
                       label: Text(
                         '${context.tr('owner.endDate')}: ${_endDate.toIso8601String().split('T').first}',
                         overflow: TextOverflow.ellipsis,

@@ -2,6 +2,7 @@
 // reached and recent messages, and the list of campaigns. UI only — data
 // and logic live in [CommunicationCenterController].
 
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -72,7 +73,7 @@ class _CommunicationCenterPageState extends State<CommunicationCenterPage> {
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('comms-new'),
         onPressed: _newMessage,
-        icon: const Icon(Icons.edit_outlined),
+        icon: const Icon(FFIcons.pencil),
         label: Text(context.tr('comms.new')),
       ),
       body: AnimatedBuilder(
@@ -311,7 +312,7 @@ class _CommunicationCenterPageState extends State<CommunicationCenterPage> {
           if (mounted) await c.loadTemplates();
         },
         variant: FFButtonVariant.secondary,
-        icon: Icons.add,
+        icon: FFIcons.plus,
       ),
       const SizedBox(height: FFTokens.spacingSm),
       for (final t in shown)

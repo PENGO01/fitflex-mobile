@@ -4,6 +4,7 @@
 // (docs/security-incident-report-api.md).
 // Nothing here is kept on the device, and payloads are never logged.
 
+import '../../shared/ff_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -484,7 +485,7 @@ class _SecurityActivityPageState extends State<SecurityActivityPage> {
     final Widget content;
     if (_off) {
       content = FFEmptyState(
-        icon: Icons.shield_outlined,
+        icon: FFIcons.shield,
         title: context.tr('secAct.off.title'),
         body: context.tr('secAct.off.body'),
       );
@@ -496,7 +497,7 @@ class _SecurityActivityPageState extends State<SecurityActivityPage> {
       );
     } else if (_events.isEmpty) {
       content = FFEmptyState(
-        icon: Icons.shield_outlined,
+        icon: FFIcons.shield,
         title: context.tr('secAct.empty.title'),
         body: context.tr('secAct.empty.body'),
       );
@@ -629,7 +630,7 @@ class _SecurityActivityPageState extends State<SecurityActivityPage> {
           FFButton(
             key: Key('security-report-change-pin-${event.id}'),
             label: context.tr('member.changePin'),
-            icon: Icons.lock_outline,
+            icon: FFIcons.lock,
             maxLines: 3,
             fullWidth: true,
             onPressed: busy ? null : () => changePinAndReport(context),
@@ -640,7 +641,7 @@ class _SecurityActivityPageState extends State<SecurityActivityPage> {
           FFButton(
             key: Key('security-report-forgot-pin-${event.id}'),
             label: context.tr('pin.forgotTitle'),
-            icon: Icons.lock_reset,
+            icon: FFIcons.rotateCcwKey,
             maxLines: 3,
             fullWidth: true,
             onPressed: busy
@@ -803,7 +804,7 @@ class SecurityActivityRow extends StatelessWidget {
               label: action,
               semanticLabel:
                   '$action. ${context.tr('secAct.report.actionHint')}',
-              icon: Icons.flag_outlined,
+              icon: FFIcons.flag,
               maxLines: 3,
               fullWidth: true,
               variant: FFButtonVariant.secondary,
@@ -832,7 +833,7 @@ class SecurityActivityRow extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Icon(
-            event.isWebCheckin ? Icons.language : Icons.shield_outlined,
+            event.isWebCheckin ? FFIcons.globe : FFIcons.shield,
             color: theme.colorScheme.primary,
           ),
           const SizedBox(width: FFTokens.spacingMd),

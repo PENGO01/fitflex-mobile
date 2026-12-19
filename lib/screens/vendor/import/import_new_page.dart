@@ -5,6 +5,7 @@
 // and kind first to save a wasted upload. Excel files get a "save as CSV"
 // hint. Column matching that needs a person's confirmation happens on a
 // computer (the batch page says so).
+import '../../../shared/ff_icons.dart';
 import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
@@ -304,7 +305,7 @@ class _ImportNewPageState extends State<ImportNewPage> {
         importButton(
           key: const Key('import-template-download'),
           label: t('vendor.import.template.download'),
-          icon: Icons.download_outlined,
+          icon: FFIcons.download,
           variant: FFButtonVariant.secondary,
           loading: _templateBusy,
           onPressed: _templateBusy ? null : _template,
@@ -324,7 +325,7 @@ class _ImportNewPageState extends State<ImportNewPage> {
                 ? 'vendor.import.file.pick'
                 : 'vendor.import.file.change',
           ),
-          icon: Icons.attach_file,
+          icon: FFIcons.paperclip,
           variant: FFButtonVariant.secondary,
           onPressed: _uploading ? null : _pick,
         ),
@@ -335,7 +336,7 @@ class _ImportNewPageState extends State<ImportNewPage> {
               key: const Key('import-file'),
               child: Row(
                 children: [
-                  const Icon(Icons.description_outlined),
+                  const Icon(FFIcons.fileText),
                   const SizedBox(width: FFTokens.spacingSm),
                   Expanded(
                     child: Text(
@@ -383,7 +384,7 @@ class _ImportNewPageState extends State<ImportNewPage> {
           label: t(
             _uploading ? 'vendor.import.uploading' : 'vendor.import.upload',
           ),
-          icon: Icons.cloud_upload_outlined,
+          icon: FFIcons.cloudUpload,
           loading: _uploading,
           onPressed: file == null || _problem != null || _uploading
               ? null

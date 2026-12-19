@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -380,7 +381,7 @@ class _VendorBannersPageState extends State<VendorBannersPage> {
       return _scroll([
         FFEmptyState(
           key: const Key('merch-unavailable'),
-          icon: Icons.campaign_outlined,
+          icon: FFIcons.megaphone,
           title: context.tr('merch.unavailable'),
           action: FFButton(
             label: context.tr('merch.back'),
@@ -406,7 +407,7 @@ class _VendorBannersPageState extends State<VendorBannersPage> {
       return _scroll([
         FFErrorState(
           key: Key(offline ? 'merch-offline' : 'merch-error'),
-          icon: offline ? Icons.wifi_off : Icons.error_outline,
+          icon: offline ? FFIcons.wifiOff : FFIcons.circleAlert,
           title: context.tr(
             offline ? 'merch.offlineTitle' : 'merch.banners.error',
           ),
@@ -422,7 +423,7 @@ class _VendorBannersPageState extends State<VendorBannersPage> {
               FFButton(
                 key: const Key('merch-propose'),
                 label: context.tr('merch.banners.propose'),
-                icon: Icons.add,
+                icon: FFIcons.plus,
                 fullWidth: true,
                 visualDensity: VisualDensity.standard,
                 maxLines: 2,
@@ -451,14 +452,14 @@ class _VendorBannersPageState extends State<VendorBannersPage> {
         // finish it.
         : FFEmptyState(
             key: const Key('merch-pending'),
-            icon: Icons.hourglass_empty,
+            icon: FFIcons.hourglass,
             title: context.tr('merch.pendingTitle'),
             body: context.tr('merch.pendingBody'),
             action: FFButton(
               key: const Key('merch-open-verification'),
               label: context.tr('merch.openVerification'),
               variant: FFButtonVariant.secondary,
-              icon: Icons.verified_user_outlined,
+              icon: FFIcons.shieldCheck,
               visualDensity: VisualDensity.standard,
               maxLines: 2,
               onPressed: () => context.push(AppRoutes.verification),
@@ -469,7 +470,7 @@ class _VendorBannersPageState extends State<VendorBannersPage> {
       return _scroll([
         FFEmptyState(
           key: const Key('merch-empty'),
-          icon: Icons.campaign_outlined,
+          icon: FFIcons.megaphone,
           title: context.tr('merch.banners.emptyTitle'),
           body: context.tr('merch.banners.emptyBody'),
           action: propose,

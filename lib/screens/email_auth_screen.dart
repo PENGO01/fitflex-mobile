@@ -1,3 +1,4 @@
+import '../shared/ff_icons.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -305,7 +306,7 @@ class _EmailAuthScreenState extends State<EmailAuthScreen> {
         ? context.tr('a11y.showPin')
         : context.tr('a11y.hidePin'),
     icon: Icon(
-      _obscurePin ? Icons.visibility : Icons.visibility_off,
+      _obscurePin ? FFIcons.eye : FFIcons.eyeOff,
       color: Theme.of(context).textTheme.bodySmall?.color,
     ),
     onPressed: () {
@@ -377,7 +378,7 @@ class _EmailAuthScreenState extends State<EmailAuthScreen> {
       contentMaxWidth: 400,
       leading: IconButton(
         tooltip: context.tr('a11y.back'),
-        icon: const Icon(Icons.arrow_back),
+        icon: const Icon(FFIcons.arrowLeft),
         onPressed: _busy ? null : _back,
       ),
       actions: const [AppPrefsButtons()],
@@ -443,7 +444,7 @@ class _EmailAuthScreenState extends State<EmailAuthScreen> {
       appBar: AppBar(
         leading: IconButton(
           tooltip: context.tr('a11y.back'),
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(FFIcons.arrowLeft),
           onPressed: _busy ? null : _back,
         ),
         actions: const [AppPrefsButtons()],

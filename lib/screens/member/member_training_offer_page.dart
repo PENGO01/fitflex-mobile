@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -53,7 +54,7 @@ class _MemberTrainingOfferPageState extends State<MemberTrainingOfferPage> {
       child: TextButton.icon(
         key: const Key('training-back'),
         onPressed: () => context.go(AppRoutes.memberActivity),
-        icon: const Icon(Icons.arrow_back, size: 18),
+        icon: const Icon(FFIcons.arrowLeft, size: 18),
         label: Text(context.tr('activity.title')),
       ),
     );

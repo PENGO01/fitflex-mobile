@@ -1,3 +1,4 @@
+import '../shared/ff_icons.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -185,7 +186,7 @@ class _SignUpScreenState extends State<SignUpScreen>
   List<Widget> _formChildren(BuildContext context, bool loading) => [
     if (googleSignInAvailable) ...[
       FFGoogleSignInButton(
-        label: context.tr('auth.continueWithGoogle').toUpperCase(),
+        label: context.tr('auth.continueWithGoogle'),
         onTap: loading ? null : _signInWithGoogle,
         loading: _busy,
       ),
@@ -200,7 +201,7 @@ class _SignUpScreenState extends State<SignUpScreen>
       autofillHints: const [AutofillHints.email],
       hint: context.tr('auth.emailOrPhone'),
       errorText: _inputError,
-      prefixIcon: const Icon(Icons.mail_outline_rounded),
+      prefixIcon: const Icon(FFIcons.mail),
       textInputAction: TextInputAction.done,
       onFieldSubmitted: loading ? null : (_) => _attemptContinue(),
     ),
@@ -208,23 +209,21 @@ class _SignUpScreenState extends State<SignUpScreen>
     FilledButton(
       onPressed: loading ? null : _attemptContinue,
       child: loading
-          ? FFSpinner(size: 18, color: Theme.of(context).colorScheme.onPrimary)
+          ? FFSpinner(size: 18, color: FFTokens.onVolt)
           : Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  context.tr('lang.continue').toUpperCase(),
+                  context.tr('lang.continue'),
                   style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                    // The text style carries the body
-                    // colour; on the primary fill the
-                    // label must use on-primary.
-                    color: Theme.of(context).colorScheme.onPrimary,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 1.2,
+                    // The button is lime in both themes: black label.
+                    color: FFTokens.onVolt,
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
                 const SizedBox(width: FFTokens.spacingSm),
-                const Icon(Icons.chevron_right, size: FFTokens.iconMd),
+                const Icon(FFIcons.chevronRight, size: FFTokens.iconMd),
               ],
             ),
     ),
@@ -259,7 +258,7 @@ class _SignUpScreenState extends State<SignUpScreen>
       tallReserveGrowth: 60,
       leading: IconButton(
         tooltip: context.tr('a11y.back'),
-        icon: const Icon(Icons.arrow_back),
+        icon: const Icon(FFIcons.arrowLeft),
         onPressed: loading
             ? null
             : () =>
@@ -301,7 +300,7 @@ class _SignUpScreenState extends State<SignUpScreen>
       appBar: AppBar(
         leading: IconButton(
           tooltip: context.tr('a11y.back'),
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(FFIcons.arrowLeft),
           onPressed: loading
               ? null
               : () => context.canPop()

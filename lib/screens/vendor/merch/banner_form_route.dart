@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -179,7 +180,7 @@ class _VendorBannerFormRouteState extends State<VendorBannerFormRoute> {
       final offline = isNetworkError(_error!);
       body = FFErrorState(
         key: const Key('merch-form-error'),
-        icon: offline ? Icons.wifi_off : Icons.error_outline,
+        icon: offline ? FFIcons.wifiOff : FFIcons.circleAlert,
         title: context.tr(
           offline ? 'merch.offlineTitle' : 'merch.banners.error',
         ),
@@ -188,7 +189,7 @@ class _VendorBannerFormRouteState extends State<VendorBannerFormRoute> {
     } else {
       body = FFEmptyState(
         key: const Key('merch-form-blocked'),
-        icon: Icons.campaign_outlined,
+        icon: FFIcons.megaphone,
         title: context.tr(_blocked!),
         action: FFButton(
           label: context.tr('merch.back'),

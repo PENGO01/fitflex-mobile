@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../../shared/components/components.dart';
@@ -107,7 +108,7 @@ class EventCard extends StatelessWidget {
                     Row(
                       children: [
                         Icon(
-                          Icons.place_outlined,
+                          FFIcons.mapPin,
                           size: FFTokens.iconSm,
                           color: cs.onSurfaceVariant,
                         ),
@@ -161,7 +162,7 @@ class EventCard extends StatelessWidget {
                         if (e.organizer.verified) ...[
                           const SizedBox(width: FFTokens.spacingXs),
                           Icon(
-                            Icons.verified,
+                            FFIcons.badgeCheck,
                             key: const Key('event-card-verified'),
                             size: FFTokens.iconSm,
                             color: FFToneTheme.of(context).success.fg,
@@ -259,7 +260,7 @@ class EventImagePlaceholder extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.directions_run, size: 40, color: Colors.white),
+          const Icon(FFIcons.personRunning, size: 40, color: Colors.white),
           if (type.isNotEmpty) ...[
             const SizedBox(height: FFTokens.spacingXs),
             Text(
@@ -302,7 +303,7 @@ class _SaveHeart extends StatelessWidget {
                 foregroundColor: Colors.white,
               )
             : null,
-        icon: Icon(saved ? Icons.favorite : Icons.favorite_border),
+        icon: Icon(saved ? Icons.favorite : FFIcons.heart),
       ),
     );
   }

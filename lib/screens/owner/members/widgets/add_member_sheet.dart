@@ -2,6 +2,7 @@
 // update a direct member and returns a payload map. Pure UI: it does NOT call
 // the API itself; the caller performs the create/update via the repository.
 
+import '../../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../shared/components/components.dart';
@@ -150,7 +151,7 @@ class _MemberFormSheetState extends State<_MemberFormSheet> {
                     ),
                     IconButton(
                       tooltip: context.tr('common.close'),
-                      icon: const Icon(Icons.close),
+                      icon: const Icon(FFIcons.x),
                       onPressed: () => Navigator.pop(context),
                     ),
                   ],

@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -276,7 +277,7 @@ class _EventClaimPageState extends State<EventClaimPage> {
               : context.go(
                   _signedIn ? AppRoutes.memberEventOrders : AppRoutes.language,
                 ),
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(FFIcons.arrowLeft),
         ),
         title: Text(context.tr('events.claim.title')),
       ),
@@ -494,7 +495,7 @@ class _EventClaimPageState extends State<EventClaimPage> {
       out.add(
         FFEmptyState(
           key: Key('claim-refused-$_refusal'),
-          icon: Icons.link_off,
+          icon: FFIcons.unlink,
           title: context.tr(key),
           body: ask,
         ),

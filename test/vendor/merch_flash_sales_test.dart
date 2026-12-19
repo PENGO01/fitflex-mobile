@@ -8,6 +8,7 @@
 //   PATCH /:id, POST /:id/submit | withdraw | end
 //   422 discount_out_of_range, 422 price_raised_recently, 409 sale_overlap,
 //   409 too_many_open_proposals, 403 vendor_suspended, 404 feature_disabled.
+import 'package:fitflexmobile/shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -211,7 +212,7 @@ Future<void> _pickDates(WidgetTester tester) async {
       await tester.tap(
         find.descendant(
           of: _key('merch-sw-time-picker'),
-          matching: find.byIcon(Icons.check),
+          matching: find.byIcon(FFIcons.check),
         ),
       );
     } else {

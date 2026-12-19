@@ -5,6 +5,7 @@
 // message through the device's share sheet (WhatsApp, SMS, email, …) and any
 // SMS charge is theirs; opening the sheet says nothing about delivery.
 
+import 'ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
@@ -44,7 +45,7 @@ Future<bool> shareFriendInvite(
           children: [
             ListTile(
               key: const Key('invite-copy-message'),
-              leading: const Icon(Icons.copy),
+              leading: const Icon(FFIcons.copy),
               title: Text(context.tr('friendInvite.copyMessage')),
               onTap: () {
                 Clipboard.setData(ClipboardData(text: text));
@@ -53,7 +54,7 @@ Future<bool> shareFriendInvite(
             ),
             ListTile(
               key: const Key('invite-copy-link'),
-              leading: const Icon(Icons.link),
+              leading: const Icon(FFIcons.link),
               title: Text(context.tr('friendInvite.copyLink')),
               onTap: () {
                 Clipboard.setData(ClipboardData(text: link));

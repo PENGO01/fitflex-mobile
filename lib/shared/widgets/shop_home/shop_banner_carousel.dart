@@ -1,3 +1,4 @@
+import '../../ff_icons.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
@@ -217,7 +218,7 @@ class _ShopBannerCarouselState extends State<ShopBannerCarousel> {
           key: active ? Key('shop-banner-cta-${banner.id}') : null,
           focusNode: active ? node : null,
           label: _ctaLabel(context, banner, lang),
-          trailingIcon: Icons.arrow_forward,
+          trailingIcon: FFIcons.arrowRight,
           visualDensity: VisualDensity.standard,
           maxLines: 2,
           onPressed: active ? () => widget.onOpen(banner) : null,
@@ -374,7 +375,7 @@ class _ShopBannerCarouselState extends State<ShopBannerCarousel> {
                 child: Center(
                   child: _arrow(
                     'shop-banner-prev',
-                    Icons.chevron_left,
+                    FFIcons.chevronLeft,
                     'shop.home.prevBanner',
                     _previous,
                     onPhoto: true,
@@ -389,7 +390,7 @@ class _ShopBannerCarouselState extends State<ShopBannerCarousel> {
                 child: Center(
                   child: _arrow(
                     'shop-banner-next',
-                    Icons.chevron_right,
+                    FFIcons.chevronRight,
                     'shop.home.nextBanner',
                     _next,
                     onPhoto: true,
@@ -431,14 +432,14 @@ class _ShopBannerCarouselState extends State<ShopBannerCarousel> {
                   children: [
                     _arrow(
                       'shop-banner-prev',
-                      Icons.chevron_left,
+                      FFIcons.chevronLeft,
                       'shop.home.prevBanner',
                       _previous,
                     ),
                     const SizedBox(width: FFTokens.spacingLg),
                     _arrow(
                       'shop-banner-next',
-                      Icons.chevron_right,
+                      FFIcons.chevronRight,
                       'shop.home.nextBanner',
                       _next,
                     ),
@@ -492,7 +493,7 @@ class ShopFallbackSlide extends StatelessWidget {
                 key: const Key('shop-fallback-cta'),
                 focusNode: node,
                 label: context.tr('shop.home.browseAll'),
-                trailingIcon: Icons.arrow_forward,
+                trailingIcon: FFIcons.arrowRight,
                 visualDensity: VisualDensity.standard,
                 maxLines: 2,
                 onPressed: onBrowseAll,

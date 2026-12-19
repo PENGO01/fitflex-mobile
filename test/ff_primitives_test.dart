@@ -1,4 +1,5 @@
 import 'package:fitflexmobile/shared/components/components.dart';
+import 'package:fitflexmobile/shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -67,7 +68,7 @@ void main() {
         FFButton(
           label: 'Thibitisha na uendelee na malipo ya uanachama wako',
           fullWidth: true,
-          icon: Icons.check,
+          icon: FFIcons.check,
           onPressed: () {},
         ),
         width: 200,
@@ -102,13 +103,13 @@ void main() {
       await t.pump();
       await t.pump(const Duration(milliseconds: 400));
       expect(find.text('Saved'), findsOneWidget);
-      expect(find.byIcon(Icons.check_circle_outline), findsOneWidget);
+      expect(find.byIcon(FFIcons.circleCheck), findsOneWidget);
       await t.tap(find.text('err'));
       await t.pump();
       await t.pump(const Duration(milliseconds: 800));
       expect(find.text('Failed'), findsOneWidget);
       expect(find.text('Saved'), findsNothing);
-      expect(find.byIcon(Icons.error_outline), findsOneWidget);
+      expect(find.byIcon(FFIcons.circleAlert), findsOneWidget);
     });
 
     testWidgets('action fires and dark theme works', (t) async {

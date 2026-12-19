@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -359,7 +360,7 @@ class _TrainerClientPageState extends State<TrainerClientPage> {
           : FloatingActionButton.extended(
               key: const Key('client-assign'),
               onPressed: _assign,
-              icon: const Icon(Icons.add),
+              icon: const Icon(FFIcons.plus),
               label: Text(context.tr('assign.action')),
             ),
       body: _failed
@@ -414,7 +415,7 @@ class _TrainerClientPageState extends State<TrainerClientPage> {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Icon(Icons.lock_outline, size: 18),
+                const Icon(FFIcons.lock, size: 18),
                 const SizedBox(width: FFTokens.spacingSm),
                 Expanded(
                   child: Text(
@@ -489,7 +490,7 @@ class _TrainerClientPageState extends State<TrainerClientPage> {
                 child: Row(
                   children: [
                     Icon(
-                      Icons.local_fire_department,
+                      FFIcons.flame,
                       color: s.current > 0
                           ? FFTokens.warning500
                           : theme.colorScheme.onSurfaceVariant,
@@ -535,7 +536,7 @@ class _TrainerClientPageState extends State<TrainerClientPage> {
           for (final w in upcoming)
             FFActionTile(
               key: Key('client-workout-${w.id}'),
-              icon: Icons.event_outlined,
+              icon: FFIcons.calendar,
               title: w.name,
               subtitle: DateFormat('EEE d MMM').format(w.scheduledDate),
               trailing: w.status == null || w.status == WorkoutStatus.planned
@@ -543,7 +544,7 @@ class _TrainerClientPageState extends State<TrainerClientPage> {
                       key: Key('client-workout-cancel-${w.id}'),
                       tooltip: context.tr('assign.cancel'),
                       onPressed: () => _cancel(w),
-                      icon: const Icon(Icons.close),
+                      icon: const Icon(FFIcons.x),
                     )
                   : null,
               onTap: () {},
@@ -562,8 +563,8 @@ class _TrainerClientPageState extends State<TrainerClientPage> {
             FFActionTile(
               key: Key('client-history-${w.id}'),
               icon: w.status == WorkoutStatus.completed
-                  ? Icons.check_circle_outline
-                  : Icons.radio_button_unchecked,
+                  ? FFIcons.circleCheck
+                  : FFIcons.circle,
               title: w.name,
               subtitle: [
                 DateFormat('EEE d MMM').format(w.scheduledDate),
@@ -813,7 +814,7 @@ class _AssignWorkoutSheetState extends State<AssignWorkoutSheet> {
               },
               variant: FFButtonVariant.ghost,
               size: FFButtonSize.sm,
-              icon: Icons.add,
+              icon: FFIcons.plus,
             ),
             const SizedBox(height: FFTokens.spacingSm),
             Text(

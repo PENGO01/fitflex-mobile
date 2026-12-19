@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
@@ -278,7 +279,7 @@ class _MemberEventDetailPageState extends State<MemberEventDetailPage> {
         leading: IconButton(
           tooltip: context.tr('a11y.back'),
           onPressed: _back,
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(FFIcons.arrowLeft),
         ),
         title: Text(context.tr('events.title')),
         actions: [
@@ -293,7 +294,7 @@ class _MemberEventDetailPageState extends State<MemberEventDetailPage> {
                 key: const Key('event-detail-share'),
                 tooltip: context.tr('events.share'),
                 onPressed: _share,
-                icon: const Icon(Icons.share_outlined),
+                icon: const Icon(FFIcons.share2),
               ),
           ],
         ],
@@ -308,7 +309,7 @@ class _MemberEventDetailPageState extends State<MemberEventDetailPage> {
       return Center(
         child: FFEmptyState(
           key: const Key('event-unavailable'),
-          icon: Icons.flag_outlined,
+          icon: FFIcons.flag,
           title: context.tr('events.unavailable.title'),
           body: context.tr('events.unavailable.body'),
         ),
@@ -318,7 +319,7 @@ class _MemberEventDetailPageState extends State<MemberEventDetailPage> {
       return Center(
         child: FFEmptyState(
           key: const Key('event-gone'),
-          icon: Icons.event_busy_outlined,
+          icon: FFIcons.calendarX,
           title: context.tr('events.detail.gone.title'),
           body: context.tr('events.detail.gone.body'),
           action: FFButton(
@@ -420,7 +421,7 @@ class _MemberEventDetailPageState extends State<MemberEventDetailPage> {
             tooltip: context.tr('events.share'),
             variant: FFButtonVariant.onPhoto,
             size: FFButtonSize.sm,
-            icon: Icons.share_outlined,
+            icon: FFIcons.share2,
             onPressed: _share,
           ),
       ],
@@ -544,7 +545,7 @@ class _MemberEventDetailPageState extends State<MemberEventDetailPage> {
         const SizedBox(height: FFTokens.spacingMd),
         FFActionTile(
           key: const Key('event-results'),
-          icon: Icons.format_list_numbered,
+          icon: FFIcons.listOrdered,
           title: context.tr('events.board.title'),
           subtitle: context.tr(
             d.resultsStage == 'official'
@@ -633,7 +634,7 @@ class _MemberEventDetailPageState extends State<MemberEventDetailPage> {
                 label: context.tr('events.detail.openMaps'),
                 variant: FFButtonVariant.secondary,
                 size: FFButtonSize.sm,
-                icon: Icons.map_outlined,
+                icon: FFIcons.map,
                 onPressed: () => _openMaps(s.venue.lat!, s.venue.lng!),
               ),
             ),
@@ -678,7 +679,7 @@ class _MemberEventDetailPageState extends State<MemberEventDetailPage> {
                     '${context.tr('events.detail.opensBrowser')}',
                 variant: FFButtonVariant.ghost,
                 size: FFButtonSize.sm,
-                trailingIcon: Icons.open_in_new,
+                trailingIcon: FFIcons.externalLink,
                 onPressed: () => _openExternal(Uri.parse(d.routeUrl!)),
               ),
             ),
@@ -758,7 +759,7 @@ class _MemberEventDetailPageState extends State<MemberEventDetailPage> {
                       label: context.tr('events.detail.openMaps'),
                       variant: FFButtonVariant.ghost,
                       size: FFButtonSize.sm,
-                      icon: Icons.map_outlined,
+                      icon: FFIcons.map,
                       onPressed: () => _openMaps(p.lat!, p.lng!),
                     ),
                   ),
@@ -828,21 +829,21 @@ class _MemberEventDetailPageState extends State<MemberEventDetailPage> {
         if (d.contact.email case final email?)
           FFActionTile(
             key: const Key('event-contact-email'),
-            icon: Icons.mail_outline,
+            icon: FFIcons.mail,
             title: email,
             onTap: () => _openExternal(Uri(scheme: 'mailto', path: email)),
           ),
         if (d.contact.phone case final phone?)
           FFActionTile(
             key: const Key('event-contact-phone'),
-            icon: Icons.call_outlined,
+            icon: FFIcons.phone,
             title: phone,
             onTap: () => _openExternal(Uri(scheme: 'tel', path: phone)),
           ),
         if (d.contact.whatsapp case final wa?)
           FFActionTile(
             key: const Key('event-contact-whatsapp'),
-            icon: Icons.chat_outlined,
+            icon: FFIcons.messageSquareText,
             title: wa,
             subtitle: 'WhatsApp',
             onTap: () => _openExternal(
@@ -1183,7 +1184,7 @@ class _MemberEventDetailPageState extends State<MemberEventDetailPage> {
         ),
         const SizedBox(width: FFTokens.spacingSm),
         EventAvailabilityPill(event: pillEvent),
-        if (tappable) const Icon(Icons.chevron_right, size: 20),
+        if (tappable) const Icon(FFIcons.chevronRight, size: 20),
       ],
     );
     if (!tappable) {
@@ -1265,7 +1266,7 @@ class _MemberEventDetailPageState extends State<MemberEventDetailPage> {
           onPressed = () => _register(d);
         case EventAvailability.closingSoon:
           label = context.tr('events.cta.register');
-          icon = Icons.schedule;
+          icon = FFIcons.clock;
           final closes = s.registrationClosesAt;
           hint = context
               .tr('events.cta.closingSoon')
@@ -1286,7 +1287,7 @@ class _MemberEventDetailPageState extends State<MemberEventDetailPage> {
             if (_waitingTickets.isNotEmpty || _waitingUnknown) {
               label = context.tr('events.waitlist.cta.joined');
               secondary = true;
-              icon = Icons.hourglass_top;
+              icon = FFIcons.hourglass;
               onPressed = () => context.push(AppRoutes.memberEventWaitlist);
               hint = null;
             } else {
@@ -1373,7 +1374,7 @@ class _MemberEventDetailPageState extends State<MemberEventDetailPage> {
             title: Text(ctx.tr('events.detail.routeImage')),
             leading: IconButton(
               tooltip: ctx.tr('common.close'),
-              icon: const Icon(Icons.close),
+              icon: const Icon(FFIcons.x),
               onPressed: () => Navigator.of(ctx).pop(),
             ),
           ),

@@ -1,3 +1,4 @@
+import '../ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../i18n.dart';
@@ -9,9 +10,9 @@ class ThemeToggleButton extends StatelessWidget {
   const ThemeToggleButton({super.key});
 
   static IconData _icon(ThemePreference p) => switch (p) {
-    ThemePreference.dark => Icons.dark_mode_outlined,
-    ThemePreference.light => Icons.light_mode_outlined,
-    ThemePreference.auto => Icons.brightness_auto_outlined,
+    ThemePreference.dark => FFIcons.moon,
+    ThemePreference.light => FFIcons.sun,
+    ThemePreference.auto => FFIcons.sunMoon,
   };
 
   static String _label(BuildContext context, ThemePreference p) =>
@@ -41,7 +42,7 @@ class ThemeToggleButton extends StatelessWidget {
                 Flexible(child: Text(_label(context, p))),
                 if (p == theme.preference) ...[
                   const SizedBox(width: 12),
-                  const Icon(Icons.check, size: 18),
+                  const Icon(FFIcons.check, size: 18),
                 ],
               ],
             ),

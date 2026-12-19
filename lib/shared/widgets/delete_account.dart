@@ -1,6 +1,7 @@
 // Permanent, user-initiated account deletion (DELETE /me): one flow behind one
 // button on every role's account area (Apple guideline 5.1.1(v)).
 
+import '../ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -74,7 +75,7 @@ class DeleteAccountButton extends StatelessWidget {
     return FFButton(
       key: const Key('delete-account'),
       label: context.tr('account.delete.title'),
-      icon: Icons.delete_outline,
+      icon: FFIcons.trash2,
       variant: FFButtonVariant.ghost,
       foregroundColor: Theme.of(context).colorScheme.error,
       fullWidth: true,
@@ -257,7 +258,7 @@ class _DeleteAccountSheetState extends State<DeleteAccountSheet> {
         FFButton(
           key: const Key('delete-account-support'),
           label: context.tr('account.delete.contactSupport'),
-          icon: Icons.chat_outlined,
+          icon: FFIcons.messageSquareText,
           fullWidth: true,
           onPressed: _contactSupport,
         ),

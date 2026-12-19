@@ -1,3 +1,4 @@
+import '../ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
@@ -105,7 +106,7 @@ class _ChallengeManagerPageState extends State<ChallengeManagerPage> {
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('challenge-new'),
         onPressed: _create,
-        icon: const Icon(Icons.add),
+        icon: const Icon(FFIcons.plus),
         label: Text(context.tr('challenge.new')),
       ),
       body: _failed
@@ -131,7 +132,7 @@ class _ChallengeManagerPageState extends State<ChallengeManagerPage> {
                   for (final c in items)
                     FFActionTile(
                       key: Key('managed-challenge-${c.id}'),
-                      icon: Icons.emoji_events_outlined,
+                      icon: FFIcons.trophy,
                       title: c.name,
                       subtitle: [
                         challengeTargetText(context, c.type, c.target),
@@ -776,7 +777,7 @@ class _ChallengeSheetState extends State<_ChallengeSheet> {
               label: '${fmt.format(_range.start)} – ${fmt.format(_range.end)}',
               onPressed: _pickDates,
               variant: FFButtonVariant.secondary,
-              icon: Icons.date_range,
+              icon: FFIcons.calendarRange,
             ),
             const SizedBox(height: FFTokens.spacingSm),
             FFTextField(

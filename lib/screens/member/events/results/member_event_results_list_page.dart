@@ -1,3 +1,4 @@
+import '../../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -149,7 +150,7 @@ class _MemberEventResultsListPageState
         leading: IconButton(
           tooltip: context.tr('a11y.back'),
           onPressed: _back,
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(FFIcons.arrowLeft),
         ),
         title: Text(context.tr('events.result.entry.myResults')),
       ),
@@ -173,7 +174,7 @@ class _MemberEventResultsListPageState
     final when = r['eventStartsAt'] ?? r['startsAt'];
     return FFActionTile(
       key: Key('myresult-$id'),
-      icon: Icons.emoji_events_outlined,
+      icon: FFIcons.trophy,
       title: title.isEmpty ? context.tr('events.result.title') : title,
       subtitle: [
         if (cat.isNotEmpty) cat,

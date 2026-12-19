@@ -1,3 +1,4 @@
+import '../../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
@@ -257,7 +258,7 @@ class _MemberEventTicketPageState extends State<MemberEventTicketPage>
         leading: IconButton(
           tooltip: context.tr('a11y.back'),
           onPressed: _back,
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(FFIcons.arrowLeft),
         ),
         title: Text(context.tr('events.reg.ticket')),
       ),
@@ -331,7 +332,7 @@ class _MemberEventTicketPageState extends State<MemberEventTicketPage>
         key: const Key('ticket-revoked'),
         child: Row(
           children: [
-            const Icon(Icons.block_outlined),
+            const Icon(FFIcons.ban),
             const SizedBox(width: FFTokens.spacingSm),
             Expanded(
               child: Text(
@@ -760,7 +761,7 @@ class _MemberEventTicketPageState extends State<MemberEventTicketPage>
             key: const Key('ticket-copy-number'),
             tooltip: context.tr('events.ticket.copy'),
             constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
-            icon: const Icon(Icons.copy_outlined, size: 20),
+            icon: const Icon(FFIcons.copy, size: 20),
             onPressed: () async {
               final snack = FFSnack.of(context);
               final copied = context.tr('events.ticket.copied');

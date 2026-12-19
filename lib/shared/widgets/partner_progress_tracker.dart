@@ -6,6 +6,7 @@
 //
 // Pure UI: the host decides where a next action leads ([onAction]).
 
+import '../ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../components/components.dart';
@@ -200,18 +201,18 @@ class _StateVisual {
     final tones = FFToneTheme.of(context);
     return switch (s) {
       PartnerStepState.done => _StateVisual(
-        Icons.check_circle,
+        FFIcons.circleCheck,
         tones.success.fg,
       ),
       PartnerStepState.current => _StateVisual(
-        Icons.radio_button_checked,
+        FFIcons.circleDot,
         scheme.primary,
       ),
       PartnerStepState.todo => _StateVisual(
-        Icons.radio_button_unchecked,
+        FFIcons.circle,
         scheme.onSurfaceVariant,
       ),
-      PartnerStepState.blocked => _StateVisual(Icons.block, tones.danger.fg),
+      PartnerStepState.blocked => _StateVisual(FFIcons.ban, tones.danger.fg),
     };
   }
 }
@@ -475,7 +476,7 @@ class _ActionLine extends StatelessWidget {
               variant: support || small
                   ? FFButtonVariant.secondary
                   : FFButtonVariant.primary,
-              icon: support ? Icons.support_agent_outlined : null,
+              icon: support ? FFIcons.headset : null,
               onPressed: busy ? null : () => onAction!(action),
             ),
           ),

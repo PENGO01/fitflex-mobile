@@ -2,6 +2,7 @@
 // customers are the vendor's own and fully editable. An app (marketplace)
 // customer is a name snapshot only (A-02): no phone, email or address
 // fields at all; only Note and Archive / Restore.
+import '../../../shared/ff_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -497,7 +498,7 @@ class _CustomerFormPageState extends State<CustomerFormPage> {
                   ? 'vendor.customers.restore'
                   : 'vendor.customers.archive',
             ),
-            icon: _archived ? Icons.unarchive_outlined : Icons.archive_outlined,
+            icon: _archived ? FFIcons.archiveRestore : FFIcons.archive,
             variant: _archived
                 ? FFButtonVariant.secondary
                 : FFButtonVariant.ghost,

@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
@@ -75,7 +76,7 @@ class GoalsBlock extends StatelessWidget {
               onPressed: () => showAddGoalSheet(context),
               variant: FFButtonVariant.ghost,
               size: FFButtonSize.sm,
-              icon: Icons.add,
+              icon: FFIcons.plus,
             ),
           ],
         ),
@@ -260,7 +261,7 @@ class GoalCard extends StatelessWidget {
                     FilledButton.tonalIcon(
                       key: Key('goal-mark-${g.id}'),
                       onPressed: canMark ? () => _mark(context, g) : null,
-                      icon: const Icon(Icons.check, size: 18),
+                      icon: const Icon(FFIcons.check, size: 18),
                       label: Text(context.tr('goal.markDone')),
                     ),
                     if (p.current > 0) ...[
@@ -306,7 +307,7 @@ class _GoalMenu extends StatelessWidget {
     final paused = goal.status == GoalStatus.paused;
     return PopupMenuButton<GoalStatus>(
       key: Key('goal-menu-${goal.id}'),
-      icon: const Icon(Icons.more_vert, size: 20),
+      icon: const Icon(FFIcons.ellipsisVertical, size: 20),
       onSelected: (s) => _set(context, s),
       itemBuilder: (context) => [
         PopupMenuItem(
@@ -356,7 +357,7 @@ class StreakCard extends StatelessWidget {
       child: Row(
         children: [
           Icon(
-            Icons.local_fire_department,
+            FFIcons.flame,
             color: s.current > 0
                 ? FFTokens.warning500
                 : Theme.of(context).colorScheme.onSurfaceVariant,

@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:go_router/go_router.dart';
@@ -117,7 +118,7 @@ class _MemberGymDetailPageState extends State<MemberGymDetailPage> {
         leading: IconButton(
           tooltip: context.tr('a11y.back'),
           onPressed: () => context.go(AppRoutes.memberGyms),
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(FFIcons.arrowLeft),
         ),
         title: Text(context.tr('member.gymDetail')),
         actions: [_SaveGymButton(gymId: gym.id)],
@@ -225,7 +226,7 @@ class _MemberGymDetailPageState extends State<MemberGymDetailPage> {
                   _openingDirections
                       ? FFSpinner(size: 18)
                       : Icon(
-                          Icons.map_outlined,
+                          FFIcons.map,
                           size: 18,
                           color: Theme.of(context).colorScheme.primary,
                         ),
@@ -516,7 +517,7 @@ class _ItemCategory {
 }
 
 final _amenityCategories = [
-  _ItemCategory('gym.category.wellness', Icons.spa_outlined, {
+  _ItemCategory('gym.category.wellness', FFIcons.leaf, {
     'dry sauna',
     'infrared sauna',
     'steam room',
@@ -527,7 +528,7 @@ final _amenityCategories = [
     'plunge pool',
     'indoor pool',
   }),
-  _ItemCategory('gym.category.facilities', Icons.shower_outlined, {
+  _ItemCategory('gym.category.facilities', FFIcons.showerHead, {
     'lockers',
     'showers',
     'towel service',
@@ -535,7 +536,7 @@ final _amenityCategories = [
     'wi-fi',
     'reception',
   }),
-  _ItemCategory('gym.category.environment', Icons.auto_awesome_outlined, {
+  _ItemCategory('gym.category.environment', FFIcons.sparkles, {
     'cleanliness',
     'layout',
     'lighting',
@@ -545,7 +546,7 @@ final _amenityCategories = [
 ];
 
 final _equipmentCategories = [
-  _ItemCategory('gym.category.strength', Icons.fitness_center, {
+  _ItemCategory('gym.category.strength', FFIcons.dumbbell, {
     'chest press',
     'smith machine',
     'leg press',
@@ -559,7 +560,7 @@ final _equipmentCategories = [
     'barbell + plate stations',
     'kettlebell sets',
   }),
-  _ItemCategory('gym.category.functional', Icons.sports_gymnastics_outlined, {
+  _ItemCategory('gym.category.functional', FFIcons.personStanding, {
     'battle ropes',
     'pull-up bars',
     'plyo boxes',
@@ -570,16 +571,16 @@ final _equipmentCategories = [
     'multi-station',
     'jungle gym',
   }),
-  _ItemCategory('gym.category.combat', Icons.sports_mma_outlined, {
+  _ItemCategory('gym.category.combat', FFIcons.boxingGlove, {
     'heavy bags',
     'boxing',
   }),
-  _ItemCategory('gym.category.mobility', Icons.self_improvement_outlined, {
+  _ItemCategory('gym.category.mobility', FFIcons.flower2, {
     'yoga',
     'pilates',
     'stretching area',
   }),
-  _ItemCategory('gym.category.cardio', Icons.directions_run, {
+  _ItemCategory('gym.category.cardio', FFIcons.personRunning, {
     'treadmills',
     'stationary bikes',
     'spin',
@@ -624,7 +625,7 @@ class _CategorizedItems extends StatelessWidget {
     if (remaining.isNotEmpty) {
       groups.add((
         titleKey: 'gym.category.other',
-        icon: Icons.more_horiz,
+        icon: FFIcons.ellipsis,
         items: remaining,
         asRatings: false,
       ));
@@ -858,7 +859,7 @@ class _SaveGymButtonState extends State<_SaveGymButton> {
       key: const Key('gym-save-toggle'),
       tooltip: context.tr(saved ? 'member.unsaveGym' : 'member.saveGym'),
       onPressed: _busy ? null : () => _toggle(data, saved),
-      icon: Icon(saved ? Icons.favorite : Icons.favorite_border),
+      icon: Icon(saved ? Icons.favorite : FFIcons.heart),
       color: saved ? Theme.of(context).colorScheme.primary : null,
     );
   }

@@ -1,3 +1,4 @@
+import '../../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -108,7 +109,7 @@ class _MemberMedalsPageState extends State<MemberMedalsPage> {
         leading: IconButton(
           tooltip: context.tr('a11y.back'),
           onPressed: _back,
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(FFIcons.arrowLeft),
         ),
         title: Text(context.tr('events.medals.title')),
       ),
@@ -170,7 +171,7 @@ class _MemberMedalsPageState extends State<MemberMedalsPage> {
                   ),
                 FFActionTile(
                   key: const Key('medals-open-wallet'),
-                  icon: Icons.card_giftcard,
+                  icon: FFIcons.gift,
                   title: context.tr('events.rewards.title'),
                   onTap: () => context.push(AppRoutes.memberEventRewards),
                 ),
@@ -207,7 +208,7 @@ class _MemberMedalsPageState extends State<MemberMedalsPage> {
         FFEmptyState(
           key: const Key('medals-empty'),
           title: context.tr('events.medals.empty'),
-          icon: Icons.emoji_events_outlined,
+          icon: FFIcons.trophy,
         )
       else
         _Grid(
@@ -242,7 +243,7 @@ class _MemberMedalsPageState extends State<MemberMedalsPage> {
         FFEmptyState(
           key: const Key('achievements-empty'),
           title: context.tr('events.achievements.empty'),
-          icon: Icons.military_tech_outlined,
+          icon: FFIcons.medal,
         ),
       ];
     }
@@ -253,7 +254,7 @@ class _MemberMedalsPageState extends State<MemberMedalsPage> {
           child: Row(
             children: [
               Icon(
-                a.earned ? Icons.verified : Icons.radio_button_unchecked,
+                a.earned ? FFIcons.badgeCheck : FFIcons.circle,
                 color: a.earned
                     ? Theme.of(context).colorScheme.primary
                     : Theme.of(context).colorScheme.onSurfaceVariant,
@@ -561,7 +562,7 @@ class _MedalDetailState extends State<MedalDetail> {
               FFButton(
                 key: const Key('medal-share'),
                 label: context.tr('events.medals.share'),
-                icon: Icons.ios_share,
+                icon: FFIcons.share,
                 fullWidth: true,
                 loading: _sharing,
                 onPressed: _share,

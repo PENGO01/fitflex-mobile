@@ -1,6 +1,7 @@
 // Vendor tools · S3: the POS (spec §2). Ring up a walk-in sale with correct
 // stock, take payment, and record it — or keep it on the device when there
 // is no connection.
+import '../../../shared/ff_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -301,7 +302,7 @@ class _PosPageState extends State<PosPage> {
         cart.customerName ?? context.tr('vendor.pos.customer.selected');
     return Row(
       children: [
-        const Icon(Icons.person_outline),
+        const Icon(FFIcons.user),
         const SizedBox(width: FFTokens.spacingXs),
         Expanded(
           child: Text(
@@ -319,7 +320,7 @@ class _PosPageState extends State<PosPage> {
           tooltip: fillIn(context.tr('vendor.pos.customer.remove'), {
             'name': name,
           }),
-          icon: const Icon(Icons.close),
+          icon: const Icon(FFIcons.x),
           onPressed: _removeCustomer,
         ),
       ],
@@ -1328,7 +1329,7 @@ class _PosPageState extends State<PosPage> {
             focusNode: _searchFocus,
             label: context.tr('vendor.pos.search'),
             hint: context.tr('vendor.pos.searchHint'),
-            prefixIcon: const Icon(Icons.search),
+            prefixIcon: const Icon(FFIcons.search),
             autofocus: _wide,
             textInputAction: TextInputAction.search,
             onFieldSubmitted: (_) => _enterInSearch(),
@@ -1344,7 +1345,7 @@ class _PosPageState extends State<PosPage> {
                       visualDensity: VisualDensity.standard,
                     ),
                     tooltip: context.tr('vendor.scan.open'),
-                    icon: const Icon(Icons.qr_code_scanner),
+                    icon: const Icon(FFIcons.scanQrCode),
                     onPressed: _blocked
                         ? null
                         : _scanOpen
@@ -1583,13 +1584,13 @@ class _PosPageState extends State<PosPage> {
                   width: 40,
                   height: 40,
                   child: image == null
-                      ? const Icon(Icons.shopping_bag_outlined)
+                      ? const Icon(FFIcons.shoppingBag)
                       : FFRemoteImage(
                           src: image,
                           width: 40,
                           height: 40,
                           fit: BoxFit.cover,
-                          fallback: const Icon(Icons.shopping_bag_outlined),
+                          fallback: const Icon(FFIcons.shoppingBag),
                         ),
                 ),
               ),
@@ -1615,7 +1616,7 @@ class _PosPageState extends State<PosPage> {
                     Text(fillIn(context.tr('vendor.pos.left'), {'n': left})),
                 ],
               ),
-              trailing: const Icon(Icons.add_circle_outline),
+              trailing: const Icon(FFIcons.circlePlus),
             ),
           ),
         ),
@@ -1741,7 +1742,7 @@ class _PosPageState extends State<PosPage> {
                   ? 'vendor.pos.saleDiscount'
                   : 'vendor.pos.addDiscount',
             ),
-            icon: Icons.sell_outlined,
+            icon: FFIcons.tag,
             variant: FFButtonVariant.ghost,
             visualDensity: VisualDensity.standard,
             onPressed: _saleDiscount,
@@ -1873,7 +1874,7 @@ class _PosPageState extends State<PosPage> {
                   tooltip: fillIn(context.tr('vendor.pos.decrease'), {
                     'name': line.name,
                   }),
-                  icon: const Icon(Icons.remove),
+                  icon: const Icon(FFIcons.minus),
                   onPressed: () => _step(line, -1),
                 ),
                 // Read once: the number, not the number and its value.
@@ -1895,7 +1896,7 @@ class _PosPageState extends State<PosPage> {
                   tooltip: fillIn(context.tr('vendor.pos.increase'), {
                     'name': line.name,
                   }),
-                  icon: const Icon(Icons.add),
+                  icon: const Icon(FFIcons.plus),
                   onPressed: canAdd ? () => _step(line, 1) : null,
                 ),
               ],
@@ -1999,7 +2000,7 @@ class _NoteFieldState extends State<_NoteField> {
         child: FFButton(
           key: const Key('pos-add-note'),
           label: context.tr('vendor.pos.addNote'),
-          icon: Icons.note_add_outlined,
+          icon: FFIcons.filePlus,
           variant: FFButtonVariant.ghost,
           visualDensity: VisualDensity.standard,
           onPressed: () => setState(() => _open = true),
@@ -2126,7 +2127,7 @@ class _LineEditorState extends State<_LineEditor> {
               tooltip: fillIn(context.tr('vendor.pos.decrease'), {
                 'name': widget.line.name,
               }),
-              icon: const Icon(Icons.remove),
+              icon: const Icon(FFIcons.minus),
               onPressed: _q > 1
                   ? () => setState(() => _qty.text = '${_q - 1}')
                   : null,
@@ -2156,7 +2157,7 @@ class _LineEditorState extends State<_LineEditor> {
               tooltip: fillIn(context.tr('vendor.pos.increase'), {
                 'name': widget.line.name,
               }),
-              icon: const Icon(Icons.add),
+              icon: const Icon(FFIcons.plus),
               onPressed: _q < cap
                   ? () => setState(() => _qty.text = '${_q + 1}')
                   : null,

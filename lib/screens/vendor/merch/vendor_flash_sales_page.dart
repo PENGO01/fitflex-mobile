@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -370,7 +371,7 @@ class _VendorFlashSalesPageState extends State<VendorFlashSalesPage> {
       return _scroll([
         FFEmptyState(
           key: const Key('merch-sales-unavailable'),
-          icon: Icons.bolt_outlined,
+          icon: FFIcons.zap,
           title: context.tr('merch.unavailable'),
         ),
       ]);
@@ -389,7 +390,7 @@ class _VendorFlashSalesPageState extends State<VendorFlashSalesPage> {
       return _scroll([
         FFErrorState(
           key: Key(offline ? 'merch-sales-offline' : 'merch-sales-error'),
-          icon: offline ? Icons.wifi_off : Icons.error_outline,
+          icon: offline ? FFIcons.wifiOff : FFIcons.circleAlert,
           title: context.tr(
             offline ? 'merch.offlineTitle' : 'merch.sales.error',
           ),
@@ -405,7 +406,7 @@ class _VendorFlashSalesPageState extends State<VendorFlashSalesPage> {
               FFButton(
                 key: const Key('merch-sale-propose'),
                 label: context.tr('merch.sales.propose'),
-                icon: Icons.add,
+                icon: FFIcons.plus,
                 fullWidth: true,
                 visualDensity: VisualDensity.standard,
                 maxLines: 2,
@@ -440,14 +441,14 @@ class _VendorFlashSalesPageState extends State<VendorFlashSalesPage> {
           )
         : FFEmptyState(
             key: const Key('merch-sales-pending'),
-            icon: Icons.hourglass_empty,
+            icon: FFIcons.hourglass,
             title: context.tr('merch.pendingTitle'),
             body: context.tr('merch.pendingBody'),
             action: FFButton(
               key: const Key('merch-sales-open-verification'),
               label: context.tr('merch.openVerification'),
               variant: FFButtonVariant.secondary,
-              icon: Icons.verified_user_outlined,
+              icon: FFIcons.shieldCheck,
               visualDensity: VisualDensity.standard,
               maxLines: 2,
               onPressed: () => context.push(AppRoutes.verification),
@@ -458,7 +459,7 @@ class _VendorFlashSalesPageState extends State<VendorFlashSalesPage> {
       return _scroll([
         FFEmptyState(
           key: const Key('merch-sales-empty'),
-          icon: Icons.bolt_outlined,
+          icon: FFIcons.zap,
           title: context.tr('merch.sales.emptyTitle'),
           body: context.tr('merch.sales.emptyBody'),
           action: propose,
@@ -667,13 +668,13 @@ class _VendorFlashSalesPageState extends State<VendorFlashSalesPage> {
                     height: 64,
                     color: Colors.white,
                     child: s.productImage == null
-                        ? const Icon(Icons.shopping_bag_outlined)
+                        ? const Icon(FFIcons.shoppingBag)
                         : FFRemoteImage(
                             src: s.productImage!,
                             width: 64,
                             height: 64,
                             fit: BoxFit.contain,
-                            fallback: const Icon(Icons.shopping_bag_outlined),
+                            fallback: const Icon(FFIcons.shoppingBag),
                           ),
                   ),
                 ),

@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -186,7 +187,7 @@ class _OwnerQrScannerPageState extends State<OwnerQrScannerPage> {
         leading: IconButton(
           key: const Key('owner-scan-back'),
           tooltip: context.tr('a11y.back'),
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(FFIcons.arrowLeft),
           onPressed: _leave,
         ),
         title: Text(context.tr('ownerScan.title')),
@@ -413,7 +414,7 @@ class _OwnerQrScannerPageState extends State<OwnerQrScannerPage> {
               Row(
                 children: [
                   Icon(
-                    eligible ? Icons.check_circle : Icons.cancel,
+                    eligible ? FFIcons.circleCheck : FFIcons.circleX,
                     color: eligible ? FFTokens.success : FFTokens.danger,
                     size: 28,
                   ),
@@ -447,10 +448,10 @@ class _OwnerQrScannerPageState extends State<OwnerQrScannerPage> {
                     width: 18,
                     child: CircularProgressIndicator(
                       strokeWidth: 2,
-                      color: Theme.of(context).colorScheme.onPrimary,
+                      color: FFTokens.onVolt,
                     ),
                   )
-                : const Icon(Icons.check),
+                : const Icon(FFIcons.check),
             label: Text(context.tr('ownerScan.approve')),
           ),
         if (!eligible)
@@ -546,7 +547,7 @@ class OwnerScanCameraError extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(
-                Icons.no_photography_outlined,
+                FFIcons.cameraOff,
                 size: 40,
                 color: theme.colorScheme.onSurfaceVariant,
               ),
@@ -561,7 +562,7 @@ class OwnerScanCameraError extends StatelessWidget {
                 FFButton(
                   key: const Key('owner-scan-retry'),
                   label: context.tr('common.retry'),
-                  icon: Icons.refresh,
+                  icon: FFIcons.refreshCw,
                   onPressed: onRetry,
                 ),
                 const SizedBox(height: FFTokens.spacingSm),
@@ -569,7 +570,7 @@ class OwnerScanCameraError extends StatelessWidget {
               FFButton(
                 key: const Key('owner-scan-members'),
                 label: context.tr('ownerScan.openMembers'),
-                icon: Icons.people_outline,
+                icon: FFIcons.users,
                 variant: FFButtonVariant.secondary,
                 onPressed: () => context.go(AppRoutes.ownerMembers),
               ),

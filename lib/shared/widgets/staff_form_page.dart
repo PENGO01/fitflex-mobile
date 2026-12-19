@@ -1,3 +1,4 @@
+import '../ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../components/components.dart';
@@ -140,7 +141,7 @@ class _StaffFormPageState extends State<StaffFormPage> {
         title: Text(widget.title),
         leading: IconButton(
           tooltip: context.tr('common.close'),
-          icon: const Icon(Icons.close),
+          icon: const Icon(FFIcons.x),
           onPressed: () => Navigator.of(context).pop(),
         ),
         actions: [
@@ -186,7 +187,7 @@ class _StaffFormPageState extends State<StaffFormPage> {
                           ? context.tr('a11y.showPin')
                           : context.tr('a11y.hidePin'),
                       icon: Icon(
-                        _obscurePin ? Icons.visibility : Icons.visibility_off,
+                        _obscurePin ? FFIcons.eye : FFIcons.eyeOff,
                       ),
                       onPressed: () =>
                           setState(() => _obscurePin = !_obscurePin),

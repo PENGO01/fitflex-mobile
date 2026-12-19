@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -290,7 +291,7 @@ class _MemberEditProfilePageState extends State<MemberEditProfilePage> {
               key: const Key('edit-profile-dob-clear'),
               tooltip: context.tr('member.dobClear'),
               style: IconButton.styleFrom(minimumSize: const Size(48, 48)),
-              icon: const Icon(Icons.clear),
+              icon: const Icon(FFIcons.x),
               onPressed: _busy
                   ? null
                   : () => setState(() {
@@ -302,7 +303,7 @@ class _MemberEditProfilePageState extends State<MemberEditProfilePage> {
             key: const Key('edit-profile-dob-pick'),
             tooltip: context.tr('member.dobPick'),
             style: IconButton.styleFrom(minimumSize: const Size(48, 48)),
-            icon: const Icon(Icons.calendar_today_outlined),
+            icon: const Icon(FFIcons.calendar),
             onPressed: _busy ? null : _pickDateOfBirth,
           ),
         ],
@@ -399,7 +400,7 @@ class _MemberEditProfilePageState extends State<MemberEditProfilePage> {
         leading: IconButton(
           key: const Key('edit-profile-close'),
           tooltip: context.tr('common.close'),
-          icon: const Icon(Icons.close),
+          icon: const Icon(FFIcons.x),
           onPressed: _busy ? null : () => Navigator.of(context).pop(),
         ),
         actions: [
@@ -681,7 +682,7 @@ class _ContactField extends StatelessWidget {
           label: label,
           readOnly: true,
           helperText: canChange ? context.tr('member.contactChangeHint') : null,
-          suffixIcon: canChange ? const Icon(Icons.chevron_right) : null,
+          suffixIcon: canChange ? const Icon(FFIcons.chevronRight) : null,
           onTap: canChange
               ? () => Navigator.of(context).push(
                   MaterialPageRoute(

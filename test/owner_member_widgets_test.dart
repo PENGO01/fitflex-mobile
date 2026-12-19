@@ -1,6 +1,7 @@
 // Widget tests for the owner member management UI components.
 // Tests FFStatTile, MemberListTile and MemberStatusBadge in isolation.
 
+import 'package:fitflexmobile/shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -39,7 +40,7 @@ void main() {
       await tester.pumpWidget(
         _wrap(
           const FFStatTile(
-            icon: Icons.groups_outlined,
+            icon: FFIcons.usersRound,
             value: '128',
             label: 'Total Members',
           ),
@@ -53,13 +54,13 @@ void main() {
       await tester.pumpWidget(
         _wrap(
           const FFStatTile(
-            icon: Icons.groups_outlined,
+            icon: FFIcons.usersRound,
             value: '0',
             label: 'Test',
           ),
         ),
       );
-      expect(find.byIcon(Icons.groups_outlined), findsOneWidget);
+      expect(find.byIcon(FFIcons.usersRound), findsOneWidget);
     });
   });
 
@@ -122,21 +123,21 @@ void main() {
           ),
         ),
       );
-      expect(find.byIcon(Icons.calendar_today_outlined), findsOneWidget);
+      expect(find.byIcon(FFIcons.calendar), findsOneWidget);
     });
 
     testWidgets('does not show checkin line when null', (tester) async {
       await tester.pumpWidget(
         _wrap(MemberListTile(member: testMember(), onTap: () {})),
       );
-      expect(find.byIcon(Icons.calendar_today_outlined), findsNothing);
+      expect(find.byIcon(FFIcons.calendar), findsNothing);
     });
 
     testWidgets('shows chevron icon', (tester) async {
       await tester.pumpWidget(
         _wrap(MemberListTile(member: testMember(), onTap: () {})),
       );
-      expect(find.byIcon(Icons.chevron_right), findsOneWidget);
+      expect(find.byIcon(FFIcons.chevronRight), findsOneWidget);
     });
 
     testWidgets('shows FFBadge for status', (tester) async {

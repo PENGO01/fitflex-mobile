@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -171,7 +172,7 @@ class _MemberEventChangeRunnerPageState
               : context.go(
                   AppRoutes.memberEventRegistrationPath(widget.registrationId),
                 ),
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(FFIcons.arrowLeft),
         ),
         title: Text(context.tr('events.handover.title')),
       ),
@@ -188,7 +189,7 @@ class _MemberEventChangeRunnerPageState
           ? Center(
               child: FFEmptyState(
                 key: const Key('handover-unavailable'),
-                icon: Icons.swap_horiz,
+                icon: FFIcons.arrowLeftRight,
                 title: context.tr('events.handover.unavailable.title'),
                 body: context.tr('events.handover.unavailable.body'),
               ),

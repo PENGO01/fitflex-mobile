@@ -1,3 +1,4 @@
+import '../ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
@@ -71,7 +72,7 @@ class InvitationsTile extends StatelessWidget {
         if (auth.invitations.isEmpty) return const SizedBox.shrink();
         return FFActionTile(
           key: const Key('invitations-tile'),
-          icon: Icons.mail_outline,
+          icon: FFIcons.mail,
           title: context.tr('invite.inboxTitle'),
           subtitle: context
               .tr('invite.inboxCount')
@@ -625,7 +626,7 @@ class _InvitePersonSheetState extends State<_InvitePersonSheet> {
               suffixIcon: IconButton(
                 key: const Key('invite-check'),
                 tooltip: context.tr('invite.check'),
-                icon: const Icon(Icons.person_search_outlined),
+                icon: const Icon(FFIcons.userSearch),
                 onPressed: _busy || sent ? null : _check,
               ),
             ),
@@ -754,7 +755,7 @@ class _InvitePersonSheetState extends State<_InvitePersonSheet> {
                   messenger.success(copied);
                 },
                 variant: FFButtonVariant.secondary,
-                icon: Icons.link,
+                icon: FFIcons.link,
               ),
               const SizedBox(height: FFTokens.spacingSm),
               FFButton(
@@ -966,7 +967,7 @@ class GymInvitationsTile extends StatelessWidget {
         if (!auth.invitesEnabled || id == null) return const SizedBox.shrink();
         return FFActionTile(
           key: const Key('gym-invitations-tile'),
-          icon: Icons.outgoing_mail,
+          icon: FFIcons.send,
           title: context.tr('invite.sentTitle'),
           onTap: () => Navigator.of(context).push(
             MaterialPageRoute(builder: (_) => GymInvitationsPage(gymId: id)),

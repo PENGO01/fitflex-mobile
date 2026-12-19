@@ -1,3 +1,4 @@
+import '../../ff_icons.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -8,14 +9,14 @@ import '../../shop_home.dart';
 import 'shop_focus_ring.dart';
 
 const _icons = <String, IconData>{
-  'supplements_nutrition': Icons.science_outlined,
-  'sportswear_footwear': Icons.checkroom_outlined,
-  'equipment': Icons.fitness_center,
-  'accessories_gear': Icons.backpack_outlined,
-  'food_drinks': Icons.restaurant_outlined,
-  'health_recovery': Icons.spa_outlined,
-  'events': Icons.event_outlined,
-  'other': Icons.category_outlined,
+  'supplements_nutrition': FFIcons.flaskConical,
+  'sportswear_footwear': FFIcons.shirt,
+  'equipment': FFIcons.dumbbell,
+  'accessories_gear': FFIcons.backpack,
+  'food_drinks': FFIcons.utensils,
+  'health_recovery': FFIcons.leaf,
+  'events': FFIcons.calendar,
+  'other': FFIcons.shapes,
 };
 
 const double _gap = FFTokens.spacingSm;
@@ -173,7 +174,7 @@ class ShopCategoryTile extends StatelessWidget {
                         shape: BoxShape.circle,
                       ),
                       child: Icon(
-                        _icons[category.key] ?? Icons.category_outlined,
+                        _icons[category.key] ?? FFIcons.shapes,
                         size: 28,
                         color: theme.colorScheme.onSurfaceVariant,
                       ),

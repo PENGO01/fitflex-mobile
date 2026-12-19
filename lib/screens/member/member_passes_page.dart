@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -153,7 +154,7 @@ class MemberPassesPage extends StatelessWidget {
         leading: IconButton(
           tooltip: context.tr('a11y.back'),
           onPressed: () => context.go(AppRoutes.memberHome),
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(FFIcons.arrowLeft),
         ),
         title: Text(context.tr('pay.product.fitflexPass')),
       ),
@@ -242,7 +243,7 @@ class MemberPassesPage extends StatelessWidget {
         leading: IconButton(
           tooltip: context.tr('a11y.back'),
           onPressed: () => context.go(AppRoutes.memberHome),
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(FFIcons.arrowLeft),
         ),
         title: Text(context.tr('pay.product.fitflexPass')),
         bottom: PreferredSize(
@@ -565,7 +566,7 @@ class _UpgradeGateState extends State<_UpgradeGate> {
                     padding: const EdgeInsets.all(FFTokens.spacingMd),
                     decoration: BoxDecoration(
                       color: selected
-                          ? theme.colorScheme.primary.withValues(alpha: 0.1)
+                          ? FFTokens.selectedFill(context)
                           : theme.colorScheme.surface,
                       border: Border.all(
                         color: selected
@@ -620,7 +621,7 @@ class _UpgradeGateState extends State<_UpgradeGate> {
                                     ),
                                   ),
                                   icon: const Icon(
-                                    Icons.fitness_center,
+                                    FFIcons.dumbbell,
                                     size: 16,
                                   ),
                                   label: Text(context.tr('passGyms.view')),
@@ -717,7 +718,7 @@ class _PendingBlockCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(FFTokens.radiusXl),
                 ),
                 child: Icon(
-                  Icons.hourglass_top_rounded,
+                  FFIcons.hourglass,
                   color: FFToneTheme.of(context).warning.fg,
                   size: 22,
                 ),
@@ -774,7 +775,7 @@ class _PendingBlockCard extends StatelessWidget {
               label: context.tr('member.contactSupport'),
               onPressed: _openSupport,
               variant: FFButtonVariant.secondary,
-              icon: Icons.support_agent,
+              icon: FFIcons.headset,
             ),
           ),
         ],
@@ -838,7 +839,7 @@ class _SelectablePass extends StatelessWidget {
           padding: const EdgeInsets.all(FFTokens.spacingMd),
           decoration: BoxDecoration(
             color: selected
-                ? Theme.of(context).colorScheme.primary.withValues(alpha: 0.1)
+                ? FFTokens.selectedFill(context)
                 : Theme.of(context).colorScheme.surface,
             border: Border.all(
               color: selected
@@ -906,7 +907,7 @@ class _SelectablePass extends StatelessWidget {
                           gyms: gyms,
                           onChoose: onTap,
                         ),
-                        icon: const Icon(Icons.fitness_center, size: 16),
+                        icon: const Icon(FFIcons.dumbbell, size: 16),
                         label: Text(context.tr('passGyms.view')),
                       ),
                   ],
@@ -919,7 +920,7 @@ class _SelectablePass extends StatelessWidget {
               if (selected) ...[
                 const SizedBox(width: 8),
                 Icon(
-                  Icons.check_circle,
+                  FFIcons.circleCheck,
                   color: Theme.of(context).colorScheme.primary,
                   size: 20,
                 ),

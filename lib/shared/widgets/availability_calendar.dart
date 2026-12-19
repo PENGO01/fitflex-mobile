@@ -1,3 +1,4 @@
+import '../ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../components/components.dart';
@@ -163,7 +164,7 @@ class _AvailabilityCalendarState extends State<AvailabilityCalendar> {
               onPressed: () => _select(widget.days.indexOf(next)),
               variant: FFButtonVariant.ghost,
               size: FFButtonSize.sm,
-              icon: Icons.arrow_forward,
+              icon: FFIcons.arrowRight,
             ),
         ],
       ),
@@ -239,7 +240,7 @@ class _AvailabilityCalendarState extends State<AvailabilityCalendar> {
         ...booked.map(
           (s) => FFActionTile(
             key: Key('calendar-booking-${day.date}-${s.slot}'),
-            icon: Icons.person_outline,
+            icon: FFIcons.user,
             title: s.memberName ?? context.tr('trainer.member'),
             subtitle:
                 '${context.localSlotTime(s.slot)}–${context.localSlotTime(_slotEnd(s.slot))}'

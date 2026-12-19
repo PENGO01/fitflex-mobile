@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -450,7 +451,7 @@ class _MemberEventOrderPageState extends State<MemberEventOrderPage>
         leading: IconButton(
           tooltip: context.tr('a11y.back'),
           onPressed: _back,
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(FFIcons.arrowLeft),
         ),
         title: Text(
           d == null
@@ -465,7 +466,7 @@ class _MemberEventOrderPageState extends State<MemberEventOrderPage>
           ? Center(
               child: FFEmptyState(
                 key: const Key('order-gone'),
-                icon: Icons.receipt_long_outlined,
+                icon: FFIcons.receiptText,
                 title: context.tr('events.order.gone.title'),
                 body: context.tr('events.detail.gone.body'),
               ),
@@ -577,7 +578,7 @@ class _MemberEventOrderPageState extends State<MemberEventOrderPage>
         child: IconButton(
           key: const Key('order-copy-ref'),
           tooltip: context.tr('common.copy'),
-          icon: const Icon(Icons.copy_outlined, size: 20),
+          icon: const Icon(FFIcons.copy, size: 20),
           onPressed: () async {
             final snack = FFSnack.of(context);
             final copied = context.tr('common.copied');
@@ -681,7 +682,7 @@ class _MemberEventOrderPageState extends State<MemberEventOrderPage>
         FFSectionTitle(context.tr('events.review.team')),
         FFActionTile(
           key: const Key('order-team'),
-          icon: Icons.groups_outlined,
+          icon: FFIcons.usersRound,
           title: team.name,
           subtitle:
               context.tr('events.team.type.${team.teamType}') ==

@@ -1,3 +1,4 @@
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -104,7 +105,7 @@ class TodayActivityCard extends StatelessWidget {
               ),
               if (showStreak)
                 _MiniStat(
-                  icon: Icons.local_fire_department,
+                  icon: FFIcons.flame,
                   value: '$streak',
                   label: context.tr('activity.streak'),
                 ),
@@ -131,7 +132,7 @@ class TodayActivityCard extends StatelessWidget {
                 child: Row(
                   children: [
                     Icon(
-                      Icons.fitness_center,
+                      FFIcons.dumbbell,
                       size: FFTokens.iconSm,
                       color: theme.colorScheme.primary,
                     ),
@@ -146,7 +147,7 @@ class TodayActivityCard extends StatelessWidget {
                         ),
                       ),
                     ),
-                    const Icon(Icons.chevron_right, size: 18),
+                    const Icon(FFIcons.chevronRight, size: 18),
                   ],
                 ),
               ),

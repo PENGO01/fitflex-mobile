@@ -1,3 +1,4 @@
+import '../ff_icons.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -97,7 +98,7 @@ class _FFPhotoPickerFieldState extends State<FFPhotoPickerField> {
           mainAxisSize: MainAxisSize.min,
           children: [
             ListTile(
-              leading: const Icon(Icons.camera_alt_outlined),
+              leading: const Icon(FFIcons.camera),
               title: Text(ctx.tr('photo.camera')),
               onTap: () {
                 Navigator.of(ctx).pop();
@@ -105,7 +106,7 @@ class _FFPhotoPickerFieldState extends State<FFPhotoPickerField> {
               },
             ),
             ListTile(
-              leading: const Icon(Icons.photo_library_outlined),
+              leading: const Icon(FFIcons.images),
               title: Text(ctx.tr('photo.gallery')),
               onTap: () {
                 Navigator.of(ctx).pop();
@@ -122,7 +123,7 @@ class _FFPhotoPickerFieldState extends State<FFPhotoPickerField> {
     final v = widget.value;
     if (v == null || v.isEmpty) {
       return Icon(
-        Icons.person,
+        FFIcons.user,
         size: 40,
         color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
       );
@@ -133,7 +134,7 @@ class _FFPhotoPickerFieldState extends State<FFPhotoPickerField> {
       src: v,
       fit: BoxFit.cover,
       profilePhoto: widget.profilePhoto,
-      fallback: const Icon(Icons.broken_image, size: 40),
+      fallback: const Icon(FFIcons.imageOff, size: 40),
     );
   }
 
@@ -191,7 +192,7 @@ class _FFPhotoPickerFieldState extends State<FFPhotoPickerField> {
             ),
           ),
           child: Icon(
-            Icons.camera_alt,
+            FFIcons.camera,
             size: 14,
             color: Theme.of(context).colorScheme.onPrimary,
           ),

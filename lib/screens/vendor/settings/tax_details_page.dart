@@ -7,6 +7,7 @@
 // Only the vendor account edits (Q-16; the server answers 403 owner_only to
 // staff). Staff with `payments` see it read-only; other staff cannot open
 // it. Shown only while the server reports `vat: true`.
+import '../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
@@ -598,7 +599,7 @@ class _TaxDetailsPageState extends State<TaxDetailsPage> {
               FFButton(
                 key: const Key('tax-cert-camera'),
                 label: context.tr('photo.camera'),
-                icon: Icons.photo_camera_outlined,
+                icon: FFIcons.camera,
                 variant: FFButtonVariant.secondary,
                 visualDensity: VisualDensity.standard,
                 onPressed: editable
@@ -608,7 +609,7 @@ class _TaxDetailsPageState extends State<TaxDetailsPage> {
               FFButton(
                 key: const Key('tax-cert-gallery'),
                 label: context.tr('photo.gallery'),
-                icon: Icons.photo_library_outlined,
+                icon: FFIcons.images,
                 variant: FFButtonVariant.secondary,
                 visualDensity: VisualDensity.standard,
                 onPressed: editable
@@ -618,7 +619,7 @@ class _TaxDetailsPageState extends State<TaxDetailsPage> {
               FFButton(
                 key: const Key('tax-cert-file'),
                 label: context.tr('kyc.doc.choosePdf'),
-                icon: Icons.picture_as_pdf_outlined,
+                icon: FFIcons.fileText,
                 variant: FFButtonVariant.secondary,
                 visualDensity: VisualDensity.standard,
                 onPressed: editable ? () => _upload(DocumentSource.file) : null,

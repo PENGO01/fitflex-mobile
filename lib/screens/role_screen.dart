@@ -1,3 +1,4 @@
+import '../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../router.dart';
@@ -69,7 +70,7 @@ class _RoleScreenState extends State<RoleScreen>
         : FFTokens.roleMemberLight;
     return [
       _RoleTile(
-        icon: Icons.person_outline_rounded,
+        icon: FFIcons.user,
         iconColor: canon ? memberColor : Theme.of(context).colorScheme.primary,
         label: context.tr('role.member'),
         description: context.tr('role.memberBody'),
@@ -78,7 +79,7 @@ class _RoleScreenState extends State<RoleScreen>
       ),
       const SizedBox(height: FFTokens.spacingMd),
       _RoleTile(
-        icon: Icons.fitness_center_rounded,
+        icon: FFIcons.dumbbell,
         iconColor: FFTokens.accentOrange,
         label: context.tr('role.owner'),
         description: context.tr('role.ownerBody'),
@@ -87,7 +88,7 @@ class _RoleScreenState extends State<RoleScreen>
       ),
       const SizedBox(height: FFTokens.spacingMd),
       _RoleTile(
-        icon: Icons.people_outline_rounded,
+        icon: FFIcons.users,
         iconColor: canon
             ? FFTokens.roleTrainer
             : Theme.of(context).colorScheme.primary,
@@ -98,7 +99,7 @@ class _RoleScreenState extends State<RoleScreen>
       ),
       const SizedBox(height: FFTokens.spacingMd),
       _RoleTile(
-        icon: Icons.storefront_outlined,
+        icon: FFIcons.store,
         iconColor: canon ? FFTokens.roleVendor : FFTokens.accentIndigo,
         label: context.tr('role.vendor'),
         description: context.tr('role.vendorBody'),
@@ -107,7 +108,7 @@ class _RoleScreenState extends State<RoleScreen>
       ),
       const SizedBox(height: FFTokens.spacingMd),
       _RoleTile(
-        icon: Icons.badge_outlined,
+        icon: FFIcons.idCard,
         iconColor: FFTokens.accentOrange,
         label: context.tr('role.staff'),
         description: context.tr('role.staffBody'),
@@ -134,7 +135,7 @@ class _RoleScreenState extends State<RoleScreen>
       phoneMinHeight: 200,
       leading: IconButton(
         tooltip: context.tr('a11y.back'),
-        icon: const Icon(Icons.arrow_back),
+        icon: const Icon(FFIcons.arrowLeft),
         onPressed: () =>
             context.canPop() ? context.pop() : context.go(AppRoutes.auth),
       ),
@@ -191,7 +192,7 @@ class _RoleScreenState extends State<RoleScreen>
       appBar: AppBar(
         leading: IconButton(
           tooltip: context.tr('a11y.back'),
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(FFIcons.arrowLeft),
           onPressed: () =>
               context.canPop() ? context.pop() : context.go(AppRoutes.auth),
         ),
@@ -341,7 +342,7 @@ class _DevLoginPanelState extends State<_DevLoginPanel> {
           Row(
             children: [
               Icon(
-                Icons.bug_report,
+                FFIcons.bug,
                 size: FFTokens.iconSm,
                 color: Theme.of(context).colorScheme.outline,
               ),

@@ -1,3 +1,4 @@
+import '../../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -308,7 +309,7 @@ class _RegistrationModeTilesState extends State<RegistrationModeTiles> {
                     label: context.tr('events.register.mode.corporate.copy'),
                     variant: FFButtonVariant.ghost,
                     size: FFButtonSize.sm,
-                    icon: Icons.link,
+                    icon: FFIcons.link,
                     onPressed: () async {
                       final snack = FFSnack.of(context);
                       final copied = context.tr('common.copied');

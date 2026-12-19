@@ -3,6 +3,7 @@
 // PARTNER_PROGRESS). Absent progress keeps today's screens; present, the
 // partner sees one story: registered → approved → verified → Ready to be paid.
 
+import 'package:fitflexmobile/shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -263,8 +264,8 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('Submit for review'), findsOneWidget);
-      expect(find.byIcon(Icons.check_circle), findsNWidgets(3));
-      expect(find.byIcon(Icons.radio_button_checked), findsOneWidget);
+      expect(find.byIcon(FFIcons.circleCheck), findsNWidgets(3));
+      expect(find.byIcon(FFIcons.circleDot), findsOneWidget);
     });
 
     final cases =
@@ -472,7 +473,7 @@ void main() {
           ),
         );
         expect(find.text('Blocked'), findsOneWidget);
-        expect(find.byIcon(Icons.block), findsOneWidget);
+        expect(find.byIcon(FFIcons.ban), findsOneWidget);
         expect(find.text(text), findsOneWidget);
         expect(find.text('Contact support'), findsOneWidget);
       });

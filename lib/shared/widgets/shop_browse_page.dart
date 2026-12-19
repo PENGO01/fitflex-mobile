@@ -1,3 +1,4 @@
+import '../ff_icons.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
@@ -1646,12 +1647,12 @@ class _ShopBrowseBodyState extends State<ShopBrowseBody> {
       segments: [
         ButtonSegment(
           value: 0,
-          icon: const Icon(Icons.storefront_outlined),
+          icon: const Icon(FFIcons.store),
           label: Text(context.tr('shop.browse')),
         ),
         ButtonSegment(
           value: 1,
-          icon: const Icon(Icons.local_shipping_outlined),
+          icon: const Icon(FFIcons.truck),
           label: Text(context.tr('shop.myOrders')),
         ),
       ],
@@ -1820,7 +1821,7 @@ class _ShopBrowseBodyState extends State<ShopBrowseBody> {
         // 48dp on web/desktop too, and long Swahili wraps instead of "…".
         visualDensity: VisualDensity.standard,
         maxLines: 2,
-        trailingIcon: _homeOffline ? null : Icons.arrow_forward,
+        trailingIcon: _homeOffline ? null : FFIcons.arrowRight,
         fullWidth: !wide,
         onPressed: _homeOffline || _ordering ? null : _checkout,
         loading: _ordering,
@@ -1858,7 +1859,7 @@ class _ShopBrowseBodyState extends State<ShopBrowseBody> {
             onPressed: _backToHome,
             variant: FFButtonVariant.ghost,
             size: FFButtonSize.sm,
-            icon: Icons.arrow_back,
+            icon: FFIcons.arrowLeft,
           ),
         ),
       if (_vendorId.isNotEmpty && _storeName.isNotEmpty)
@@ -1879,7 +1880,7 @@ class _ShopBrowseBodyState extends State<ShopBrowseBody> {
         key: const Key('shop-search'),
         controller: _searchController,
         hint: context.tr('shop.searchHint'),
-        prefixIcon: const Icon(Icons.search, size: 20),
+        prefixIcon: const Icon(FFIcons.search, size: 20),
         onChanged: (value) => setState(() => _search = value),
       ),
       const SizedBox(height: FFTokens.spacingSm),
@@ -1953,7 +1954,7 @@ class _ShopBrowseBodyState extends State<ShopBrowseBody> {
             key: const Key('shop-more-filters'),
             tooltip: context.tr('shop.filters'),
             onPressed: _openFilters,
-            icon: const Icon(Icons.tune),
+            icon: const Icon(FFIcons.slidersHorizontal),
           ),
         ],
       ),
@@ -2014,7 +2015,7 @@ class _ShopBrowseBodyState extends State<ShopBrowseBody> {
         isNetworkError(_loadError!)
             ? FFErrorState(
                 key: const Key('shop-offline'),
-                icon: Icons.wifi_off,
+                icon: FFIcons.wifiOff,
                 title: context.tr('shop.home.offlineTitle'),
                 message: context.tr('shop.home.offlineBody'),
                 onRetry: _load,
@@ -2125,7 +2126,7 @@ class _ShopBrowseBodyState extends State<ShopBrowseBody> {
                 FFButton(
                   key: Key('order-pay-now-${order['id']}'),
                   label: context.tr('momo.payNow'),
-                  icon: Icons.phone_android,
+                  icon: FFIcons.smartphone,
                   loading: _payingOrderId == order['id']?.toString(),
                   onPressed: _payingOrderId != null
                       ? null
@@ -2481,7 +2482,7 @@ class _FeaturedProductCard extends StatelessWidget {
                 ),
                 child: product.images.isEmpty
                     ? Icon(
-                        Icons.shopping_bag_outlined,
+                        FFIcons.shoppingBag,
                         color: colors.onSurfaceVariant,
                       )
                     : FFRemoteImage(
@@ -2490,7 +2491,7 @@ class _FeaturedProductCard extends StatelessWidget {
                         height: double.infinity,
                         fit: BoxFit.cover,
                         fallback: Icon(
-                          Icons.shopping_bag_outlined,
+                          FFIcons.shoppingBag,
                           color: colors.primary,
                         ),
                       ),
@@ -2581,7 +2582,7 @@ class _ProductTile extends StatelessWidget {
                 ),
                 child: product.images.isEmpty
                     ? Icon(
-                        Icons.shopping_bag_outlined,
+                        FFIcons.shoppingBag,
                         color: colors.onSurfaceVariant,
                       )
                     : FFRemoteImage(
@@ -2590,7 +2591,7 @@ class _ProductTile extends StatelessWidget {
                         height: 64,
                         fit: BoxFit.cover,
                         fallback: Icon(
-                          Icons.shopping_bag_outlined,
+                          FFIcons.shoppingBag,
                           color: colors.primary,
                         ),
                       ),
@@ -2703,7 +2704,7 @@ class _ProductTile extends StatelessWidget {
                   key: Key('shop-save-${product.id}'),
                   style: _tileButton,
                   tooltip: context.tr('shop.saveForLater'),
-                  icon: Icon(saved ? Icons.bookmark : Icons.bookmark_border),
+                  icon: Icon(saved ? Icons.bookmark : FFIcons.bookmark),
                   onPressed: onSave,
                 ),
                 Row(
@@ -2714,7 +2715,7 @@ class _ProductTile extends StatelessWidget {
                         tooltip: context.tr('a11y.decrease'),
                         style: _tileButton,
                         key: Key('shop-remove-${product.id}'),
-                        icon: const Icon(Icons.remove_circle_outline),
+                        icon: const Icon(FFIcons.circleMinus),
                         onPressed: onRemove,
                       ),
                     if (qty > 0) Text('$qty'),
@@ -2724,7 +2725,7 @@ class _ProductTile extends StatelessWidget {
                         tooltip: context.tr('a11y.increase'),
                         style: _tileButton,
                         key: Key('shop-add-${product.id}'),
-                        icon: const Icon(Icons.add_circle_outline),
+                        icon: const Icon(FFIcons.circlePlus),
                         onPressed: onAdd,
                       ),
                   ],
@@ -3012,7 +3013,7 @@ class _CheckoutSheetState extends State<_CheckoutSheet> {
                   onPressed: _nearestGyms,
                   variant: FFButtonVariant.ghost,
                   size: FFButtonSize.sm,
-                  icon: Icons.near_me_outlined,
+                  icon: FFIcons.navigation,
                 ),
                 FFDropdownField<String>(
                   key: const Key('shop-pickup-gym'),
@@ -3149,7 +3150,7 @@ class _ProductDetailsSheet extends StatelessWidget {
                 key: const Key('shop-product-close'),
                 tooltip: context.tr('member.close'),
                 onPressed: () => Navigator.pop(context),
-                icon: const Icon(Icons.close),
+                icon: const Icon(FFIcons.x),
               ),
             ),
             if (product.images.isNotEmpty)
@@ -3294,7 +3295,7 @@ class _ProductDetailsSheet extends StatelessWidget {
                 (similar) => ListTile(
                   key: Key('shop-similar-${similar.id}'),
                   contentPadding: EdgeInsets.zero,
-                  leading: const Icon(Icons.shopping_bag_outlined),
+                  leading: const Icon(FFIcons.shoppingBag),
                   title: Text(similar.name),
                   // QA #9: a product on sale says so here too: −N%, the
                   // sale price and the struck "was" price (read once).
@@ -3440,7 +3441,7 @@ class _VendorStoreSheetState extends State<VendorStoreSheet> {
                 key: const Key('shop-store-close'),
                 tooltip: context.tr('member.close'),
                 onPressed: () => Navigator.pop(context),
-                icon: const Icon(Icons.close),
+                icon: const Icon(FFIcons.x),
               ),
             ),
             if (store['banner']?.toString().isNotEmpty == true)
@@ -3508,7 +3509,7 @@ class _VendorStoreSheetState extends State<VendorStoreSheet> {
             FFTextField(
               key: const Key('shop-store-search'),
               label: context.tr('shop.searchStore'),
-              prefixIcon: const Icon(Icons.search),
+              prefixIcon: const Icon(FFIcons.search),
               onChanged: (value) => setState(() => _search = value),
             ),
             const SizedBox(height: FFTokens.spacingMd),
@@ -3522,7 +3523,7 @@ class _VendorStoreSheetState extends State<VendorStoreSheet> {
               ...products.map(
                 (product) => ListTile(
                   contentPadding: EdgeInsets.zero,
-                  leading: const Icon(Icons.shopping_bag_outlined),
+                  leading: const Icon(FFIcons.shoppingBag),
                   title: Text(product.name),
                   subtitle: Text(
                     ProductCategories.labelFor(

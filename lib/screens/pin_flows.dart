@@ -1,3 +1,4 @@
+import '../shared/ff_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -456,7 +457,7 @@ Widget _flowScreen(
         ? Builder(
             builder: (context) => IconButton(
               tooltip: context.tr('a11y.back'),
-              icon: const Icon(Icons.arrow_back),
+              icon: const Icon(FFIcons.arrowLeft),
               onPressed: () => Navigator.of(context).maybePop(),
             ),
           )
@@ -1044,7 +1045,7 @@ class ChangePinTile extends StatelessWidget {
         if (!auth.pinLoginEnabled) return const SizedBox.shrink();
         return FFActionTile(
           key: const Key('change-pin-tile'),
-          icon: Icons.lock_outline,
+          icon: FFIcons.lock,
           title: context.tr('member.changePin'),
           onTap: () => changePinAndReport(context),
         );
@@ -1078,7 +1079,7 @@ class ChangePinButton extends StatelessWidget {
         return IconButton(
           key: const Key('change-pin-button'),
           tooltip: context.tr('member.changePin'),
-          icon: const Icon(Icons.lock_outline),
+          icon: const Icon(FFIcons.lock),
           onPressed: () => changePinAndReport(context),
         );
       },
@@ -1470,7 +1471,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         enabled: !_busy,
         title: Text(context.tr(titleKey)),
         subtitle: Text(context.tr(bodyKey)),
-        trailing: const Icon(Icons.chevron_right),
+        trailing: const Icon(FFIcons.chevronRight),
         onTap: () => _run(() => api.onboardingRole(_token, role)),
       ),
     );

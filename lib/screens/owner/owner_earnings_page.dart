@@ -1,3 +1,4 @@
+import '../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../app_scope.dart';
@@ -146,7 +147,7 @@ class _OwnerEarningsPageState extends State<OwnerEarningsPage> {
               child: Row(
                 children: [
                   Icon(
-                    Icons.calendar_today,
+                    FFIcons.calendar,
                     size: 18,
                     color: Theme.of(context).colorScheme.primary,
                   ),
@@ -163,7 +164,7 @@ class _OwnerEarningsPageState extends State<OwnerEarningsPage> {
                     GestureDetector(
                       onTap: () => setState(() => _dateRange = null),
                       child: Icon(
-                        Icons.close,
+                        FFIcons.x,
                         size: 16,
                         color: Theme.of(context).textTheme.bodySmall?.color,
                       ),
@@ -227,7 +228,7 @@ class _OwnerEarningsPageState extends State<OwnerEarningsPage> {
                   key: const Key('earnings-total-paid'),
                   label: context.tr('owner.earningsTotal'),
                   value: _loadingEarnings ? '…' : formatCurrency(_totalPaid),
-                  icon: Icons.trending_up,
+                  icon: FFIcons.trendingUp,
                   color: FFTokens.success600,
                 ),
               ),
@@ -237,7 +238,7 @@ class _OwnerEarningsPageState extends State<OwnerEarningsPage> {
                   key: const Key('earnings-total-pending'),
                   label: context.tr('owner.earningsPending'),
                   value: _loadingEarnings ? '…' : formatCurrency(_totalPending),
-                  icon: Icons.hourglass_top,
+                  icon: FFIcons.hourglass,
                   color: FFTokens.warning500,
                 ),
               ),
@@ -400,7 +401,7 @@ class _InvoiceCardState extends State<_InvoiceCard> {
                 ),
                 const SizedBox(width: 6),
                 Icon(
-                  _expanded ? Icons.expand_less : Icons.expand_more,
+                  _expanded ? FFIcons.chevronUp : FFIcons.chevronDown,
                   color: Theme.of(context).textTheme.bodySmall?.color,
                 ),
               ],

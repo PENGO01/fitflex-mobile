@@ -2,6 +2,7 @@
 // Trainer and gym-owner registration forms, the owner's optional gender
 // field, the home prompt card, the settings tile and its edit sheet. Every
 // piece shows nothing while GET /me/personal-details is off or fails.
+import '../ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../app_scope.dart';
@@ -92,7 +93,7 @@ class PartnerDobField extends StatelessWidget {
         key: const Key('partner-dob-pick'),
         tooltip: context.tr('member.dobPick'),
         style: IconButton.styleFrom(minimumSize: const Size(48, 48)),
-        icon: const Icon(Icons.calendar_today_outlined),
+        icon: const Icon(FFIcons.calendar),
         onPressed: enabled ? () => _pick(context) : null,
       ),
     );
@@ -514,7 +515,7 @@ class _PartnerDetailsTileState extends State<PartnerDetailsTile> {
     if (_details == null) return const SizedBox.shrink();
     return FFActionTile(
       key: const Key('partner-details-tile'),
-      icon: Icons.cake_outlined,
+      icon: FFIcons.cake,
       title: context.tr('partnerDob.tileTitle'),
       subtitle: context.tr('partnerDob.tileSubtitle'),
       onTap: _open,
@@ -621,7 +622,7 @@ class _PartnerDobPromptCardState extends State<PartnerDobPromptCard> {
             Row(
               children: [
                 Icon(
-                  Icons.cake_outlined,
+                  FFIcons.cake,
                   size: 20,
                   color: theme.colorScheme.primary,
                 ),

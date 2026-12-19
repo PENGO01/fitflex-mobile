@@ -1,3 +1,4 @@
+import '../../../../shared/ff_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../shared/components/components.dart';
@@ -214,7 +215,7 @@ class _ParticipantFormState extends State<ParticipantForm> {
                 ),
               ExcludeSemantics(
                 child: Icon(
-                  widget.expanded ? Icons.expand_less : Icons.expand_more,
+                  widget.expanded ? FFIcons.chevronUp : FFIcons.chevronDown,
                 ),
               ),
             ],
@@ -282,7 +283,7 @@ class _ParticipantFormState extends State<ParticipantForm> {
           label: _label('events.participant.phone', f.phone),
           keyboardType: TextInputType.phone,
           readOnly: p.isSelf,
-          suffixIcon: p.isSelf ? const Icon(Icons.lock_outline) : null,
+          suffixIcon: p.isSelf ? const Icon(FFIcons.lock) : null,
           helperText: p.isSelf
               ? context.tr('events.participant.fromProfile')
               : null,
@@ -301,7 +302,7 @@ class _ParticipantFormState extends State<ParticipantForm> {
           label: _label('events.participant.email', f.email),
           keyboardType: TextInputType.emailAddress,
           readOnly: p.isSelf,
-          suffixIcon: p.isSelf ? const Icon(Icons.lock_outline) : null,
+          suffixIcon: p.isSelf ? const Icon(FFIcons.lock) : null,
           helperText: p.isSelf
               ? context.tr('events.participant.fromProfile')
               : null,
@@ -329,7 +330,7 @@ class _ParticipantFormState extends State<ParticipantForm> {
           suffixIcon: IconButton(
             key: Key('participant-dob-pick-${widget.index}'),
             tooltip: context.tr('events.participant.dob'),
-            icon: const Icon(Icons.calendar_today_outlined),
+            icon: const Icon(FFIcons.calendar),
             onPressed: _pickDob,
           ),
           onChanged: (s) {
