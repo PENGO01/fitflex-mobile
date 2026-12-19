@@ -3,6 +3,7 @@ name: Design check
 # Fork-only helper for the light-system branch: analyze, test and screenshot
 # every role in light and dark, then save the results to the design/results
 # branch for review. Remove before merging upstream.
+# Runs only on the owner's fork; nothing here deploys.
 on:
   push:
     branches: ['design/light-system-*']
@@ -47,6 +48,10 @@ jobs:
             --dart-define=DESIGN_SHOTS=true --update-goldens > shots.txt 2>&1
           flutter test test/design_routes_test.dart \
             --dart-define=DESIGN_SHOTS=true --update-goldens >> shots.txt 2>&1 || true
+          if [ -f test/design_kit_test.dart ]; then
+            flutter test test/design_kit_test.dart \
+              --dart-define=DESIGN_SHOTS=true --update-goldens >> shots.txt 2>&1 || true
+          fi
 
       - name: Save results to design/results
         if: ${{ !cancelled() }}
@@ -61,6 +66,7 @@ jobs:
           tail -n 8 test.txt >> "$out/test-summary.txt" || true
           cp -r test/design_shots "$out/shots" 2>/dev/null || true
           cp -r test/design_routes "$out/routes" 2>/dev/null || true
+          cp -r test/design_kit "$out/kit" 2>/dev/null || true
           {
             echo "commit=$GITHUB_SHA"
             echo "analyze=${{ steps.analyze.outcome }}"

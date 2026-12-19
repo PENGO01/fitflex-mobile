@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../app_scope.dart';
 import '../router.dart';
+import '../shared/components/components.dart';
 import '../shared/design_tokens.dart';
 
 /// First screen shown on app launch.
@@ -95,12 +96,7 @@ class _SplashScreenState extends State<SplashScreen>
               child: Transform.scale(scale: scale, child: child),
             );
           },
-          child: Image.asset(
-            // Transparent mark: the full logo PNG has an opaque navy square.
-            'assets/brand/fitflex-icon.png',
-            width: FFTokens.spacingXl * 6,
-            fit: BoxFit.contain,
-          ),
+          child: const FFBrandMark(FFMark.symbol, height: 128),
         ),
       ),
     );

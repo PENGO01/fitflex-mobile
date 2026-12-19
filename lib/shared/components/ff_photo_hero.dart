@@ -9,6 +9,7 @@ import '../hero_images/hero_image_store.dart';
 import '../i18n.dart';
 import '../media/media_src.dart';
 import 'ff_skeleton.dart';
+import 'ff_wordmark.dart';
 
 /// Bundled hero photos: FitFlex Africa's own AI-generated scenes (Figma AI,
 /// 2026-10-22 and 2026-10-28, no people). The four test-only photos the
@@ -1645,14 +1646,13 @@ class _SkeletonOnPhoto extends StatelessWidget {
   }
 }
 
-/// The FitFlex athlete mark (without the navy pin, which disappears on a dark
-/// scrim) and the wordmark: white "FitFlex", gold "Af".
+/// FITFLEX AFRICA on a photo: where we introduce ourselves (language, sign
+/// in). White with the lime strike, because the hero scrim is always dark.
 class FFWordmark extends StatelessWidget {
-  const FFWordmark({super.key, this.size = 18});
+  const FFWordmark({super.key, this.size = 28});
 
+  /// Height of the whole mark.
   final double size;
-
-  static const gold = Color(0xFFFDBE34);
 
   @override
   Widget build(BuildContext context) {
@@ -1662,40 +1662,10 @@ class FFWordmark extends StatelessWidget {
       // A logo: it keeps its size at large text scales and shrinks to fit
       // a narrow app bar rather than running past it.
       child: FittedBox(
+        key: const Key('ff-wordmark'),
         fit: BoxFit.scaleDown,
         alignment: Alignment.centerLeft,
-        child: Row(
-          key: const Key('ff-wordmark'),
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Image.asset(
-              'assets/brand/logo-runner.png',
-              width: size * 1.8,
-              height: size * 1.8,
-              fit: BoxFit.contain,
-              excludeFromSemantics: true,
-            ),
-            const SizedBox(width: FFTokens.spacingXs),
-            Text.rich(
-              TextSpan(
-                children: [
-                  const TextSpan(text: 'FitFlex '),
-                  TextSpan(
-                    text: 'Af',
-                    style: TextStyle(color: gold),
-                  ),
-                ],
-              ),
-              textScaler: TextScaler.noScaling,
-              style: TextStyle(
-                fontFamily: FFTokens.fontSans,
-                fontSize: size,
-                fontWeight: FontWeight.w800,
-                color: FFTokens.heroText,
-              ),
-            ),
-          ],
-        ),
+        child: FFBrandMark(FFMark.wordAfrica, height: size, onDark: true),
       ),
     );
   }

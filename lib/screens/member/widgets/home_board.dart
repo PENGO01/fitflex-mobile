@@ -350,7 +350,7 @@ class _StatTile extends StatelessWidget {
     final bg = dark ? FFTokens.ink : theme.colorScheme.surface;
     final fg = dark ? Colors.white : theme.colorScheme.onSurface;
     final muted = dark
-        ? const Color(0xFFC9D3CD) // 10.9:1 on forest
+        ? const Color(0xFFD5DAD6) // 14:1 on black
         : theme.colorScheme.onSurfaceVariant;
     final number = dark ? FFTokens.volt : theme.colorScheme.onSurface;
     return Semantics(

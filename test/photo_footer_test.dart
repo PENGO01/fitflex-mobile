@@ -841,7 +841,7 @@ void main() {
       expect(brand.style!.fontFamily, FFTokens.fontSans);
       expect(brand.style!.color, FFTokens.heroText);
       final tagline = tester.widget<Text>(_key('photo-footer-tagline'));
-      expect(tagline.data, 'Fitness Without Limits');
+      expect(tagline.data, 'Fitness without limits');
       expect(tagline.style!.color, FFTokens.heroTextBody);
       // Order: mark, name, tagline; all inside the band.
       expect(
@@ -863,7 +863,7 @@ void main() {
         expect(FFLocale.textOf(lang, 'footer.brand'), 'FitFlex Africa');
         expect(
           FFLocale.textOf(lang, 'footer.tagline'),
-          'Fitness Without Limits',
+          'Fitness without limits',
         );
       }
       // The English tagline is the splash tagline.
@@ -885,7 +885,7 @@ void main() {
       final ground = tester.widget<ColoredBox>(_key('photo-footer-ground'));
       expect(ground.color, FFTokens.heroPlaceholder);
       expect(find.text('FitFlex Africa'), findsOneWidget);
-      expect(find.text('Fitness Without Limits'), findsOneWidget);
+      expect(find.text('Fitness without limits'), findsOneWidget);
       expect(_key('photo-footer-logo'), findsOneWidget);
     });
 
@@ -918,7 +918,7 @@ void main() {
 
       walk(node);
       expect(labels, [
-        'FitFlex Africa, Fitness Without Limits',
+        'FitFlex Africa, Fitness without limits',
         'Back to top',
       ], reason: '$labels');
       // The mark is decorative: no separate "FitFlex" (app.title) label.
@@ -955,7 +955,7 @@ void main() {
       expect(errors, isEmpty, reason: errors.join('\n'));
       // Owner 2026-10-20: the brand words are the same in Swahili.
       expect(find.text('FitFlex Africa'), findsOneWidget);
-      expect(find.text('Fitness Without Limits'), findsOneWidget);
+      expect(find.text('Fitness without limits'), findsOneWidget);
       expect(find.text('Hiyo ndiyo yote kwa sasa.'), findsNothing);
       expect(find.text('Rudi juu'), findsOneWidget);
       for (final k in ['photo-footer-brand', 'photo-footer-tagline']) {

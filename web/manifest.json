@@ -1,11 +1,11 @@
 {
-    "name": "fitflexmobile",
-    "short_name": "fitflexmobile",
+    "name": "FitFlex Africa",
+    "short_name": "FitFlex",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#183151",
-    "theme_color": "#183151",
-    "description": "A new Flutter project.",
+    "background_color": "#090A0A",
+    "theme_color": "#090A0A",
+    "description": "One pass. Every gym near you.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

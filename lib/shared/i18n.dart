@@ -3791,7 +3791,7 @@ class FFLocale extends ChangeNotifier {
           '“Gym name” will read “FitFlex”: this message is from FitFlex, not a gym.',
       'comms.var.renewal_link': 'Renewal link',
       'push.open': 'Open',
-      'splash.tagline': 'Fitness Without Limits',
+      'splash.tagline': 'Fitness without limits',
       'comms.confirm.audience': 'Audience',
       'comms.confirm.when': 'When',
       'comms.confirm.type': 'Type',
@@ -5096,7 +5096,7 @@ class FFLocale extends ChangeNotifier {
       // brand words and asked for them untranslated, the same in English and
       // Swahili (2026-10-20).
       'footer.brand': 'FitFlex Africa',
-      'footer.tagline': 'Fitness Without Limits',
+      'footer.tagline': 'Fitness without limits',
       'footer.backToTop': 'Back to top',
       // Vendor stock ledger (S1, 2026-10-19).
       'vendor.orders.cancelledMeanwhile': 'This order was cancelled.',
@@ -13892,7 +13892,7 @@ class FFLocale extends ChangeNotifier {
       // Photo footer brand lockup: owner-chosen brand words, deliberately
       // untranslated (the same as English; owner 2026-10-20).
       'footer.brand': 'FitFlex Africa',
-      'footer.tagline': 'Fitness Without Limits',
+      'footer.tagline': 'Fitness without limits',
       'footer.backToTop': 'Rudi juu',
       // Vendor stock ledger (S1, 2026-10-19): Swahili drafts pending native
       // review (design spec vendor-stock-ledger-s1 §8, plan §4).

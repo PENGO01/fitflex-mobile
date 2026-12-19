@@ -54,29 +54,29 @@ class FFToneTheme extends ThemeExtension<FFToneTheme> {
   // (border = bg). Every fg/bg pair is >= 5.4:1.
   static const light = FFToneTheme(
     neutral: FFToneColors(
-      bg: Color(0xFFEAF0E8),
-      fg: Color(0xFF53645A),
-      border: Color(0xFFEAF0E8),
-      dot: Color(0xFF87938C),
+      bg: Color(0xFFE3E3DE),
+      fg: Color(0xFF50544F),
+      border: Color(0xFFE3E3DE),
+      dot: Color(0xFF8A8E8A),
     ),
     gray: FFToneColors(
-      bg: Color(0xFFEAF0E8),
-      fg: Color(0xFF3A4642),
-      border: Color(0xFFEAF0E8),
-      dot: Color(0xFF68766F),
+      bg: Color(0xFFE3E3DE),
+      fg: Color(0xFF383B39),
+      border: Color(0xFFE3E3DE),
+      dot: Color(0xFF6A6E6B),
     ),
-    // "Active", "valid", "paid": the lime badge with forest text (11.5:1).
+    // "Active", "valid", "paid": the lime badge with black text (15.6:1).
     brand: FFToneColors(
       bg: Color(0xFFD4EF68),
-      fg: Color(0xFF102D24),
+      fg: Color(0xFF090A0A),
       border: Color(0xFFD4EF68),
-      dot: Color(0xFF102D24),
+      dot: Color(0xFF090A0A),
     ),
     success: FFToneColors(
-      bg: Color(0xFFE4F2E9),
-      fg: Color(0xFF1B6542),
-      border: Color(0xFFE4F2E9),
-      dot: Color(0xFF237A50),
+      bg: Color(0xFFEEF4D2),
+      fg: Color(0xFF3F4D0D),
+      border: Color(0xFFEEF4D2),
+      dot: Color(0xFF6B7F1F),
     ),
     danger: FFToneColors(
       bg: Color(0xFFFCE8E7),
@@ -121,10 +121,10 @@ class FFToneTheme extends ThemeExtension<FFToneTheme> {
       dot: Color(0xFFD4EF68),
     ),
     success: FFToneColors(
-      bg: Color(0xFF1C3024),
-      fg: Color(0xFF8EE0A8),
-      border: Color(0xFF1C3024),
-      dot: Color(0xFF3FB56B),
+      bg: Color(0xFF2A2F1A),
+      fg: Color(0xFFCFE08A),
+      border: Color(0xFF2A2F1A),
+      dot: Color(0xFFA9BF4E),
     ),
     danger: FFToneColors(
       bg: Color(0xFF381E1B),

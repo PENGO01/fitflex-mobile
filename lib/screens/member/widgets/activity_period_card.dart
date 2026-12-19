@@ -209,7 +209,7 @@ class _Tile extends StatelessWidget {
     final bg = dark ? FFTokens.ink : theme.colorScheme.surface;
     final number = dark ? FFTokens.volt : theme.colorScheme.onSurface;
     final muted = dark
-        ? const Color(0xFFC9D3CD)
+        ? const Color(0xFFD5DAD6)
         : theme.colorScheme.onSurfaceVariant;
     return Semantics(
       label: '$label: $value',

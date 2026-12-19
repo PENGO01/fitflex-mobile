@@ -4,7 +4,7 @@ import '../design_tokens.dart';
 
 final ThemeData _voltTheme = buildVoltCardTheme();
 
-/// The one lime card on a partner's home (DS v1.0 "Today" card): a forest
+/// The one lime card on a partner's home (DS v1.0 "Today" card): a black
 /// chip, then either a big number with its label or a title, and the day's
 /// main action. The member pass card is the member-side twin.
 class FFTodayCard extends StatelessWidget {
@@ -30,7 +30,7 @@ class FFTodayCard extends StatelessWidget {
   final String? title;
   final String? body;
 
-  /// Buttons on the lime card use the forest-on-lime card theme.
+  /// Buttons on the lime card use the black-on-lime card theme.
   final Widget? action;
 
   @override
@@ -144,7 +144,7 @@ class FFTodayCard extends StatelessWidget {
                       Text(
                         body!,
                         style: theme.textTheme.bodySmall?.copyWith(
-                          color: const Color(0xFF2F4A28),
+                          color: FFTokens.onVoltMuted,
                         ),
                       ),
                     ],

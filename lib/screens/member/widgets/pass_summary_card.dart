@@ -363,6 +363,18 @@ class PassSummaryCard extends StatelessWidget {
                     fontWeight: FontWeight.w600,
                   ),
                 ),
+                // A pass is a row of cuts: every visit used is a solid F.
+                if (left != null &&
+                    cap != null &&
+                    cap <= FFVisitCuts.maxMarks) ...[
+                  const SizedBox(height: FFTokens.spacingSm + 4),
+                  FFVisitCuts(
+                    key: const Key('pass-visit-cuts'),
+                    total: cap,
+                    used: cap - left,
+                  ),
+                  const SizedBox(height: FFTokens.spacingXs),
+                ],
                 const SizedBox(height: FFTokens.spacingSm),
                 LayoutBuilder(
                   builder: (context, c) {

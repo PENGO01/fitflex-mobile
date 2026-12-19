@@ -6,7 +6,7 @@ import 'package:fitflexmobile/shared/splash/kinetic_splash.dart';
 Widget _host({
   required bool enabled,
   bool reduce = false,
-  String? tagline = 'Fitness Without Limits',
+  String? tagline = 'Fitness without limits',
 }) => MaterialApp(
   home: MediaQuery(
     data: MediaQueryData(disableAnimations: reduce),
@@ -26,7 +26,7 @@ void main() {
     expect(find.text('HOME'), findsOneWidget);
 
     await tester.pump(const Duration(milliseconds: 1800));
-    expect(find.text('Fitness Without Limits'), findsOneWidget);
+    expect(find.text('Fitness without limits'), findsOneWidget);
 
     await tester.pump(const Duration(milliseconds: 1500));
     await tester.pumpAndSettle();
@@ -63,7 +63,7 @@ void main() {
   test('splash tagline: English line in English, none in Swahili', () {
     expect(
       splashTagline(FFLocale()..set(const Locale('en'))),
-      'Fitness Without Limits',
+      'Fitness without limits',
     );
     expect(splashTagline(FFLocale()..set(const Locale('sw'))), isNull);
   });
@@ -75,7 +75,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 1900));
     expect(find.text('FitFlex Africa'), findsOneWidget);
     expect(find.textContaining('Pamoja'), findsNothing);
-    expect(find.text('Fitness Without Limits'), findsNothing);
+    expect(find.text('Fitness without limits'), findsNothing);
     expect(tester.takeException(), isNull);
     await tester.pump(const Duration(milliseconds: 1500));
     await tester.pumpAndSettle();

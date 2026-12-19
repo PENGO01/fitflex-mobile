@@ -2,29 +2,28 @@ import 'package:flutter/material.dart';
 
 import 'tone_theme.dart';
 
-/// FitFlex design tokens — mirror `fitflex-portal/app/globals.css`.
+/// FitFlex Africa design tokens (brand kit, December 2026).
 ///
-/// Brand ramp: the portal ramp (brand-25…950) is canonical. 400–500 are the
-/// bright "energy" greens (dark-surface accents, charts); 600+ are AA-safe with
-/// white (white on brand-600 = 5.7:1).
-/// Legacy mobile names are kept and now map one portal step up so existing
-/// call sites keep their contrast: brand500 = portal 600, brand600 = portal
-/// 700, brand700 = portal 800, brand800 = portal 900.
+/// Black, white and mist carry the app. Lime is the way in: the pass, the
+/// one button that opens the door, today. It is a fill, never text on white.
+///
+/// The brand ramp keeps its old names so existing call sites compile: the
+/// light steps are lime tints, 500 and up are the ink family.
 class FFTokens {
   FFTokens._();
 
   // ── Brand scale (maps to --color-brand-*) ──
-  static const Color brand50 = Color(0xFFEDFDF3);
-  static const Color brand100 = Color(0xFFD3FAE5);
-  static const Color brand200 = Color(0xFFAAF4CF);
-  static const Color brand300 = Color(0xFF75E7B3);
-  static const Color brand400 = Color(0xFF3DD98E);
+  static const Color brand50 = Color(0xFFF7FBE3);
+  static const Color brand100 = Color(0xFFEEF7C6);
+  static const Color brand200 = Color(0xFFE3F39A);
+  static const Color brand300 = Color(0xFFDBF17F);
+  static const Color brand400 = Color(0xFFD4EF68);
   // Portal-parity names for the bright greens.
-  static const Color brandBright = Color(0xFF17B26A); // portal brand-500
-  static const Color brand500 = Color(0xFF067647); // portal brand-600
-  static const Color brand600 = Color(0xFF085D3A); // portal brand-700
-  static const Color brand700 = Color(0xFF074D31); // portal brand-800
-  static const Color brand800 = Color(0xFF053321); // portal brand-900
+  static const Color brandBright = Color(0xFFD4EF68);
+  static const Color brand500 = Color(0xFF090A0A);
+  static const Color brand600 = Color(0xFF1F2221);
+  static const Color brand700 = Color(0xFF151716);
+  static const Color brand800 = Color(0xFF090A0A);
 
   // Legacy aliases
   static const Color brand = brand500;
@@ -52,12 +51,12 @@ class FFTokens {
   // DS v1.0 error: 5.8:1 on white.
   static const Color danger = Color(0xFFBA3434);
 
-  // Success is teal-leaning so it is distinct from the brand green.
-  static const Color success50 = Color(0xFFF0FDF9);
-  static const Color success200 = Color(0xFF99F6E0);
-  static const Color success500 = Color(0xFF0E9384);
-  static const Color success600 = Color(0xFF107569);
-  static const Color success700 = Color(0xFF125D56);
+  // Success belongs to the lime family: deep olive text on a pale lime tint.
+  static const Color success50 = Color(0xFFF3F8DC);
+  static const Color success200 = Color(0xFFDCEBA6);
+  static const Color success500 = Color(0xFF5A6E12);
+  static const Color success600 = Color(0xFF4F610F);
+  static const Color success700 = Color(0xFF3F4D0D);
   static const Color success = success500;
 
   static const Color warning50 = Color(0xFFFFFBEB);
@@ -151,10 +150,10 @@ class FFTokens {
 
   // ── Motion (durations + curves) ──
   static const Duration motionFast = Duration(milliseconds: 100);
-  static const Duration motionMedium = Duration(milliseconds: 200);
-  static const Duration motionSlow = Duration(milliseconds: 400);
-  static const Curve motionCurve = Curves.easeInOut;
-  static const Curve motionEmphasized = Curves.easeOutCubic;
+  static const Duration motionMedium = Duration(milliseconds: 180);
+  static const Duration motionSlow = Duration(milliseconds: 300);
+  static const Curve motionCurve = Cubic(0.2, 0, 0, 1);
+  static const Curve motionEmphasized = Cubic(0.2, 0, 0, 1);
 
   // ── Shadows ──
   static List<BoxShadow> get shadowXs => [
@@ -183,21 +182,22 @@ class FFTokens {
   static const Color darkBorder = Color(0xFF2A2E2C);
 
   // ── Light mode surfaces (light system) ──
-  // A sage page, white cards, a raised step for chips and image tiles inside
-  // cards, and forest ink for text and the primary fill.
-  static const Color lightGround = Color(0xFFF3F5F0);
-  static const Color lightRaised = Color(0xFFEAF0E8);
-  static const Color lightLine = Color(0xFFE5EAE4);
-  static const Color ink = Color(0xFF102D24); // forest (DS v1.0)
+  // A mist page, white cards, a raised step for chips and image tiles inside
+  // cards, and brand black for text and the primary fill.
+  static const Color lightGround = Color(0xFFEEEEEA);
+  static const Color lightRaised = Color(0xFFE3E3DE);
+  static const Color lightLine = Color(0xFFDEDED8);
+  static const Color ink = Color(0xFF090A0A); // brand black
 
   // ── Vibrant brand green (dark-mode CTA + selection state) ──
-  static const Color brandVibrant = Color(0xFF17B26A);
+  static const Color brandVibrant = Color(0xFFD4EF68);
 
   // ── V2 accents (Design System V2, approved) ──
   // Volt is the member-app accent on the Pulse (dark) theme: primary CTAs,
   // selection and focus. Always pair it with [onVolt] text (15.4:1).
   static const Color volt = Color(0xFFD4EF68); // FitFlex lime (DS v1.0)
-  static const Color onVolt = ink; // 11.5:1 on Volt
+  static const Color onVoltMuted = Color(0xFF33391C); // 9.6:1 on Volt
+  static const Color onVolt = ink; // 15.6:1 on Volt
   // Fuel is the warm "act soon" accent (expiring passes, streak heat).
   // [fuel] for light surfaces, [fuelOnDark] for text/icons on dark.
   static const Color fuel = Color(0xFFB8452C);
@@ -215,7 +215,7 @@ class FFTokens {
   static const Color qrBackground = Color(0xFFFFFFFF);
 
   // ── Map markers ──
-  // Pins sit on light map tiles in both themes; forest ink is >= 13:1 on
+  // Pins sit on light map tiles in both themes; brand black is >= 13:1 on
   // white/near-white tiles. Paired with a white halo.
   static const Color mapPin = ink;
   static const Color mapPinHalo = Color(0xFFFFFFFF);
@@ -311,10 +311,10 @@ class FFTokens {
   /// The footer lockup zone's bottom edge (top edge is [heroScrimText]).
   static const double footerScrimBottom = 0.92;
 
-  static const Color heroText = Color(0xFFF1F5F9);
+  static const Color heroText = darkFgPrimary;
 
   /// Subline and body text on a hero. Never slate-400 (#94A3B8) on a hero.
-  static const Color heroTextBody = Color(0xFFCBD5E1);
+  static const Color heroTextBody = darkFgSecondary;
 
   /// Accent word: Volt in the dark theme; brand-500 in light (large only).
   static const Color heroAccentDark = volt;
@@ -354,7 +354,7 @@ class FFTokens {
   /// Dark plate (light or white logos): the navy ground with a 40% edge
   /// (full opacity under high contrast).
   static const Color logoPlateDark = heroPlaceholder;
-  static const Color logoPlateDarkBorderStrong = Color(0xFFF1F5F9);
+  static const Color logoPlateDarkBorderStrong = darkFgPrimary;
   static Color get logoPlateDarkBorder =>
       logoPlateDarkBorderStrong.withValues(alpha: 0.4);
 
@@ -383,14 +383,14 @@ class FFTokens {
       );
 
   // ── Canon role colours (photo hero role tiles, F-6) ──
-  static const Color roleMemberLight = Color(0xFF1F7A3A);
-  static const Color roleMemberDark = Color(0xFF17B26A);
+  static const Color roleMemberLight = Color(0xFF090A0A);
+  static const Color roleMemberDark = Color(0xFFD4EF68);
   static const Color roleTrainer = Color(0xFF3B82F6);
   static const Color roleVendor = Color(0xFFA855F7);
 
   // ── Muted text on light grounds ──
-  // 5.0:1 on the sage page, 5.6:1 on white.
-  static const Color lightFgMuted = Color(0xFF5B6B64);
+  // 5.7:1 on mist, 6.7:1 on white.
+  static const Color lightFgMuted = Color(0xFF585D5A);
 
   /// Muted secondary text (struck-through prices, hints) for the current
   /// theme. Matches `colorScheme.onSurfaceVariant` in both themes.
@@ -400,7 +400,7 @@ class FFTokens {
       : lightFgMuted;
 
   // ── Role-card accent icon colors ──
-  static const Color iconAccentGreen = Color(0xFF17B26A);
+  static const Color iconAccentGreen = Color(0xFFD4EF68);
   static const Color accentOrange = Color(0xFFF79009);
   static const Color accentIndigo = Color(0xFF6366F1);
 }
@@ -425,7 +425,7 @@ WidgetStateProperty<BorderSide?> ffFocusRing(Color color) =>
 /// Focus ring colour on the dark ground (slate-100 on slate-950: 17:1).
 const Color ffFocusRingDark = FFTokens.darkFgPrimary;
 
-/// Focus ring colour on the light ground (forest ink on sage: 13.4:1).
+/// Focus ring colour on the light ground (brand black on mist: 17:1).
 const Color ffFocusRingLight = FFTokens.ink;
 
 /// Shared shapes of the light system: every button and chip is a pill.
@@ -473,59 +473,59 @@ ThemeData buildDarkTheme() {
     textTheme: const TextTheme(
       displayLarge: TextStyle(
         fontFamily: FFTokens.fontSans,
-        letterSpacing: 0,
         color: onSurface,
         fontSize: 57,
-        fontWeight: FontWeight.w400,
+        fontWeight: FontWeight.w800,
+        letterSpacing: -2.0,
       ),
       displayMedium: TextStyle(
         fontFamily: FFTokens.fontSans,
-        letterSpacing: 0,
         color: onSurface,
         fontSize: 45,
-        fontWeight: FontWeight.w400,
+        fontWeight: FontWeight.w800,
+        letterSpacing: -1.6,
       ),
       displaySmall: TextStyle(
         fontFamily: FFTokens.fontSans,
-        letterSpacing: 0,
         color: onSurface,
         fontSize: 36,
-        fontWeight: FontWeight.w400,
+        fontWeight: FontWeight.w800,
+        letterSpacing: -1.3,
       ),
       headlineLarge: TextStyle(
         fontFamily: FFTokens.fontSans,
         color: onSurface,
         fontSize: 40,
         fontWeight: FontWeight.w800,
-        letterSpacing: -1.0,
+        letterSpacing: -1.4,
       ),
       headlineMedium: TextStyle(
         fontFamily: FFTokens.fontSans,
         color: onSurface,
         fontSize: 32,
         fontWeight: FontWeight.w800,
-        letterSpacing: -0.8,
+        letterSpacing: -1.1,
       ),
       headlineSmall: TextStyle(
         fontFamily: FFTokens.fontSans,
         color: onSurface,
         fontSize: 24,
-        fontWeight: FontWeight.w700,
-        letterSpacing: -0.5,
+        fontWeight: FontWeight.w800,
+        letterSpacing: -0.8,
       ),
       titleLarge: TextStyle(
         fontFamily: FFTokens.fontSans,
         color: onSurface,
         fontSize: 22,
         fontWeight: FontWeight.w700,
-        letterSpacing: -0.4,
+        letterSpacing: -0.6,
       ),
       titleMedium: TextStyle(
         fontFamily: FFTokens.fontSans,
         color: onSurface,
         fontSize: 17,
         fontWeight: FontWeight.w700,
-        letterSpacing: -0.2,
+        letterSpacing: -0.3,
       ),
       titleSmall: TextStyle(
         fontFamily: FFTokens.fontSans,
@@ -828,7 +828,7 @@ ThemeData buildTheme() {
   const bg = FFTokens.lightGround;
   const surface = Colors.white;
   const onSurface = FFTokens.ink; // 13.4:1 on the page, 14.8:1 on white
-  const primary = FFTokens.ink; // primary fill: forest ink, white text
+  const primary = FFTokens.ink; // primary fill: brand black, white text
   const onPrimary = Colors.white;
   const bord = FFTokens.lightLine;
   const raised = FFTokens.lightRaised;
@@ -859,59 +859,59 @@ ThemeData buildTheme() {
     textTheme: const TextTheme(
       displayLarge: TextStyle(
         fontFamily: FFTokens.fontSans,
-        letterSpacing: 0,
         color: onSurface,
         fontSize: 57,
-        fontWeight: FontWeight.w400,
+        fontWeight: FontWeight.w800,
+        letterSpacing: -2.0,
       ),
       displayMedium: TextStyle(
         fontFamily: FFTokens.fontSans,
-        letterSpacing: 0,
         color: onSurface,
         fontSize: 45,
-        fontWeight: FontWeight.w400,
+        fontWeight: FontWeight.w800,
+        letterSpacing: -1.6,
       ),
       displaySmall: TextStyle(
         fontFamily: FFTokens.fontSans,
-        letterSpacing: 0,
         color: onSurface,
         fontSize: 36,
-        fontWeight: FontWeight.w400,
+        fontWeight: FontWeight.w800,
+        letterSpacing: -1.3,
       ),
       headlineLarge: TextStyle(
         fontFamily: FFTokens.fontSans,
         color: onSurface,
         fontSize: 40,
         fontWeight: FontWeight.w800,
-        letterSpacing: -1.0,
+        letterSpacing: -1.4,
       ),
       headlineMedium: TextStyle(
         fontFamily: FFTokens.fontSans,
         color: onSurface,
         fontSize: 32,
         fontWeight: FontWeight.w800,
-        letterSpacing: -0.8,
+        letterSpacing: -1.1,
       ),
       headlineSmall: TextStyle(
         fontFamily: FFTokens.fontSans,
         color: onSurface,
         fontSize: 24,
-        fontWeight: FontWeight.w700,
-        letterSpacing: -0.5,
+        fontWeight: FontWeight.w800,
+        letterSpacing: -0.8,
       ),
       titleLarge: TextStyle(
         fontFamily: FFTokens.fontSans,
         color: onSurface,
         fontSize: 22,
         fontWeight: FontWeight.w700,
-        letterSpacing: -0.4,
+        letterSpacing: -0.6,
       ),
       titleMedium: TextStyle(
         fontFamily: FFTokens.fontSans,
         color: onSurface,
         fontSize: 17,
         fontWeight: FontWeight.w700,
-        letterSpacing: -0.2,
+        letterSpacing: -0.3,
       ),
       titleSmall: TextStyle(
         fontFamily: FFTokens.fontSans,
@@ -1204,14 +1204,14 @@ ThemeData buildTheme() {
 
 /// Theme for the one Volt card on a screen (the member's active pass).
 ///
-/// The card looks the same in light and dark mode: Volt fill, forest-ink
+/// The card looks the same in light and dark mode: Volt fill, brand-black
 /// text (11.5:1), muted text 7.7:1, an ink primary button with white text,
 /// and status badges as ink pills. Wrap the card in
 /// `Theme(data: buildVoltCardTheme(), child: ...)` and build its content
 /// with the inner context.
 ThemeData buildVoltCardTheme() {
   const ink = FFTokens.ink;
-  const inkMuted = Color(0xFF2F4A28); // 7.7:1 on Volt
+  const inkMuted = FFTokens.onVoltMuted;
   final base = buildTheme();
   const inkPill = FFToneColors(
     bg: ink,
@@ -1220,7 +1220,7 @@ ThemeData buildVoltCardTheme() {
     dot: FFTokens.volt,
   );
   return base.copyWith(
-    // On the lime card the primary button is forest with white text.
+    // On the lime card the primary button is black with white text.
     // (styleFrom first: `merge` only fills what the first style leaves null.)
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(

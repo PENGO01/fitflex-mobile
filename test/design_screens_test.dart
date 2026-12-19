@@ -55,18 +55,26 @@ MockClient _client() => MockClient((req) async {
 Future<void> _loadFonts() async {
   Future<ByteData> f(String p) async =>
       ByteData.sublistView(File(p).readAsBytesSync());
-  final sans = FontLoader('Plus Jakarta Sans');
-  for (final w in [400, 500, 600, 700, 800]) {
-    final file = File('assets/fonts/PlusJakartaSans-$w.ttf');
-    if (file.existsSync()) sans.addFont(f(file.path));
+  // Every bundled family, so the pictures look like the app.
+  const families = {
+    'Plus Jakarta Sans': 'PlusJakartaSans-',
+    'Inter': 'Inter-',
+    'JetBrains Mono': 'JetBrainsMono-',
+    'Lucide': 'Lucide',
+  };
+  final files = Directory('assets/fonts').listSync().whereType<File>().toList()
+    ..sort((a, b) => a.path.compareTo(b.path));
+  for (final e in families.entries) {
+    final loader = FontLoader(e.key);
+    var any = false;
+    for (final file in files) {
+      final name = file.uri.pathSegments.last;
+      if (!name.startsWith(e.value) || !name.endsWith('.ttf')) continue;
+      loader.addFont(f(file.path));
+      any = true;
+    }
+    if (any) await loader.load();
   }
-  await sans.load();
-  final mono = FontLoader('JetBrains Mono');
-  for (final w in [400, 500, 700]) {
-    final file = File('assets/fonts/JetBrainsMono-$w.ttf');
-    if (file.existsSync()) mono.addFont(f(file.path));
-  }
-  await mono.load();
   const material = '/bin/cache/artifacts/material_fonts';
   final flutterRoot = Platform.environment['FLUTTER_ROOT'];
   if (flutterRoot != null) {
